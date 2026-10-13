@@ -8,6 +8,7 @@ from typing import Dict, List, Any
 from core.infrastructure import LLMClient, UnifiedCache
 from .extractor import Layer2Extractor
 from .storage import Layer2Storage
+from .time_resolver import RelativeTimeResolver
 
 
 class Layer2Processor:
@@ -18,12 +19,15 @@ class Layer2Processor:
         llm_client: LLMClient,
         cache: UnifiedCache,
         storage_dir: str = "storage",
-        token_tracker=None
+        token_tracker=None,
+        default_provider: str = "openai"
     ):
         self.extractor = Layer2Extractor(llm_client, token_tracker=token_tracker)
         self.storage = Layer2Storage(storage_dir)
         self.cache = cache
-        
+        # 两步法第二步：独立的后处理时间换算（不干扰主抽取prompt）
+        self.time_resolver = RelativeTimeResolver(llm_client, default_provider=default_provider)
+
         # 计数器
         self.event_counter = 0
         self.state_counter = 0
@@ -99,7 +103,17 @@ class Layer2Processor:
         contexts = extraction_result.get('contexts', [])
         
         print(f"✅ 提取了 {len(events)} 个事件, {len(states)} 个状态, {len(contexts)} 个上下文")
-        
+
+        # Phase 1.5: 两步法第二步——独立换算absolute_time（不改动主抽取prompt）
+        session_time = fragment.get('time', '')
+        if session_time:
+            extraction_result = self.time_resolver.apply_to_extraction_result(
+                extraction_result, session_time
+            )
+            events = extraction_result.get('events', [])
+            states = extraction_result.get('states', [])
+            contexts = extraction_result.get('contexts', [])
+
         if not events and not states and not contexts:
             print("ℹ️  无提取结果，跳过Layer2处理")
             return {

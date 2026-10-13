@@ -59,6 +59,11 @@ Classify each piece of information as:
 - STATE: Ongoing situations, conditions
 - CONTEXT: Environmental/background information
 
+When writing "content", always preserve concrete specifics from the text:
+proper nouns (book titles, names, brands), objects and their attributes
+(e.g. "a cup with a dog face", not "a pot"), and stated reasons.
+Do not generalize specific details into vague categories.
+
 Output JSON format:
 {{
     "events": [

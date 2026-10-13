@@ -179,6 +179,9 @@ class AnswerGenerator:
                 else:
                     if absolute_time:
                         time_parts.append(f"time: {absolute_time}")
+                        # 同时保留session时间，让模型可交叉验证换算结果
+                        if conversation_time:
+                            time_parts.append(f"session: {conversation_time}")
                     elif conversation_time:
                         time_parts.append(f"time: {conversation_time}")
                     if relative_time and relative_time != absolute_time:
