@@ -95,17 +95,22 @@ class Neo4jStorageBase:
         """
         props = properties or {}
         props['namespace'] = self.namespace
-        
+
+        # Cypher关系类型不允许空格等特殊字符，标准化为大写下划线格式
+        safe_type = "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in rel_type.upper())
+        if not safe_type:
+            safe_type = "RELATED_TO"
+
         # 构建关系属性字符串
         if props:
             rel_props_str = " {" + ", ".join([f"{k}: ${k}" for k in props.keys()]) + "}"
         else:
             rel_props_str = ""
-        
+
         query = f"""
         MATCH (a {{id: $source_id, namespace: $namespace}})
         MATCH (b {{id: $target_id, namespace: $namespace}})
-        MERGE (a)-[r:{rel_type.upper()}{rel_props_str}]->(b)
+        MERGE (a)-[r:{safe_type}{rel_props_str}]->(b)
         """
         
         params = {
