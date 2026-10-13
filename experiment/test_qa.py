@@ -14,6 +14,13 @@
 
 import sys
 import os
+
+# OpenBLAS 多线程与 Python ThreadPoolExecutor 交互有已知 native 崩溃问题
+# (segfault / double free)，必须在 numpy 被导入之前限制为单线程
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
 import json
 import time
 import tiktoken
