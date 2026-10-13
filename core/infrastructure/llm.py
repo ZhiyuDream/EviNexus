@@ -86,22 +86,28 @@ class LLMClient:
         Returns:
             str 或 tuple: 如果return_usage=False，返回模型回复内容；如果return_usage=True，返回(content, usage_dict)
         """
-        try:
-            # 使用配置中的提供商（如果未指定）
-            if provider is None:
-                provider = self.llm_config.provider
-            
-            # 使用配置中的模型（如果未指定）
-            if model is None:
-                model = self.llm_config.get_model()
-            
-            return self._call_provider(prompt, model, provider, return_usage)
-        
-        except Exception as e:
-            print(f"❌ LLM API调用失败: {e}")
-            if return_usage:
-                return ("", {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
-            return ""
+        last_err = None
+        for attempt in range(3):
+            try:
+                # 使用配置中的提供商（如果未指定）
+                if provider is None:
+                    provider = self.llm_config.provider
+
+                # 使用配置中的模型（如果未指定）
+                if model is None:
+                    model = self.llm_config.get_model()
+
+                return self._call_provider(prompt, model, provider, return_usage)
+            except Exception as e:
+                last_err = e
+                wait = 3 * (attempt + 1)
+                print(f"⚠️  LLM调用失败 (尝试 {attempt+1}/3): {e} | {wait}s后重试")
+                time.sleep(wait)
+
+        print(f"❌ LLM API调用失败(3次重试均失败): {last_err}")
+        if return_usage:
+            return ("", {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
+        return ""
     
     def _call_provider(self, prompt: str, model: str, provider: str, return_usage: bool = False):
         """调用指定提供商的API"""
