@@ -19,11 +19,17 @@ def build_layer2_extraction_prompt(fragment_text, session_time, layer1_entities,
     Returns:
         str: 构建的prompt
     """
-    # 格式化实体列表
-    entities_str = "\n".join([
-        f"- {entity.get('name', '')}: {entity.get('content', '')}" 
-        for entity in layer1_entities
-    ]) if layer1_entities else "No entities available"
+    # 格式化实体列表（截断到最近100个，防止prompt随构建进度无限膨胀拖慢API）
+    if layer1_entities:
+        recent_entities = layer1_entities[-100:]
+        entities_str = "\n".join([
+            f"- {entity.get('name', '')}: {entity.get('content', '')}"
+            for entity in recent_entities
+        ])
+        if len(layer1_entities) > 100:
+            entities_str = f"(showing latest 100 of {len(layer1_entities)} entities)\n" + entities_str
+    else:
+        entities_str = "No entities available"
     
     # 格式化已有Layer2节点信息
     existing_nodes_section = ""
