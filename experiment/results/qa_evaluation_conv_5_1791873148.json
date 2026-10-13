@@ -1,0 +1,2638 @@
+{
+  "conversation_idx": 5,
+  "namespace": "locomo_conv_5",
+  "model": "gpt-4.1-mini",
+  "total_questions": 123,
+  "total_time": 1829.0853035449982,
+  "total_wall_time": 117.11935138702393,
+  "results": [
+    {
+      "index": 1,
+      "question": "Which year did Audrey adopt the first three of her dogs?",
+      "question_tokens": 12,
+      "answer": "2020",
+      "expected_answer": "2020",
+      "category": 2,
+      "reason": "STATE node from 27 March 2023 indicates Audrey has had Pepper, Precious, and Panda for 3 years at that time.",
+      "elapsed_time": 29.215405464172363,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 39,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "When did Andrew start his new job as a financial analyst?",
+      "question_tokens": 12,
+      "answer": "the week before 27 March 2023",
+      "expected_answer": "The week before March 27, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 27 March 2023, Andrew started his new job as a Financial Analyst last week.",
+      "elapsed_time": 13.70976710319519,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "What kind of indoor activities has Andrew pursued with his girlfriend?",
+      "question_tokens": 12,
+      "answer": "Playing board games and cooking together indoors.",
+      "expected_answer": "boardgames, volunteering at pet shelter, wine tasting, growing flowers",
+      "category": 1,
+      "reason": "Based on events and context describing Andrew and his girlfriend's activities, including a board game night and cooking indoors due to lack of dog-friendly outdoor rental spots.",
+      "elapsed_time": 14.268904685974121,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "What kind of places have Andrew and his girlfriend checked out around the city?",
+      "question_tokens": 15,
+      "answer": "New cafes in the city, parks outside the city, and hiking spots in nature.",
+      "expected_answer": "cafes, new places to eat, open space for hikes, pet shelter, wine tasting event, park",
+      "category": 1,
+      "reason": "Based on multiple event records involving Andrew and his girlfriend, they have checked out new cafes in the city, parks outside the city, and hiking spots. Specific events include trying a new cafe with pastries, discovering a cool park outside town during a bike ride, and hiking at a recently discovered natural spot.",
+      "elapsed_time": 18.704793453216553,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "When did Audrey make muffins for herself?",
+      "question_tokens": 9,
+      "answer": "The week before 16 April 2023",
+      "expected_answer": "The week of April 3rd to 9th",
+      "category": 2,
+      "reason": "Based on the event dated the week before 16 April 2023, Audrey made some of her favorite pastries then, which includes muffins made for herself.",
+      "elapsed_time": 15.871460676193237,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "When did Audrey see a hummingbird?",
+      "question_tokens": 8,
+      "answer": "The week before 3 May 2023",
+      "expected_answer": "first week of May 2023",
+      "category": 2,
+      "reason": "Based on the event recorded the week before 3 May 2023, Audrey saw a hummingbird while on a hike.",
+      "elapsed_time": 14.788826942443848,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "When did Audrey adopt Pixie?",
+      "question_tokens": 7,
+      "answer": "In the last few days before 2 April 2023",
+      "expected_answer": "around April 2, 2023",
+      "category": 2,
+      "reason": "Based on the event describing Audrey and Andrew discussing adopting Pixie within a few days before 2 April 2023, indicating Pixie was adopted very recently at that time.",
+      "elapsed_time": 20.876412868499756,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "How many years passed between Audrey adopting Pixie and her other three dogs?",
+      "question_tokens": 15,
+      "answer": "Approximately 3 years",
+      "expected_answer": "three years",
+      "category": 2,
+      "reason": "State information shows Audrey had Pepper, Precious, and Panda for 3 years as of March 2023, and Pixie was adopted recently within days before April 2023.",
+      "elapsed_time": 12.367466926574707,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "Did Andrew have a pet dog during March 2023?",
+      "question_tokens": 12,
+      "answer": "No",
+      "expected_answer": "No",
+      "category": 2,
+      "reason": "STATE at 27 March 2023 indicates Andrew currently does not have any pets; other events show he adopted dogs later in 2023.",
+      "elapsed_time": 30.615158796310425,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 69,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "What kind of classes or groups has Audrey joined to take better care of her dogs?",
+      "question_tokens": 17,
+      "answer": "Audrey has joined agility classes, a dog grooming course, a dog owners group, obedience training sessions, and organizes doggie playdates to better care for her dogs.",
+      "expected_answer": "positive reinforcement training workshop to bond with pets, dog training course, agility training course, grooming course, dog-owners group",
+      "category": 1,
+      "reason": "Based on multiple event nodes and fragments describing Audrey's activities, including agility classes twice a week, a dog grooming course, weekly dog owners group meetups, obedience training, and doggie playdates.",
+      "elapsed_time": 15.966463804244995,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When did Audrey's positive reinforcement training course for dogs take place?",
+      "question_tokens": 13,
+      "answer": "Shortly before 11 May 2023",
+      "expected_answer": "June, 2023",
+      "category": 2,
+      "reason": "Based on the event where Audrey saw a flyer about a positive reinforcement training class recently before 11 May 2023 and decided to sign up, indicating the course took place around that time.",
+      "elapsed_time": 20.289264917373657,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "When did Andrew go rock climbing?",
+      "question_tokens": 7,
+      "answer": "Insufficient information",
+      "expected_answer": "June 11, 2023",
+      "category": 2,
+      "reason": "No event or information in the knowledge graph directly mentions Andrew going rock climbing; the only rock climbing event involves the assistant and friends, not Andrew.",
+      "elapsed_time": 33.38002038002014,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "What outdoor activities has Andrew done other than hiking in nature?",
+      "question_tokens": 12,
+      "answer": "Fishing, kayaking, rock climbing, birdwatching, camping, and bike riding.",
+      "expected_answer": "rock climbing, fishing, camping",
+      "category": 1,
+      "reason": "Based on event and entity information about Andrew's outdoor activities beyond hiking, including recent events and ongoing states.",
+      "elapsed_time": 13.658827543258667,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "When did Audrey move to a new place?",
+      "question_tokens": 9,
+      "answer": "Insufficient information",
+      "expected_answer": "June 2023",
+      "category": 2,
+      "reason": "No event or state node explicitly mentions Audrey moving to a new place or changing residence.",
+      "elapsed_time": 32.41631555557251,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 74,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "What is something that Andrew really misses while working in the city?",
+      "question_tokens": 13,
+      "answer": "Being outdoors in nature, especially hiking and visiting parks",
+      "expected_answer": "being in nature",
+      "category": 1,
+      "reason": "Multiple state and context nodes from April to November 2023 consistently indicate Andrew misses being outdoors, nature, hiking, and peaceful open spaces due to city living constraints and work demands.",
+      "elapsed_time": 16.574416637420654,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "What is a shared frustration regarding dog ownership for Audrey and Andrew?",
+      "question_tokens": 13,
+      "answer": "Difficulty finding dog-friendly housing",
+      "expected_answer": "Not being able to find pet friendly spots.",
+      "category": 1,
+      "reason": "Based on multiple states and contexts, both Audrey and Andrew face challenges related to finding dog-friendly rental places, which limits Andrew's outdoor activities with dogs and affects their shared dog-related lifestyle.",
+      "elapsed_time": 15.87480354309082,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "When is Andrew going to go hiking with Audrey?",
+      "question_tokens": 10,
+      "answer": "4 November 2023",
+      "expected_answer": "August",
+      "category": 2,
+      "reason": "Based on event information from late October 2023, Andrew and Audrey planned a hike together on the Saturday following 28 October 2023, specifically on 4 November 2023, including their dogs on a dog-friendly trail by the lake.",
+      "elapsed_time": 20.018844842910767,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "How many times did Audrey and Andew plan to hike together?",
+      "question_tokens": 13,
+      "answer": "Three times",
+      "expected_answer": "three times",
+      "category": 1,
+      "reason": "Based on multiple event nodes describing planning of hikes involving Audrey and Andrew together, including specific dates and future plans.",
+      "elapsed_time": 15.40845537185669,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "Where did Audrey get Pixie from?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "breeder",
+      "category": 1,
+      "reason": "No direct information in the knowledge graph or event fragments specifies where Audrey got Pixie from.",
+      "elapsed_time": 29.012146472930908,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 70,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\": \"WRONG\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "What is an indoor activity that Andrew would enjoy doing while make his dog happy?",
+      "question_tokens": 16,
+      "answer": "Playing indoor games with toys",
+      "expected_answer": "cook dog treats",
+      "category": 3,
+      "reason": "Based on recent states and events, Andrew keeps his dogs active and entertained indoors with toys and games due to limited outdoor options.",
+      "elapsed_time": 18.408138513565063,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "Which meat does Audrey prefer eating more than others?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "chicken",
+      "category": 3,
+      "reason": "No information in the knowledge graph or events mentions Audrey's preference for any specific type of meat.",
+      "elapsed_time": 25.5370090007782,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 79,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "What are the classes that Audrey took for her dogs to?",
+      "question_tokens": 12,
+      "answer": "dog grooming course, positive reinforcement training class, obedience training, and agility classes",
+      "expected_answer": "Positive reinforcement training class for bonding, dog training course, agility class",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing Audrey's activities with her dogs, she took a dog grooming course, a positive reinforcement training class, obedience training, and agility classes.",
+      "elapsed_time": 9.5657057762146,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "Where did Andrew go during the first weekend of August 2023?",
+      "question_tokens": 14,
+      "answer": "camping trip",
+      "expected_answer": "camping with girlfriend",
+      "category": 2,
+      "reason": "Based on the event dated 5-6 August 2023, Andrew went camping with Toby and the assistant's girlfriend during that weekend, which corresponds to the first weekend of August 2023.",
+      "elapsed_time": 10.336987495422363,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "What are some problems that Andrew faces before he adopted Toby?",
+      "question_tokens": 12,
+      "answer": "Difficulty finding dog-friendly rental spots restricting outdoor activities; Toby being very young, making hiking and bonding through outdoor adventures challenging.",
+      "expected_answer": "Finding the right dog and pet-friendly apartments close to open spaces",
+      "category": 1,
+      "reason": "Derived from STATE and CONTEXT nodes describing Andrew's challenges before adopting Toby, including city living limitations and Toby's young age affecting outdoor activities.",
+      "elapsed_time": 12.838072299957275,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "Did Audrey and Andrew grow up with a pet dog?",
+      "question_tokens": 11,
+      "answer": "Andrew grew up with a pet dog named Max; Audrey did not.",
+      "expected_answer": "Yes",
+      "category": 1,
+      "reason": "Entity information shows Andrew had a childhood dog named Max, and Audrey has had her dogs for about 3 years, but no mention of Audrey having a dog during her childhood.",
+      "elapsed_time": 12.318766117095947,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "When did Andrew and his girlfriend go fishing?",
+      "question_tokens": 9,
+      "answer": "The weekend of 19-20 August 2023",
+      "expected_answer": "weekend before August 24, 2023",
+      "category": 2,
+      "reason": "Based on event_19, Andrew and his girlfriend went fishing at a nearby lake on the weekend of 19-20 August 2023.",
+      "elapsed_time": 8.79459524154663,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "What is the biggest stressor in Andrew's life besides not being able to hike frequently?",
+      "question_tokens": 18,
+      "answer": "stressful work and difficulty balancing work and personal life",
+      "expected_answer": "work",
+      "category": 1,
+      "reason": "Multiple state and context nodes indicate Andrew is currently experiencing significant work-related stress and difficulty balancing work and personal life, which impacts his outdoor activities and emotional wellbeing.",
+      "elapsed_time": 9.425001859664917,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "How does Andrew feel about his current work?",
+      "question_tokens": 9,
+      "answer": "stressed and challenged; he finds his current work tough and it disrupts his ability to enjoy outdoor activities that bring him peace",
+      "expected_answer": "Stressful",
+      "category": 1,
+      "reason": "Based on multiple recent STATE nodes from September to November 2023 describing Andrew's experience with his new job and work-life balance, including his feelings of stress, difficulty finding balance, and emotional void caused by limited outdoor time due to work demands and city living.",
+      "elapsed_time": 19.470878839492798,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "What is something that Audrey often dresses up her dogs with?",
+      "question_tokens": 12,
+      "answer": "personalized tags",
+      "expected_answer": "Hats",
+      "category": 1,
+      "reason": "Based on the event where Audrey showed pictures of her dogs wearing new collars and tags, and the mention of personalized tags reflecting affection for each pet.",
+      "elapsed_time": 19.265559434890747,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 36,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "What are the names of Audrey's dogs?",
+      "question_tokens": 9,
+      "answer": "Pepper, Panda, Precious, Pixie",
+      "expected_answer": "Pepper, Precious, Panda, and Pixie",
+      "category": 1,
+      "reason": "Entity nodes directly list Audrey's four dogs by name as Pepper, Panda, Precious, and Pixie.",
+      "elapsed_time": 11.196163177490234,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "When is Andrew planning to go to the beach with his girlfriend?",
+      "question_tokens": 13,
+      "answer": "November 2023",
+      "expected_answer": "November 2023",
+      "category": 2,
+      "reason": "Based on the event from 1 October 2023, Andrew and his girlfriend planned to go to the beach next month with their dog Toby.",
+      "elapsed_time": 9.634353876113892,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "What has Andrew done with his dogs?",
+      "question_tokens": 8,
+      "answer": "Andrew has adopted and cared for multiple dogs (Toby, Buddy, Scout), keeps them active and entertained indoors with toys and games due to city living constraints, takes them on walks, is building strong bonds especially with his puppy Toby, is leash-training Scout during initial outdoor exposure, plans to take them to the groomer soon, and involves them in outdoor activities like beach visits.",
+      "expected_answer": "Taking walks and hiking",
+      "category": 1,
+      "reason": "Used multiple event and state nodes describing Andrew's activities with his dogs Toby, Buddy, and Scout, including adoption, indoor entertainment, leash training, grooming plans, and outdoor walks.",
+      "elapsed_time": 10.851587057113647,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "What kind of tattoo does Audrey have on her arm?",
+      "question_tokens": 11,
+      "answer": "A tattoo of her four dogs.",
+      "expected_answer": "Tattoos of her four dogs.",
+      "category": 1,
+      "reason": "Based on event information and conversation fragments, Audrey has a tattoo on her arm depicting her four dogs, symbolizing her deep emotional connection to them.",
+      "elapsed_time": 8.0998375415802,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "What can Andrew potentially do to improve his stress and accomodate his living situation with his dogs?",
+      "question_tokens": 19,
+      "answer": "Andrew can improve his stress and accommodate his living situation by keeping his dogs active indoors with toys and games, continuing simple self-care routines like walks and coffee breaks, exploring hobbies such as cooking, and working with his girlfriend to provide a safe, nurturing environment for their dogs including leash training and comfort items for the new dog.",
+      "expected_answer": "Change to a hybrid or remote job so he can move away from the city to the suburbs to have a larger living space and be closer to nature.",
+      "category": 3,
+      "reason": "Based on recent states and events, Andrew manages city living stress by keeping his dogs active indoors with toys and games, incorporating simple self-care like coffee and walks, exploring hobbies such as cooking, and coordinating with his girlfriend to create a nurturing environment for their dogs including proper care and leash training for the new dog Scout.",
+      "elapsed_time": 14.694307804107666,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "How many months passed between Andrew adopting Toby and Buddy?",
+      "question_tokens": 11,
+      "answer": "Approximately three months",
+      "expected_answer": "three months",
+      "category": 2,
+      "reason": "Toby was adopted around 11 July 2023, and Buddy was adopted recently before 19 October 2023, indicating about three months between the two adoptions.",
+      "elapsed_time": 8.101437091827393,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "What are the names of Andrew's dogs?",
+      "question_tokens": 9,
+      "answer": "Toby, Buddy, and Scout",
+      "expected_answer": "Toby, Scout, Buddy",
+      "category": 1,
+      "reason": "Based on multiple ENTITY nodes and STATE nodes describing Andrew's current dogs, Toby and Buddy are consistently identified as his dogs. Additionally, a recent EVENT mentions the adoption of a new dog named Scout, who is also now part of Andrew's dogs.",
+      "elapsed_time": 11.602581262588501,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "What are some foods that Audrey likes eating?",
+      "question_tokens": 9,
+      "answer": "pastries, sushi",
+      "expected_answer": "chicken pot pie, chicken roast, blueberry muffins, sushi",
+      "category": 1,
+      "reason": "Based on events describing Audrey making and enjoying pastries, planning a pastry party, and ordering sushi for dinner, these foods are directly linked to her preferences.",
+      "elapsed_time": 10.582244873046875,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "When did Audrey get into an accident in the park?",
+      "question_tokens": 11,
+      "answer": "The week before 24 October 2023",
+      "expected_answer": "between October 19 and 24, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded the week before 24 October 2023, Audrey had an accident while playing with her pups at the park.",
+      "elapsed_time": 9.685065031051636,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "When did Andrew and his girlfriend go on a wine tasting trip?",
+      "question_tokens": 13,
+      "answer": "The weekend of 14-15 October 2023",
+      "expected_answer": "the weekend before October 24, 2023",
+      "category": 2,
+      "reason": "Based on the event dated the weekend of 14-15 October 2023, Andrew and his girlfriend went to a wine tasting trip together.",
+      "elapsed_time": 17.080777645111084,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "What did Audrey get wtih having so many dogs?",
+      "question_tokens": 11,
+      "answer": "Joy, love, companionship, and a deep emotional bond",
+      "expected_answer": "Companionship",
+      "category": 1,
+      "reason": "Based on multiple states and events describing Audrey's relationship with her dogs, including her emotional attachment, joy, companionship, and the tattoos she got representing them.",
+      "elapsed_time": 7.92271876335144,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "What is a good place for dogs to run around freely and meet new friends?",
+      "question_tokens": 16,
+      "answer": "A dog park",
+      "expected_answer": "The dog park",
+      "category": 1,
+      "reason": "Multiple recent events and states describe dog parks as specific outdoor places where dogs run freely, socialize, and meet new friends, supported by descriptions of doggy playdates and open park areas used for off-leash running and socialization.",
+      "elapsed_time": 10.000887632369995,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "What are the breeds of Audrey's dogs?",
+      "question_tokens": 9,
+      "answer": "Two Jack Russell mixes and two Chihuahua mixes.",
+      "expected_answer": "Mongrel mixed with Lab for Pepper and Panda. Mongrel mixed with Chihuahua for Precious and Pixie.",
+      "category": 1,
+      "reason": "Entity nodes and multiple state/context nodes consistently identify Audrey's four dogs as two Jack Russell mixes and two Chihuahua mixes.",
+      "elapsed_time": 9.65015697479248,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "What technique is Audrey using to discipline her dogs?",
+      "question_tokens": 10,
+      "answer": "Positive reinforcement training",
+      "expected_answer": "Positive reinforcement",
+      "category": 1,
+      "reason": "Based on the context and state information from 11 May 2023 and related events, Audrey uses positive reinforcement training techniques focused on rewards rather than punishment to discipline her dogs.",
+      "elapsed_time": 10.96985411643982,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "Which US state do Audrey and Andrew potentially live in?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "Minnesota",
+      "category": 3,
+      "reason": "Context nodes indicate both live in the city; Andrew is searching for dog-friendly rentals but no specific state is named.",
+      "elapsed_time": 25.69562602043152,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 37,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "Which national park could Audrey and Andrew be referring to in their conversations?",
+      "question_tokens": 14,
+      "answer": "the national park Andrew showed Audrey, a remote hiking spot with trails by a lake",
+      "expected_answer": "Voyageurs National Park",
+      "category": 3,
+      "reason": "Events and contexts describe Audrey and Andrew planning hikes and outdoor trips to a remote, dog-friendly natural area with trails and a lake, identified as a national park visited by Andrew and referenced in their conversations.",
+      "elapsed_time": 10.079731702804565,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "How many pets will Andrew have, as of December 2023?",
+      "question_tokens": 14,
+      "answer": "Three",
+      "expected_answer": "three",
+      "category": 2,
+      "reason": "Latest states and events from November 2023 show Andrew has three dogs: Toby, Buddy, and Scout.",
+      "elapsed_time": 26.178509950637817,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "How many pets did Andrew have, as of September 2023?",
+      "question_tokens": 14,
+      "answer": "Two dogs",
+      "expected_answer": "one",
+      "category": 2,
+      "reason": "STATE and EVENT nodes from September to November 2023 show Andrew had two dogs, Toby and Buddy, and adopted a third dog, Scout, by late November 2023. In September 2023, he had Toby and Buddy.",
+      "elapsed_time": 24.103138208389282,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "How many months passed between Andrew adopting Buddy and Scout",
+      "question_tokens": 10,
+      "answer": "Approximately 1 month",
+      "expected_answer": "one month",
+      "category": 2,
+      "reason": "Based on event timestamps, Buddy was adopted around mid-October 2023 and Scout was adopted in late November 2023, about one month apart.",
+      "elapsed_time": 9.752889394760132,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "What does Andrew view his pets as?",
+      "question_tokens": 8,
+      "answer": "Affectionate companions and valued emotional support",
+      "expected_answer": "Family",
+      "category": 1,
+      "reason": "Multiple state and entity nodes describe Andrew's affectionate, emotionally significant bond with his dogs, viewing them as companions who bring joy, emotional support, and are integrated into his outdoor and social activities.",
+      "elapsed_time": 11.011354446411133,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "What does Audrey view her pets as?",
+      "question_tokens": 8,
+      "answer": "She views her pets as her beloved fur babies and important family members.",
+      "expected_answer": "Family",
+      "category": 1,
+      "reason": "Multiple state and entity nodes describe Audrey's emotional attachment to her four dogs, referring to them as her 'four fur babies' and 'little family' who bring her joy, love, and companionship.",
+      "elapsed_time": 8.748133182525635,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "What is a skill that Audrey learned to take care of her dogs?",
+      "question_tokens": 14,
+      "answer": "Dog grooming",
+      "expected_answer": "Grooming",
+      "category": 1,
+      "reason": "Based on events from August 2023 and recent sessions, Audrey took a dog grooming course and learned techniques to groom her dogs herself, emphasizing patience, gentle care, and attention to sensitive areas.",
+      "elapsed_time": 17.348394870758057,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "What items has Audrey bought or made for her dogs?",
+      "question_tokens": 11,
+      "answer": "Audrey has bought new collars and tags, new beds, and toys for her dogs. She has also made homemade goodies.",
+      "expected_answer": "dog tags, toys, dog beds, collars",
+      "category": 1,
+      "reason": "Based on multiple event nodes describing Audrey's recent purchases and creations for her dogs, including new collars and tags, new beds, toys from a pet store, and homemade goodies.",
+      "elapsed_time": 10.201462268829346,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "What is something that Andrew could do to make birdwatching hobby to fit in his city schedule?",
+      "question_tokens": 20,
+      "answer": "Plan birdwatching outings in nearby parks or green spaces using portable equipment to fit into his city schedule.",
+      "expected_answer": "Install a bird feeder outside where he can see the birds without going outdoors.",
+      "category": 3,
+      "reason": "Based on events and states showing Andrew adapts to city living by visiting nearby parks and hikes whenever possible, and plans birdwatching trips with portable gear like binoculars and notebooks.",
+      "elapsed_time": 6.8354363441467285,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "What is a career that Andrew could potentially pursue with his love for animals and nature?",
+      "question_tokens": 17,
+      "answer": "veterinarian, dog groomer, wildlife biologist, or animal shelter worker",
+      "expected_answer": "Park ranger or a similar position working for the National Park Services.",
+      "category": 3,
+      "reason": "Andrew's interests and activities include a love for animals, especially dogs and birds, enjoyment of nature and outdoor activities, knowledge of ecological systems, and an ongoing interest in learning dog grooming. He and his girlfriend have volunteered at a pet shelter and engage in dog-related care and training.",
+      "elapsed_time": 9.0725417137146,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "What activity do Audrey's dogs like to do in the dog park?",
+      "question_tokens": 14,
+      "answer": "Playing Fetch and Frisbee, running around, and socializing",
+      "expected_answer": "Play fetch with ball and frisbee, run around and meet other dogs",
+      "category": 1,
+      "reason": "Based on multiple STATE and EVENT nodes describing Audrey's dogs at the dog park, they enjoy socializing, playing Fetch and Frisbee, and running around for hours.",
+      "elapsed_time": 8.827613353729248,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "When did Andrew make his dogs a fun indoor area?",
+      "question_tokens": 11,
+      "answer": "By early November 2023",
+      "expected_answer": "few days before November 22, 2023",
+      "category": 2,
+      "reason": "The knowledge graph shows Andrew has been keeping his dogs entertained indoors with toys and games as of 4 November 2023, indicating he made a fun indoor area for them by then. There is no earlier specific event date for creating the indoor area, but the current state confirms its existence at that time.",
+      "elapsed_time": 9.872437953948975,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "Has Andrew moved into a new apartment for his dogs?",
+      "question_tokens": 11,
+      "answer": "No; Andrew has not moved into a new apartment for his dogs yet.",
+      "expected_answer": "No",
+      "category": 1,
+      "reason": "Recent states and events show Andrew is still searching for a dog-friendly place to live and managing city living for his dogs without having moved to a new apartment specifically for them.",
+      "elapsed_time": 10.371639728546143,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "When did Andrew adopt Scout?",
+      "question_tokens": 6,
+      "answer": "In mid-November 2023, a few days before 22 November 2023",
+      "expected_answer": "few days before November 2023",
+      "category": 2,
+      "reason": "Based on the event at 9:02 am on 22 November 2023, Andrew and his girlfriend adopted Scout recently, described as 'the other day' relative to that timestamp.",
+      "elapsed_time": 8.523792266845703,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "What did Audrey eat for dinner on October 24, 2023?",
+      "question_tokens": 15,
+      "answer": "Sushi",
+      "expected_answer": "sushi",
+      "category": 2,
+      "reason": "Event on 24 October 2023 at 10:14 am states Audrey ordered sushi for dinner that night.",
+      "elapsed_time": 26.090254545211792,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 78,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "How long has it been since Andrew adopted his first pet, as of November 2023?",
+      "question_tokens": 19,
+      "answer": "Since about one month as of November 2023",
+      "expected_answer": "4 months",
+      "category": 2,
+      "reason": "The earliest adoption event involving Andrew's pets is the recent adoption of Buddy in October 2023, with no earlier adoption events recorded. Prior to that, Andrew did not have pets as of March 2023. Therefore, the first pet adoption happened around October 2023.",
+      "elapsed_time": 9.6978018283844,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "How many dogs does Andrew have?",
+      "question_tokens": 7,
+      "answer": "Three",
+      "expected_answer": "3",
+      "category": 1,
+      "reason": "Multiple entity nodes and recent state/event information confirm Andrew owns three dogs: Toby, Buddy, and Scout.",
+      "elapsed_time": 28.20851230621338,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "Which specific type of bird mesmerizes Andrew?",
+      "question_tokens": 9,
+      "answer": "eagles",
+      "expected_answer": "Eagles",
+      "category": 4,
+      "reason": "Entity and context nodes specify Andrew admires birds, especially eagles, for their strength and gracefulness.",
+      "elapsed_time": 20.72420024871826,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 34,
+        "expanded_nodes": 54,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "What did Andrew express missing about exploring nature trails with his family's dog?",
+      "question_tokens": 15,
+      "answer": "He expressed missing the peacefulness, emotional connection, and the ability to hike and explore nature trails with his family's dog.",
+      "expected_answer": "The peaceful moments",
+      "category": 4,
+      "reason": "States and contexts from April and October 2023 describe Andrew missing peacefulness, connection, and the ability to hike and explore nature trails with his dogs due to city living and lack of dog-friendly rental spots.",
+      "elapsed_time": 10.890009641647339,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "What kind of pastries did Andrew and his girlfriend have at the cafe?",
+      "question_tokens": 15,
+      "answer": "croissants, muffins, and tarts",
+      "expected_answer": "croissants, muffins, and tarts",
+      "category": 4,
+      "reason": "Based on the event from the weekend of 8-9 April 2023 where Andrew and his girlfriend visited a new cafe in the city and enjoyed pastries, specifically croissants, muffins, and tarts.",
+      "elapsed_time": 8.540128231048584,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "What kind of flowers does Audrey have a tattoo of?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "sunflowers",
+      "category": 4,
+      "reason": "No direct information about the specific kind of flowers in Audrey's tattoo is available in the knowledge graph; only tattoos related to her dogs are mentioned.",
+      "elapsed_time": 22.0592839717865,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 49,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "What does Audrey do during dog playdates in the park?",
+      "question_tokens": 12,
+      "answer": "During dog playdates in the park, Audrey organizes and supervises her dogs as they run, socialize, play fetch and Frisbee, and she chats with other dog owners.",
+      "expected_answer": "chat with people while dogs make new friends",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes describing Audrey's dog playdates and park activities, including details from May 3, 2023, and ongoing states, Audrey organizes doggie playdates where her dogs run, mingle, play fetch and Frisbee, and she chats with other dog owners while supervising the dogs' socialization and exercise.",
+      "elapsed_time": 7.780221462249756,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "What type of dog was Andrew looking to adopt based on his living space?",
+      "question_tokens": 15,
+      "answer": "a smaller dog",
+      "expected_answer": "smaller dog",
+      "category": 4,
+      "reason": "Context from 6 May 2023 indicates Andrew considers a smaller dog best suited for his apartment living space, balancing exercise needs.",
+      "elapsed_time": 8.683379650115967,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "Where does Andrew want to live to give their dog a large, open space to run around?",
+      "question_tokens": 19,
+      "answer": "Near a park or woods",
+      "expected_answer": "near a park or woods",
+      "category": 4,
+      "reason": "Context from 6 May 2023 states Andrew prefers to live near a park or woods to provide a large open space for his dog to run and stay close to nature.",
+      "elapsed_time": 8.994640827178955,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "Why did Audrey sign up for a workshop about bonding with pets?",
+      "question_tokens": 13,
+      "answer": "To learn new techniques to strengthen her bond with her dogs.",
+      "expected_answer": "Strengthen the bond with her pets",
+      "category": 4,
+      "reason": "Based on the event from May 2023 where Audrey signed up for a workshop about bonding with her pets to learn new techniques to strengthen her bond with her dogs.",
+      "elapsed_time": 9.74618935585022,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "How did Audrey hear about the workshop on bonding with pets?",
+      "question_tokens": 12,
+      "answer": "She saw a flyer at her local pet store and decided to sign up after meeting a friendly volunteer dog at the store.",
+      "expected_answer": "Saw a workshop flyer at the local pet store",
+      "category": 4,
+      "reason": "Based on the event before 11 May 2023 where Audrey saw a flyer at her local pet store about a positive reinforcement training class and decided to sign up after meeting a volunteer there.",
+      "elapsed_time": 11.489765882492065,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "What type of training was the workshop Audrey signed up for in May 2023?",
+      "question_tokens": 17,
+      "answer": "A workshop about bonding with her pets",
+      "expected_answer": "Positive reinforcement training",
+      "category": 4,
+      "reason": "Based on the event on 11 May 2023, Audrey signed up for a workshop about bonding with her pets, aiming to learn new techniques to strengthen her bond with her dogs.",
+      "elapsed_time": 12.776285886764526,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "How did Audrey describe she dog he met at the pet store?",
+      "question_tokens": 13,
+      "answer": "Insufficient information",
+      "expected_answer": "Friendly and playful",
+      "category": 4,
+      "reason": "No direct description from Audrey about a dog she met at the pet store is available in the provided information.",
+      "elapsed_time": 38.22127318382263,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 31,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "Why did Audrey think positive reinforcement training is important for pets?",
+      "question_tokens": 12,
+      "answer": "Because it fosters strong bonds and positive behavior by using rewards instead of punishment, which helps avoid hurting her dogs.",
+      "expected_answer": "To have pets learn how to behave in a positive way",
+      "category": 4,
+      "reason": "Based on the definition of positive reinforcement training and Audrey's preference for avoiding punishment to prevent hurting her dogs, as well as her observation that her dogs respond well to rewards and encouragement.",
+      "elapsed_time": 10.987391233444214,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "What challenge is Andrew facing in their search for a pet?",
+      "question_tokens": 12,
+      "answer": "Difficulty finding dog-friendly rental housing",
+      "expected_answer": "Finding a pet-friendly spot in the city",
+      "category": 4,
+      "reason": "Multiple STATE and CONTEXT nodes indicate Andrew's ongoing difficulty finding dog-friendly rental places in the city, which limits his ability to have a suitable living environment for pets and restricts outdoor activities with dogs.",
+      "elapsed_time": 10.439994096755981,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "How does Andrew feel about their search for a pet-friendly place?",
+      "question_tokens": 13,
+      "answer": "frustrated and challenged",
+      "expected_answer": "Discouraged but determined",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes from 2023, Andrew is still searching for a dog-friendly place to live and finds it challenging, which limits his outdoor activities and causes him to pursue indoor hobbies instead.",
+      "elapsed_time": 10.546708345413208,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What outdoor activities does Andrew plan on trying after the rock climbing class?",
+      "question_tokens": 14,
+      "answer": "kayaking and bungee jumping",
+      "expected_answer": "kayaking and bungee jumping",
+      "category": 4,
+      "reason": "State since 4 June 2023 indicates Andrew is motivated to try kayaking and bungee jumping after the recent rock climbing class.",
+      "elapsed_time": 12.581798076629639,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "How long does Audrey typically walk her dogs for?",
+      "question_tokens": 10,
+      "answer": "Audrey typically walks her dogs multiple times a day, with walks ranging from short strolls to hikes lasting up to two hours.",
+      "expected_answer": "about an hour",
+      "category": 4,
+      "reason": "Based on multiple event nodes describing Audrey's dog walking habits, including frequent walks multiple times a day, hikes lasting up to two hours, and regular park strolls.",
+      "elapsed_time": 10.974846124649048,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "What did Audrey set up in the backyard for their dogs on June 26, 2023?",
+      "question_tokens": 20,
+      "answer": "A doggy play area with agility equipment and toys",
+      "expected_answer": "a doggy play area with agility stuff and toys",
+      "category": 4,
+      "reason": "Based on the event dated 26 June 2023, Audrey moved into a new house with a bigger backyard and set up a doggy play area with agility equipment and toys for her dogs.",
+      "elapsed_time": 10.139015674591064,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "What did Audrey and her friends stumble across during a hike a few years back, as mentioned on June 26, 2023?",
+      "question_tokens": 27,
+      "answer": "a stunning mountain lake",
+      "expected_answer": "a stunning lake in the mountains",
+      "category": 4,
+      "reason": "Based on the event dated 26 June 2023 and related timeline information, Audrey and her friends discovered a stunning mountain lake during a hike a few years back, where they enjoyed peaceful and calming moments.",
+      "elapsed_time": 7.9143500328063965,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "What is Audrey's favorite recipe that she shares with Andrew on 3 July, 2023?",
+      "question_tokens": 20,
+      "answer": "Insufficient information",
+      "expected_answer": "Chicken Pot Pie",
+      "category": 4,
+      "reason": "No event or fragment specifically mentions Audrey's favorite recipe shared with Andrew on 3 July 2023 or any recipe details on that date.",
+      "elapsed_time": 24.90470814704895,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 78,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "What dish is one of Audrey's favorite dishes that includes garlic and is shared with Andrew on 3 July, 2023?",
+      "question_tokens": 26,
+      "answer": "Roasted Chicken",
+      "expected_answer": "Roasted Chicken",
+      "category": 4,
+      "reason": "The knowledge graph states that Roasted Chicken is a favorite comfort meal of Audrey, featuring garlic as an ingredient, and cooking is a shared relaxing activity for Audrey and Andrew on 3 July 2023.",
+      "elapsed_time": 9.000040769577026,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "What did Andrew and his GF do on the Monday before July 24, 2023?",
+      "question_tokens": 19,
+      "answer": "They volunteered at a pet shelter.",
+      "expected_answer": "volunteered at a pet shelter",
+      "category": 4,
+      "reason": "Based on the event dated Monday 24 July 2023, Andrew and his girlfriend volunteered at a pet shelter together.",
+      "elapsed_time": 7.290741920471191,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "What is the name of Audrey's childhood dog?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "Max",
+      "category": 4,
+      "reason": "Entities listing Audrey's dogs include Pepper, Panda, Precious, and Pixie; no specific mention of a childhood dog name is given.",
+      "elapsed_time": 29.09293293952942,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What special memories does Audrey have with her childhood dog, Max?",
+      "question_tokens": 13,
+      "answer": "Insufficient information",
+      "expected_answer": "Long walks in the neighborhood, exploring new paths, sharing worries and hopes",
+      "category": 4,
+      "reason": "No information in the knowledge graph directly links Audrey's childhood dog Max or any special memories she has with him; the only childhood dog memories mentioned relate to Andrew and his dog Max.",
+      "elapsed_time": 28.403862237930298,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 27,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "What are some of the personalities of Audrey's four fur babies?",
+      "question_tokens": 13,
+      "answer": "The oldest dog is relaxed and wise, the second is playful and ready for games, the third is naughty but cuddly, and the youngest is lively and adventurous.",
+      "expected_answer": "oldest is relaxed, second is playful, third can be naughty but loves cuddles, youngest is full of life",
+      "category": 4,
+      "reason": "Used the state descriptions from 27 July 2023 and related entity details about Audrey's four dogs.",
+      "elapsed_time": 10.202311515808105,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What type of classes did Audrey start with her pups recently on 4 August, 2023?",
+      "question_tokens": 20,
+      "answer": "agility classes",
+      "expected_answer": "Agility classes",
+      "category": 4,
+      "reason": "Based on the event dated 4 August 2023, Audrey recently started agility classes with her dogs at a dog park, practicing twice a week for training and exercise.",
+      "elapsed_time": 19.20002841949463,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "How often does Audrey take her pups to the park for practice?",
+      "question_tokens": 13,
+      "answer": "Twice a week for agility practice at the dog park, plus multiple times per week for walks and park visits.",
+      "expected_answer": "Twice a week",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes, Audrey practices agility with her dogs twice a week at the dog park and regularly takes them on walks, hikes, and park visits multiple times per week.",
+      "elapsed_time": 19.38074564933777,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "How long did the trail hike that Audrey went on with her pups take?",
+      "question_tokens": 15,
+      "answer": "Two hours",
+      "expected_answer": "Two hours",
+      "category": 4,
+      "reason": "Based on the event dated 3 August 2023, Audrey and her dogs went on a trail hike that lasted two hours.",
+      "elapsed_time": 18.492608547210693,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What advice did Audrey give to Andrew regarding grooming Toby?",
+      "question_tokens": 11,
+      "answer": "Audrey advised Andrew to groom Toby with patience and gentle care, paying attention to sensitive areas, and to use grooming as a bonding activity to strengthen their emotional connection.",
+      "expected_answer": "Grooming slowly and gently, paying attention to sensitive areas like ears and paws. And remember to stay patient and positive throughout the grooming process.",
+      "category": 4,
+      "reason": "Based on states and events describing Audrey's dog grooming approach and her sharing of grooming techniques, particularly from her dog grooming course and her emphasis on patience, gentle care, and bonding.",
+      "elapsed_time": 23.92544436454773,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 37,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What is essential to keep the dogs looking good according to Audrey?",
+      "question_tokens": 13,
+      "answer": "Daily brushing, regular baths, nail trims, and lots of love",
+      "expected_answer": "Daily brushing, regular baths, nail trims, and lots of love",
+      "category": 4,
+      "reason": "Based on ongoing state and event information about Audrey's grooming routine and dog care practices.",
+      "elapsed_time": 19.48136043548584,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What did Audrey organize with the neighbors' dogs?",
+      "question_tokens": 10,
+      "answer": "Audrey organized a doggy playdate with the neighbors' dogs.",
+      "expected_answer": "a doggy playdate",
+      "category": 4,
+      "reason": "Based on multiple recent EVENT nodes describing Audrey organizing doggy playdates involving her dogs and neighbors' dogs, where the dogs played together and had fun.",
+      "elapsed_time": 15.996811389923096,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What did Audrey do to give her dogs extra comfort as the weather cooled down?",
+      "question_tokens": 16,
+      "answer": "Audrey bought new beds for her dogs to give them extra comfort as the weather cooled down.",
+      "expected_answer": "Got new beds for them",
+      "category": 4,
+      "reason": "Based on the event from the week before 6 September 2023 describing Audrey buying new beds for her dogs to provide extra comfort as the weather cooled down, and the related state showing the dogs enjoying these beds.",
+      "elapsed_time": 17.216076850891113,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "How does Audrey describe the new beds for her dogs?",
+      "question_tokens": 11,
+      "answer": "Audrey describes the new beds as very comfortable, saying her dogs curl up and snuggle on them like they are in a cloud.",
+      "expected_answer": "Super cozy and comfy",
+      "category": 4,
+      "reason": "Based on the event and state information from the week before 6 September 2023 and 6 September 2023, Audrey describes the new beds as providing extra comfort and says her dogs curl up and snuggle on them like they are in a cloud, indicating happiness and comfort.",
+      "elapsed_time": 14.80663251876831,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "How did Audrey calm down her dog after the leash incident?",
+      "question_tokens": 12,
+      "answer": "Audrey calmed down her dog by using calming gestures and positive reinforcement techniques.",
+      "expected_answer": "Petted, hugged, spoke calmly and slowly walked the dog",
+      "category": 4,
+      "reason": "Based on the event describing the leash incident where Audrey chased after her scared dog after the leash broke, and the information about her dogs responding well to calming gestures and positive reinforcement training.",
+      "elapsed_time": 16.5350399017334,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "How often does Audrey take her dogs for walks?",
+      "question_tokens": 10,
+      "answer": "Very often, multiple times a day",
+      "expected_answer": "Multiple times a day",
+      "category": 4,
+      "reason": "Based on multiple event nodes from 2023, Audrey usually takes her dogs for walks very often, multiple times a day, as exercise and bonding time, though there was a recent short period when she was too busy to walk them. Overall, the pattern is frequent daily walks.",
+      "elapsed_time": 25.247788667678833,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "What kind of flowers does Audrey take care of?",
+      "question_tokens": 10,
+      "answer": "Peruvian Lilies",
+      "expected_answer": "Peruvian Lilies",
+      "category": 4,
+      "reason": "State and context nodes from 24 September 2023 specify Audrey's garden flowers and their care.",
+      "elapsed_time": 19.968385934829712,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "What did Andrew learn from reading books about ecological systems?",
+      "question_tokens": 11,
+      "answer": "Andrew learned about the interconnectedness and balance of ecological systems, which enhanced his appreciation for nature and birdwatching.",
+      "expected_answer": "about animals, plants, and ecosystems and how they work together",
+      "category": 4,
+      "reason": "Derived from the state information at 7:09 pm on 1 October 2023 indicating Andrew's experience and enjoyment of birdwatching after reading books about ecological systems and nature.",
+      "elapsed_time": 12.692309617996216,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "What did Andrew suggest as a way to reduce carbon footprint?",
+      "question_tokens": 12,
+      "answer": "Andrew suggested biking and using public transport as ways to reduce carbon footprint.",
+      "expected_answer": "biking or using public transport",
+      "category": 4,
+      "reason": "Based on the event at 7:09 pm on 1 October 2023 where Andrew and the user discussed reducing carbon footprint by biking or using public transport, and Andrew offered to show bike routes near the river.",
+      "elapsed_time": 20.274980545043945,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "How does Andrew suggest helping the planet while also training the body?",
+      "question_tokens": 13,
+      "answer": "Andrew suggests biking as a way to help the planet while also training the body.",
+      "expected_answer": "by biking",
+      "category": 4,
+      "reason": "Based on the event at 7:09 pm on 1 October 2023, Andrew suggests reducing carbon footprint by biking or using public transport, which helps the planet and also provides physical exercise.",
+      "elapsed_time": 12.480571269989014,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What did Audrey do with her pups over the weekend before 4th October, 2023?",
+      "question_tokens": 20,
+      "answer": "Audrey took her pups to the beach where they played and swam in the ocean.",
+      "expected_answer": "Took them to the beach",
+      "category": 4,
+      "reason": "Based on the event dated 30 September - 1 October 2023, Audrey took her dogs to the beach where they played and swam in the ocean over that weekend before 4 October 2023.",
+      "elapsed_time": 10.821877241134644,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "What was the reason Audrey couldn't walk her dogs for a period of time?",
+      "question_tokens": 16,
+      "answer": "A knee injury",
+      "expected_answer": "Knee injury",
+      "category": 4,
+      "reason": "Based on the event from early October 2023, Audrey was unable to walk her dogs due to a knee injury.",
+      "elapsed_time": 13.969577074050903,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "What type of jewelry does Audrey make?",
+      "question_tokens": 8,
+      "answer": "Jewelry made from recycled objects like bottle caps, buttons, and broken jewelry.",
+      "expected_answer": "Jewelry made from recycled objects",
+      "category": 4,
+      "reason": "Based on the event at 9:41 pm on 6 October 2023, Audrey makes jewelry using recycled objects such as bottle caps, buttons, and broken jewelry pieces.",
+      "elapsed_time": 10.71642780303955,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "Why does Audrey make jewelry out of recycled objects?",
+      "question_tokens": 10,
+      "answer": "To express creativity and promote sustainability by reducing waste, while supporting an animal shelter through donations from jewelry sales.",
+      "expected_answer": "To show love for creativity and sustainability",
+      "category": 4,
+      "reason": "Based on events and states describing Audrey's jewelry making hobby, which involves using recycled objects to express creativity, promote sustainability, reduce waste, and support an animal shelter financially.",
+      "elapsed_time": 12.20384168624878,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What organization does Audrey donate a portion of his profits to?",
+      "question_tokens": 12,
+      "answer": "animal shelter",
+      "expected_answer": "Animal shelter",
+      "category": 4,
+      "reason": "Based on the state information at 9:41 pm on 6 October 2023, Audrey donates a portion of jewelry sales profits to an animal shelter.",
+      "elapsed_time": 10.054158687591553,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "How does Audrey help out the animal shelter?",
+      "question_tokens": 9,
+      "answer": "Audrey helps out the animal shelter by organizing doggie playdates, participating in dog owner groups for socialization and care tips, taking dog training and grooming courses to improve her skills, and making treats to thank neighbors who provide dog-friendly environments.",
+      "expected_answer": "By donating a portion of his profits frmo selling jwelery",
+      "category": 4,
+      "reason": "Based on multiple EVENT nodes and related fragments showing Audrey organizing doggie playdates, joining dog owner groups, taking dog training and grooming courses, and making treats for neighbors with dog-friendly homes.",
+      "elapsed_time": 17.31175684928894,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 36,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "What type of games do Audrey's dogs like to play at the park?",
+      "question_tokens": 15,
+      "answer": "Fetch and Frisbee",
+      "expected_answer": "Fetch and Frisbee",
+      "category": 4,
+      "reason": "Multiple STATE and EVENT nodes from 2023 describe Audrey's dogs playing Fetch and Frisbee, running around the park, and enjoying socializing and exercise there.",
+      "elapsed_time": 14.81651520729065,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What did Audrey make to thank her neighbors?",
+      "question_tokens": 9,
+      "answer": "Goodies",
+      "expected_answer": "Goodies",
+      "category": 4,
+      "reason": "Based on the event at 4:22 pm on 13 October 2023 stating Audrey recently made goodies to thank her neighbors for their pup-friendly homes.",
+      "elapsed_time": 18.287153720855713,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 34,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "How do Audrey's dogs react to snow?",
+      "question_tokens": 9,
+      "answer": "They are confused by and dislike the snow.",
+      "expected_answer": "Confused",
+      "category": 4,
+      "reason": "Based on the event from Winter 2022-2023 and related context, Audrey's dogs were confused and disliked the snow, preferring sunny grassy days.",
+      "elapsed_time": 10.789505243301392,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "How does Audrey describe her dogs' response to snow?",
+      "question_tokens": 11,
+      "answer": "Audrey describes her dogs as confused by and disliking the snow, preferring sunny grassy environments instead.",
+      "expected_answer": "They definitely prefer nice, sunny days in the grass.",
+      "category": 4,
+      "reason": "Based on the event from Winter 2022-2023 where Audrey took her dogs to a snowy park and the context stating her dogs disliked snow and preferred sunny grassy days.",
+      "elapsed_time": 12.88687777519226,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What kind of experiences are Audrey's dogs the best companions for?",
+      "question_tokens": 13,
+      "answer": "outdoor adventures, hiking, agility training, and socializing",
+      "expected_answer": "Exploring the great outdoors",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes describing Audrey's dogs enjoying hiking, agility training, exploring parks and trails, socializing, and outdoor adventures.",
+      "elapsed_time": 9.697166204452515,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What activity do Andrew and Buddy enjoy doing together?",
+      "question_tokens": 10,
+      "answer": "Going on walks and exploring hiking trails",
+      "expected_answer": "Walking",
+      "category": 4,
+      "reason": "Based on multiple event nodes describing activities involving Andrew and Buddy, including walks and exploring hiking trails together.",
+      "elapsed_time": 7.664499044418335,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "What do Andrew and Buddy like doing on walks?",
+      "question_tokens": 10,
+      "answer": "They like walking together on hikes and exploring new trails in nature.",
+      "expected_answer": "Checking out new hiking trails",
+      "category": 4,
+      "reason": "Based on events involving Andrew and Buddy on 19 October 2023, they enjoy walks together, including checking out new hiking trails and spending time in nature.",
+      "elapsed_time": 8.351504802703857,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What cuisine did Andrew recently try at a new spot in town?",
+      "question_tokens": 13,
+      "answer": "sushi",
+      "expected_answer": "sushi",
+      "category": 4,
+      "reason": "Based on the event dated 24 October 2023, Andrew recently tried a new sushi spot in town.",
+      "elapsed_time": 14.232840776443481,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 43,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "Which type of sushi did Audrey suggest trying first to someone new to sushi?",
+      "question_tokens": 15,
+      "answer": "Insufficient information",
+      "expected_answer": "California or salmon roll",
+      "category": 4,
+      "reason": "No direct information in the knowledge graph or event fragments about which type of sushi Audrey suggested trying first to someone new to sushi.",
+      "elapsed_time": 28.65366268157959,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 6,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "What type of date is Andrew going on Sunday?",
+      "question_tokens": 10,
+      "answer": "picnic date",
+      "expected_answer": "picnic date",
+      "category": 4,
+      "reason": "Based on the event dated 5 November 2023, Andrew has a picnic date planned with his girlfriend on Sunday, the day after their planned hike.",
+      "elapsed_time": 6.957551002502441,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "What did Andrew and Audrey plan to do on the Saturday after October 28, 2023?",
+      "question_tokens": 20,
+      "answer": "They planned a hike on a dog-friendly trail by the lake with their dogs, bringing snacks to enjoy a day in nature.",
+      "expected_answer": "Go hiking",
+      "category": 4,
+      "reason": "Based on the event dated 4 November 2023 (Saturday following 28 October 2023), Andrew and Audrey planned a hike on a dog-friendly trail by the lake with their dogs, bringing snacks to enjoy a day in nature.",
+      "elapsed_time": 8.895296096801758,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "What aspect of autumn does Andrew find beautiful?",
+      "question_tokens": 9,
+      "answer": "the autumn colors",
+      "expected_answer": "The autumn colors",
+      "category": 4,
+      "reason": "Based on the event about Andrew suggesting a hiking trip in autumn to see autumn colors, which Audrey agreed would be great for pictures and memorable moments, indicating Andrew finds the autumn colors beautiful.",
+      "elapsed_time": 10.750825643539429,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What did Audrey do in November 2023 to better take care of her dogs?",
+      "question_tokens": 17,
+      "answer": "In November 2023, Audrey joined a dog owners group to improve her dog care and took her dogs to a park for exercise and socializing.",
+      "expected_answer": "Joined a dog owners group",
+      "category": 4,
+      "reason": "Based on the event from 4 November 2023, Audrey joined a dog owners group to learn how to better take care of her dogs, and from the weekend of 28-29 October 2023, she took her dogs to a park for exercise and fun.",
+      "elapsed_time": 13.657769441604614,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "How often does Audrey meet up with other dog owners for tips and playdates?",
+      "question_tokens": 16,
+      "answer": "Once a week",
+      "expected_answer": "Once a week",
+      "category": 4,
+      "reason": "Based on multiple event nodes stating Audrey meets up with other dog owners weekly for tips and socialization, including a specific weekly meetup event on 4 November 2023.",
+      "elapsed_time": 12.554749727249146,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "What did Audrey share to show ways to keep dogs active in the city?",
+      "question_tokens": 15,
+      "answer": "Audrey shared ways to keep dogs active in the city by taking them on frequent walks, organizing doggie playdates at dog parks, enrolling them in agility classes, playing fetch and Frisbee, exploring city parks and trails, hiking, and visiting the beach.",
+      "expected_answer": "photography of a basket full of stuffed animals",
+      "category": 4,
+      "reason": "Based on multiple event descriptions involving Audrey, she shared activities such as taking her dogs on frequent walks multiple times a day, organizing doggie playdates at dog parks, participating in agility classes twice a week, playing fetch and Frisbee during walks, exploring city parks and trails, hiking, and visiting beaches. These examples directly show ways to keep dogs active in the city.",
+      "elapsed_time": 11.889934539794922,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "What type of activities does Audrey suggest for mental stimulation of the dogs?",
+      "question_tokens": 14,
+      "answer": "Audrey suggests activities like agility training, obedience training with tricks, playing fetch and frisbee, doggy playdates, hikes exploring new scents, and socializing at dog parks for mental stimulation of her dogs.",
+      "expected_answer": "puzzles, training, hide-and-seek",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes describing Audrey's activities with her dogs, including agility training, obedience training, playing fetch and frisbee, doggy playdates, hikes exploring new scents, and socializing at dog parks, all of which provide both physical and mental stimulation.",
+      "elapsed_time": 10.099014043807983,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "What is Andrew planning to do with Scout, Toby, and Buddy?",
+      "question_tokens": 14,
+      "answer": "Andrew is planning to take Scout, Toby, and Buddy to a nearby park for their first adventure together to have fun and get fresh air.",
+      "expected_answer": "Take them to a nearby park",
+      "category": 4,
+      "reason": "Based on event information from 22 November 2023, Andrew and his girlfriend plan to take Scout, Toby, and Buddy to a nearby park for their first adventure together to have fun and get fresh air.",
+      "elapsed_time": 8.334157228469849,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "What did Andrew get for Scout to create a safe and fun space for them?",
+      "question_tokens": 16,
+      "answer": "A bed, toys, and puppy pads",
+      "expected_answer": "essentials like a bed, toys, and puppy pads",
+      "category": 4,
+      "reason": "Based on the event information at 9:02 am on 22 November 2023, Andrew and his girlfriend acquired a bed, toys, and puppy pads for Scout to create a safe and comfortable environment.",
+      "elapsed_time": 7.7360639572143555,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1129680,
+      "completion_tokens": 35990,
+      "total_tokens": 1165670,
+      "calls": 434,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1079179,
+          "completion_tokens": 35250,
+          "total_tokens": 1114429,
+          "calls": 311
+        },
+        "None": {
+          "prompt_tokens": 50501,
+          "completion_tokens": 740,
+          "total_tokens": 51241,
+          "calls": 123
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 123,
+    "correct_count": 96,
+    "accuracy": 0.8387096774193549,
+    "category_stats": {
+      "2": {
+        "total": 24,
+        "correct": 18
+      },
+      "1": {
+        "total": 30,
+        "correct": 24
+      },
+      "3": {
+        "total": 7,
+        "correct": 2
+      },
+      "4": {
+        "total": 62,
+        "correct": 52
+      }
+    }
+  }
+}

@@ -1,0 +1,3247 @@
+{
+  "conversation_idx": 0,
+  "namespace": "locomo_conv_0",
+  "model": "gpt-4.1-mini",
+  "total_questions": 152,
+  "total_time": 2072.7838051319122,
+  "total_wall_time": 128.76143169403076,
+  "results": [
+    {
+      "index": 1,
+      "question": "When did Caroline go to the LGBTQ support group?",
+      "question_tokens": 10,
+      "answer": "7 May 2023",
+      "expected_answer": "7 May 2023",
+      "category": 2,
+      "reason": "Based on multiple event nodes specifying Caroline attended the LGBTQ support group on 7 May 2023, including a session described as 'yesterday' relative to 8 May 2023.",
+      "elapsed_time": 14.80619215965271,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "When did Melanie paint a sunrise?",
+      "question_tokens": 7,
+      "answer": "last year",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on event and context nodes, Melanie painted a lake sunrise last year as a special personal artwork.",
+      "elapsed_time": 21.65252423286438,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 30,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "What fields would Caroline be likely to pursue in her educaton?",
+      "question_tokens": 13,
+      "answer": "Counseling, mental health, and therapeutic arts related to LGBTQ+ support",
+      "expected_answer": "Psychology, counseling certification",
+      "category": 3,
+      "reason": "Based on multiple recent states and events showing Caroline's focus on counseling, mental health, LGBTQ+ advocacy, and therapeutic arts, including her plans and ongoing exploration in these areas.",
+      "elapsed_time": 13.29824423789978,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "What did Caroline research?",
+      "question_tokens": 5,
+      "answer": "Adoption agencies",
+      "expected_answer": "Adoption agencies",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes and related fragments, Caroline researched adoption agencies as part of her goal to become a mom and provide a loving home to children in need.",
+      "elapsed_time": 14.343757629394531,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "What is Caroline's identity?",
+      "question_tokens": 6,
+      "answer": "Caroline is a trans woman from Sweden who expresses her transgender experience through art, advocates for LGBTQ+ rights, is involved in activism, and supports others through counseling and mental health work.",
+      "expected_answer": "Transgender woman",
+      "category": 1,
+      "reason": "Derived from multiple current state and context nodes describing Caroline's identity, transition journey, advocacy, art, and community involvement.",
+      "elapsed_time": 15.232958555221558,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "When did Melanie run a charity race?",
+      "question_tokens": 8,
+      "answer": "13 May 2023",
+      "expected_answer": "The sunday before 25 May 2023",
+      "category": 2,
+      "reason": "Based on the event recorded on 20 May 2023, Melanie ran a charity race for mental health last Saturday.",
+      "elapsed_time": 11.569744348526001,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "When is Melanie planning on going camping?",
+      "question_tokens": 8,
+      "answer": "In June 2023",
+      "expected_answer": "June 2023",
+      "category": 2,
+      "reason": "Based on the event from 25 May 2023, Melanie and her family were planning to go camping next month.",
+      "elapsed_time": 20.24062967300415,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 29,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "What is Caroline's relationship status?",
+      "question_tokens": 7,
+      "answer": "Single",
+      "expected_answer": "Single",
+      "category": 1,
+      "reason": "STATE nodes from 9 June 2023 onward indicate Caroline had a tough breakup before moving and has a strong support network; no mention of a current partner and she is preparing for adoption as a single parent.",
+      "elapsed_time": 27.608968257904053,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 61,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "When did Caroline give a speech at a school?",
+      "question_tokens": 10,
+      "answer": "The week before 9 June 2023",
+      "expected_answer": "The week before 9 June 2023",
+      "category": 2,
+      "reason": "Based on the event dated the week before 9 June 2023, Caroline gave a talk at her school event sharing her transgender journey.",
+      "elapsed_time": 14.816308975219727,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "When did Caroline meet up with her friends, family, and mentors?",
+      "question_tokens": 14,
+      "answer": "Caroline met up with her friends the week before 9 June 2023, and with her friends and family the week before 6 July 2023 during a picnic. She has ongoing support and contact with her mentors, including recent adoption advice contact before October 2023.",
+      "expected_answer": "The week before 9 June 2023",
+      "category": 2,
+      "reason": "Used EVENT nodes specifying Caroline's meetups with friends, family, and mentors, including the picnic the week before 6 July 2023, the gathering with friends the week before 9 June 2023, and ongoing support context.",
+      "elapsed_time": 15.018311500549316,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "How long has Caroline had her current group of friends for?",
+      "question_tokens": 12,
+      "answer": "About 4 years",
+      "expected_answer": "4 years",
+      "category": 2,
+      "reason": "Based on the state from June 2019 indicating Caroline has had a close support system of friends for 4 years since moving from her home country, and ongoing references to this group as her current close friends.",
+      "elapsed_time": 14.753660678863525,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "Where did Caroline move from 4 years ago?",
+      "question_tokens": 10,
+      "answer": "Sweden",
+      "expected_answer": "Sweden",
+      "category": 1,
+      "reason": "STATE node indicates Caroline moved from her home country, Sweden, about 4 years ago.",
+      "elapsed_time": 25.68034338951111,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 71,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "How long ago was Caroline's 18th birthday?",
+      "question_tokens": 11,
+      "answer": "Ten years ago",
+      "expected_answer": "10 years ago",
+      "category": 2,
+      "reason": "The context states Caroline received a hand-painted bowl on her 18th birthday ten years ago as of June 2023.",
+      "elapsed_time": 14.047089099884033,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "What career path has Caroline decided to persue?",
+      "question_tokens": 10,
+      "answer": "Counseling and mental health work focused on LGBTQ+ support",
+      "expected_answer": "counseling or mental health for Transgender people",
+      "category": 1,
+      "reason": "Multiple recent STATE and EVENT nodes from mid-2023 to October 2023 consistently indicate Caroline is exploring and committed to a career in counseling and mental health, particularly focused on LGBTQ+ support and helping trans people.",
+      "elapsed_time": 14.898900508880615,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+      "question_tokens": 19,
+      "answer": "No; without the support she received growing up, Caroline would most likely not want to pursue counseling.",
+      "expected_answer": "Likely no",
+      "category": 3,
+      "reason": "States and contexts show Caroline's counseling career motivation is driven by the support she received during her transition and mental health struggles.",
+      "elapsed_time": 19.048617839813232,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "What activities does Melanie partake in?",
+      "question_tokens": 8,
+      "answer": "Melanie partakes in running, reading, playing clarinet and violin, painting, pottery, camping and hiking with her family, swimming with her kids, and volunteering at a homeless shelter.",
+      "expected_answer": "pottery, camping, painting, swimming",
+      "category": 1,
+      "reason": "Used multiple event and state nodes describing Melanie's activities, including daily self-care routines, creative arts, family outings, and volunteering.",
+      "elapsed_time": 16.754920482635498,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "When did Melanie sign up for a pottery class?",
+      "question_tokens": 10,
+      "answer": "1 July 2023",
+      "expected_answer": "2 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated 2 July 2023 stating Melanie signed up for a pottery class yesterday as therapy and creative self-expression.",
+      "elapsed_time": 15.906680822372437,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "When is Caroline going to the transgender conference?",
+      "question_tokens": 9,
+      "answer": "July 2023",
+      "expected_answer": "July 2023",
+      "category": 2,
+      "reason": "Based on the event from July 2023 stating Caroline plans to attend a transgender conference this month.",
+      "elapsed_time": 27.442294597625732,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "Where has Melanie camped?",
+      "question_tokens": 6,
+      "answer": "Melanie has camped in the forest and mountains.",
+      "expected_answer": "beach, mountains, forest",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing Melanie's camping trips with her family and kids, including locations such as the forest, mountains, and general nature settings.",
+      "elapsed_time": 16.328065872192383,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "What do Melanie's kids like?",
+      "question_tokens": 7,
+      "answer": "Camping, pottery, museums (dinosaurs), painting, outdoor play, and family outings",
+      "expected_answer": "dinosaurs, nature",
+      "category": 1,
+      "reason": "Based on multiple event nodes describing activities Melanie's kids enjoyed, including camping, pottery workshops, museum visits (dinosaur exhibit), nature-inspired painting, beach outings, and park explorations.",
+      "elapsed_time": 14.720442771911621,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "When did Melanie go to the museum?",
+      "question_tokens": 8,
+      "answer": "5 July 2023",
+      "expected_answer": "5 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated 5 July 2023, Melanie took her kids to the museum where they enjoyed the dinosaur exhibit.",
+      "elapsed_time": 4.436763286590576,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "When did Caroline have a picnic?",
+      "question_tokens": 7,
+      "answer": "The week before 6 July 2023",
+      "expected_answer": "The week before 6 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated the week before 6 July 2023, Caroline had a picnic with her friends and family during her transition.",
+      "elapsed_time": 7.492190361022949,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "Would Caroline likely have Dr. Seuss books on her bookshelf?",
+      "question_tokens": 14,
+      "answer": "Likely yes",
+      "expected_answer": "Yes, since she collects classic children's books",
+      "category": 3,
+      "reason": "Caroline is currently creating a personalized library of children's books including classics and culturally diverse stories in preparation for having kids, indicating she values classic children's literature.",
+      "elapsed_time": 26.51465892791748,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 34,
+        "expanded_nodes": 51,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "What books has Melanie read?",
+      "question_tokens": 6,
+      "answer": "Charlotte's Web",
+      "expected_answer": "\"Nothing is Impossible\", \"Charlotte's Web\"",
+      "category": 1,
+      "reason": "Entity node about 'Charlotte's Web' directly states it is personally meaningful to Melanie, and timeline states Melanie is currently reading a book recommended by Caroline.",
+      "elapsed_time": 12.528767824172974,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "What does Melanie do to destress?",
+      "question_tokens": 8,
+      "answer": "Melanie destresses by engaging in pottery and painting as calming, therapeutic creative outlets, running longer distances, reading, and playing her clarinet.",
+      "expected_answer": "Running, pottery",
+      "category": 1,
+      "reason": "Based on multiple state and event nodes describing Melanie's activities for relaxation and emotional expression, including pottery, painting, running, reading, and playing clarinet, all cited as calming, therapeutic, and refreshing outlets.",
+      "elapsed_time": 9.816642045974731,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "When did Caroline go to the LGBTQ conference?",
+      "question_tokens": 9,
+      "answer": "10 July 2023",
+      "expected_answer": "10 July 2023",
+      "category": 2,
+      "reason": "Based on event nodes dated 10 July 2023 and session notes from 12 July 2023, Caroline attended an LGBTQ conference two days before 12 July 2023.",
+      "elapsed_time": 9.226852655410767,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "When did Melanie read the book \"nothing is impossible\"?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "No event or state node mentions Melanie reading the book 'nothing is impossible' or any related timing.",
+      "elapsed_time": 26.20673394203186,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 48,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "Would Caroline pursue writing as a career option?",
+      "question_tokens": 9,
+      "answer": "No",
+      "expected_answer": "LIkely no; though she likes reading, she wants to be a counselor",
+      "category": 3,
+      "reason": "Caroline is currently focused on counseling and mental health careers, motivated by her passion to help others, with no indication of pursuing writing as a career.",
+      "elapsed_time": 30.44170832633972,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 41,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "When did Caroline go to the adoption meeting?",
+      "question_tokens": 9,
+      "answer": "7 July 2023",
+      "expected_answer": "The friday before 15 July 2023",
+      "category": 2,
+      "reason": "Based on event nodes describing Caroline's adoption-related activities, the only direct mention of an adoption meeting attended by Caroline is a council meeting for adoption on 7 July 2023.",
+      "elapsed_time": 9.226408004760742,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "When did Melanie go to the pottery workshop?",
+      "question_tokens": 9,
+      "answer": "7 July 2023",
+      "expected_answer": "The Friday before 15 July 2023",
+      "category": 2,
+      "reason": "Based on event nodes describing Melanie taking her kids to a pottery workshop on 7 July 2023 and signing up for a pottery class on 2 July 2023, the earliest pottery workshop attendance is clearly dated.",
+      "elapsed_time": 12.302682638168335,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "Would Melanie be considered a member of the LGBTQ community?",
+      "question_tokens": 11,
+      "answer": "No",
+      "expected_answer": "Likely no, she does not refer to herself as part of it",
+      "category": 3,
+      "reason": "No direct information indicates Melanie identifies as LGBTQ; she supports LGBTQ advocacy and participates in related community events but is married to a man and no identity details suggest LGBTQ membership.",
+      "elapsed_time": 28.008925437927246,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 38,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "When did Melanie go camping in June?",
+      "question_tokens": 8,
+      "answer": "The week before 27 June 2023",
+      "expected_answer": "The week before 27 June 2023",
+      "category": 2,
+      "reason": "Based on multiple event records, Melanie planned a camping trip for June 2023 and took her family camping in the mountains the week before 27 June 2023.",
+      "elapsed_time": 11.884227991104126,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "What LGBTQ+ events has Caroline participated in?",
+      "question_tokens": 9,
+      "answer": "Caroline has participated in several LGBTQ+ pride parades (including events in June 2023, July 2023, and August 2023), attended an LGBTQ conference in July 2023, joined and actively participates in the 'Connected LGBTQ Activists' group since July 2023, engaged in an LGBTQ mentorship program for youth, volunteered at an LGBTQ+ youth center, given a talk sharing her transgender journey at a school event, and is planning and organizing LGBTQ art shows and talent shows.",
+      "expected_answer": "Pride parade, school speech, support group",
+      "category": 1,
+      "reason": "Used multiple EVENT nodes detailing Caroline's participation in LGBTQ+ pride parades, conferences, activist groups, mentorship programs, and art shows.",
+      "elapsed_time": 10.397236585617065,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "When did Caroline go to a pride parade during the summer?",
+      "question_tokens": 12,
+      "answer": "Caroline went to pride parades during the summer in late June to early July 2023, the week before 3 July 2023, and on 11 August 2023.",
+      "expected_answer": "The week before 3 July 2023",
+      "category": 2,
+      "reason": "Based on multiple event records, Caroline attended pride parades during summer months: late June to early July 2023, the week before 3 July 2023, and on 11 August 2023, all within summer.",
+      "elapsed_time": 11.565747737884521,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "What events has Caroline participated in to help children?",
+      "question_tokens": 10,
+      "answer": "Caroline has participated in adoption advice/assistance groups, volunteered at an LGBTQ+ youth center, organized a talent show for LGBTQ+ youth, attended adoption council meetings, joined mentorship programs for LGBTQ youth, and gave talks at school events to support children.",
+      "expected_answer": "Mentoring program, school speech",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes and fragments describing Caroline's participation in adoption advice groups, volunteering at an LGBTQ+ youth center, organizing a talent show for LGBTQ+ youth, attending council meetings for adoption, joining mentorship programs for LGBTQ youth, and giving talks at school events.",
+      "elapsed_time": 9.140227556228638,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "When did Melanie go camping in July?",
+      "question_tokens": 8,
+      "answer": "Melanie went camping during the weekend of 1-2 July 2023 and again in early to mid July 2023.",
+      "expected_answer": "two weekends before 17 July 2023",
+      "category": 2,
+      "reason": "Multiple event nodes specify Melanie's camping trips in July 2023, including the weekend of 1-2 July, early to mid July, and the week before 27 June (close to July).",
+      "elapsed_time": 10.69451117515564,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "When did Caroline join a mentorship program?",
+      "question_tokens": 9,
+      "answer": "The weekend of 8-9 July 2023",
+      "expected_answer": "The weekend before 17 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated the weekend of 8-9 July 2023, Caroline joined a mentorship program for LGBTQ youth at that time.",
+      "elapsed_time": 9.363268613815308,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "What did Melanie paint recently?",
+      "question_tokens": 6,
+      "answer": "Melanie recently painted landscapes and still life inspired by autumn, a sunset-inspired painting with calming colors, and an abstract painting featuring peaceful blue streaks and vibrant colors.",
+      "expected_answer": "sunset",
+      "category": 1,
+      "reason": "Based on recent event and state information from late August and October 2023, Melanie painted landscapes and still life inspired by autumn, a sunset-inspired painting with calming colors last week, and an abstract painting with peaceful blue streaks and vibrant colors recently.",
+      "elapsed_time": 10.894622802734375,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "What activities has Melanie done with her family?",
+      "question_tokens": 9,
+      "answer": "Melanie has gone camping multiple times with her family, including hiking, roasting marshmallows, and sharing stories around campfires; visited the beach and parks with her kids; volunteered with her family at a homeless shelter; completed nature-inspired painting with her kids; and visited the Grand Canyon together.",
+      "expected_answer": "Pottery, painting, camping, museum, swimming, hiking",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing activities involving Melanie and her family, including camping trips, beach outings, park visits, volunteering, creative arts, and visits to natural sites like the Grand Canyon.",
+      "elapsed_time": 14.69230031967163,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "In what ways is Caroline participating in the LGBTQ community?",
+      "question_tokens": 11,
+      "answer": "Caroline participates by volunteering at an LGBTQ+ youth center, sharing her personal story to support others, attending and organizing pride parades and LGBTQ activist group meetings, giving talks about her transgender journey, mentoring transgender youth, using her art to promote inclusivity and diversity, and engaging in campaigns to advocate for LGBTQ and trans rights.",
+      "expected_answer": "Joining activist group, going to pride parades, participating in an art show, mentoring program",
+      "category": 1,
+      "reason": "Based on multiple recent events and states describing Caroline's active involvement in LGBTQ activism, volunteering, public speaking, artistic expression, and participation in community events.",
+      "elapsed_time": 8.77523684501648,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "How many times has Melanie gone to the beach in 2023?",
+      "question_tokens": 14,
+      "answer": "1",
+      "expected_answer": "2",
+      "category": 1,
+      "reason": "Counted all distinct beach visits by Melanie in 2023 from EVENT nodes mentioning beach outings.",
+      "elapsed_time": 21.893977165222168,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "When did Caroline join a new activist group?",
+      "question_tokens": 9,
+      "answer": "11 July 2023",
+      "expected_answer": "The Tuesday before 20 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated 11 July 2023, Caroline joined a new LGBTQ activist group called 'Connected LGBTQ Activists' last Tuesday, which is the most direct and relevant information about her joining a new activist group.",
+      "elapsed_time": 10.528062343597412,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "Would Melanie be more interested in going to a national park or a theme park?",
+      "question_tokens": 16,
+      "answer": "national park",
+      "expected_answer": "National park; she likes the outdoors",
+      "category": 3,
+      "reason": "Melanie consistently values nature-based activities such as camping, hiking, and visiting natural parks for family bonding and emotional renewal, as shown by multiple recent camping trips, visits to the Grand Canyon, and park outings. There is no mention of interest in theme parks.",
+      "elapsed_time": 13.318257570266724,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "What kind of art does Caroline make?",
+      "question_tokens": 8,
+      "answer": "Caroline makes paintings, murals, stained glass art, and abstract paintings that express her transgender experience, identity, inclusivity, and diversity.",
+      "expected_answer": "abstract art",
+      "category": 1,
+      "reason": "Based on multiple state and event nodes describing Caroline's artistic activities, including painting, murals, stained glass, and recent exploration of abstract painting, all used to express her transgender experience, identity, and LGBTQ+ themes.",
+      "elapsed_time": 9.395486831665039,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "When is Melanie's daughter's birthday?",
+      "question_tokens": 8,
+      "answer": "12 August",
+      "expected_answer": "13 August",
+      "category": 2,
+      "reason": "Based on the event dated 13 August 2023, Melanie celebrated her daughter's birthday last night, indicating the birthday is on 12 August.",
+      "elapsed_time": 23.58509612083435,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 33,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "When did Caroline attend a pride parade in August?",
+      "question_tokens": 10,
+      "answer": "11 August 2023",
+      "expected_answer": "The Friday before 14 August 2023",
+      "category": 2,
+      "reason": "Based on multiple event nodes, Caroline attended pride parades in August 2023, including one specifically noted as 'last Friday' on 11 August 2023.",
+      "elapsed_time": 9.756414651870728,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "Would Melanie be considered an ally to the transgender community?",
+      "question_tokens": 11,
+      "answer": "Yes; Melanie is considered an ally to the transgender community.",
+      "expected_answer": "Yes, she is supportive",
+      "category": 3,
+      "reason": "Melanie is described as supportive, caring, values emotional support, mutual encouragement, and close family bonds. She shares a friendship with Caroline, who is actively involved in transgender and LGBTQ advocacy. Both participate in LGBTQ community events and support each other, indicating Melanie's allyship.",
+      "elapsed_time": 15.123128652572632,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 31,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "Who supports Caroline when she has a negative experience?",
+      "question_tokens": 10,
+      "answer": "Caroline's close friends, family, and mentors support her when she has a negative experience.",
+      "expected_answer": "Her mentors, family, and friends",
+      "category": 1,
+      "reason": "Multiple state and context nodes consistently indicate Caroline is supported by her close friends, family, and mentors who provide emotional support, acceptance, and guidance, especially during challenging experiences.",
+      "elapsed_time": 10.206622838973999,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "What types of pottery have Melanie and her kids made?",
+      "question_tokens": 11,
+      "answer": "They have made clay pots and pottery plates, including bowls.",
+      "expected_answer": "bowls, cup",
+      "category": 1,
+      "reason": "Based on event records of Melanie and her kids attending a pottery workshop and Melanie's shared pottery projects.",
+      "elapsed_time": 10.892447471618652,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "When did Caroline and Melanie go to a pride fesetival together?",
+      "question_tokens": 15,
+      "answer": "In 2022",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on the event from 2022 where Melanie and Caroline recalled attending the Pride fest together last year.",
+      "elapsed_time": 48.07883024215698,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 72,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "What would Caroline's political leaning likely be?",
+      "question_tokens": 9,
+      "answer": "progressive/liberal",
+      "expected_answer": "Liberal",
+      "category": 3,
+      "reason": "Caroline is actively involved in LGBTQ activism, supports trans rights, values inclusivity, and opposes conservative views that undermine LGBTQ acceptance, indicating a progressive stance.",
+      "elapsed_time": 9.511925220489502,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "What has Melanie painted?",
+      "question_tokens": 5,
+      "answer": "Melanie has painted abstract paintings with peaceful blue streaks, landscapes and still life inspired by autumn, sunset-inspired paintings with calming colors, nature-inspired paintings created with her kids featuring flowers, animals especially horses, and a lake sunrise.",
+      "expected_answer": "Horse, sunset, sunrise",
+      "category": 1,
+      "reason": "Used multiple event and state nodes describing Melanie's paintings at various times, including abstract paintings with blue streaks, landscapes and still life inspired by autumn, sunset-inspired paintings, nature-inspired paintings with her kids, animals especially horses, and a lake sunrise painting from last year.",
+      "elapsed_time": 13.916540384292603,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "What are Melanie's pets' names?",
+      "question_tokens": 8,
+      "answer": "Oliver, Bailey (cats), and Luna (dog)",
+      "expected_answer": "Oliver, Luna, Bailey",
+      "category": 1,
+      "reason": "Entity nodes and recent state descriptions directly identify Melanie's pets by name and type.",
+      "elapsed_time": 9.198610544204712,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "When did Caroline apply to adoption agencies?",
+      "question_tokens": 8,
+      "answer": "The week of 21 August 2023",
+      "expected_answer": "The week of 23 August 2023",
+      "category": 2,
+      "reason": "Based on the event dated the week of 21 August 2023, Caroline applied to adoption agencies after attending an adoption advice/assistance group, which is the direct and specific information about her application timing.",
+      "elapsed_time": 8.113073110580444,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "When did Caroline draw a self-portrait?",
+      "question_tokens": 9,
+      "answer": "The week before 23 August 2023",
+      "expected_answer": "The week before 23 August 2023",
+      "category": 2,
+      "reason": "Based on the event dated the week before 23 August 2023, Caroline shared a recent self-portrait painting she made last week.",
+      "elapsed_time": 9.367207765579224,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "What subject have Caroline and Melanie both painted?",
+      "question_tokens": 9,
+      "answer": "horses",
+      "expected_answer": "Sunsets",
+      "category": 1,
+      "reason": "STATE and CONTEXT nodes indicate both Caroline and Melanie use painting as a creative outlet, with Melanie painting animals especially horses and Caroline having a childhood affection for horses; both have painted horses.",
+      "elapsed_time": 22.762407064437866,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 32,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "What symbols are important to Caroline?",
+      "question_tokens": 7,
+      "answer": "Necklace symbolizing love, faith, strength, and roots; hand-painted bowl symbolizing art, self-expression, and friendship; artistic symbols representing inclusivity, diversity, and transgender experience.",
+      "expected_answer": "Rainbow flag, transgender symbol",
+      "category": 1,
+      "reason": "Based on entities and states describing Caroline's valued symbols, including the necklace from her grandmother, the hand-painted bowl from a friend, and her artistic symbols representing LGBTQ+ identity and personal resilience.",
+      "elapsed_time": 10.096366882324219,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "When did Caroline encounter people on a hike and have a negative experience?",
+      "question_tokens": 14,
+      "answer": "Caroline had negative experiences on hikes recently before 17 August 2023 and also the week before 25 August 2023.",
+      "expected_answer": "The week before 25 August 2023",
+      "category": 2,
+      "reason": "Based on two event records describing Caroline's negative experiences on hikes involving encounters with upsetting people, one recently before 17 August 2023 with religious conservatives, and another the week before 25 August 2023 where she got into a bad spot and tried to apologize.",
+      "elapsed_time": 8.228200912475586,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "When did Melanie make a plate in pottery class?",
+      "question_tokens": 10,
+      "answer": "24 August 2023",
+      "expected_answer": "24 August 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 25 August 2023, Melanie made a pottery plate in pottery class yesterday (relative to that date).",
+      "elapsed_time": 9.643296957015991,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "Would Caroline be considered religious?",
+      "question_tokens": 6,
+      "answer": "Insufficient information",
+      "expected_answer": "Somewhat, but not extremely religious",
+      "category": 3,
+      "reason": "No direct information indicates Caroline's personal religious beliefs; her values focus on LGBTQ advocacy, community support, and art, with only a symbolic necklace referencing faith as part of family heritage.",
+      "elapsed_time": 25.001668453216553,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 33,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "What instruments does Melanie play?",
+      "question_tokens": 6,
+      "answer": "Clarinet and violin",
+      "expected_answer": "clarinet and violin",
+      "category": 1,
+      "reason": "State nodes specify Melanie plays clarinet since childhood and also plays violin as part of her daily 'me-time' activities.",
+      "elapsed_time": 7.094935178756714,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What musical artists/bands has Melanie seen?",
+      "question_tokens": 9,
+      "answer": "Melanie has seen the pop band 'Summer Sounds' and the artist Matt Patterson.",
+      "expected_answer": "Summer Sounds, Matt Patterson",
+      "category": 1,
+      "reason": "Based on event nodes describing Melanie's attendance at live music shows and concerts involving specific artists.",
+      "elapsed_time": 10.896138429641724,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "When did Melanie go to the park?",
+      "question_tokens": 8,
+      "answer": "27 August 2023",
+      "expected_answer": "27 August 2023",
+      "category": 2,
+      "reason": "Based on the event dated 27 August 2023, Melanie took her kids to the park yesterday, which directly answers when she went to the park.",
+      "elapsed_time": 9.474402666091919,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "When is Caroline's youth center putting on a talent show?",
+      "question_tokens": 12,
+      "answer": "September 2023",
+      "expected_answer": "September 2023",
+      "category": 2,
+      "reason": "Based on the event dated 28 August 2023, Caroline is planning and organizing a talent show for the kids at the LGBTQ+ youth center next month, which refers directly to the youth center's talent show.",
+      "elapsed_time": 9.597532987594604,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "Would Melanie likely enjoy the song \"The Four Seasons\" by Vivaldi?",
+      "question_tokens": 16,
+      "answer": "Yes; she likely enjoys it due to her musical background and appreciation for expressive, calming art forms.",
+      "expected_answer": "Yes; it's classical music",
+      "category": 3,
+      "reason": "Melanie plays clarinet for relaxation and self-expression, enjoys music events, and values creative, calming activities like painting and pottery, indicating a positive disposition toward music including classical forms.",
+      "elapsed_time": 12.81042218208313,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "What are some changes Caroline has faced during her transition journey?",
+      "question_tokens": 12,
+      "answer": "Caroline has faced changes in her relationships, with some friends remaining supportive while others did not; she developed a stronger, more genuine support network of friends, family, and mentors. She experienced challenges in acceptance but gained empowerment, self-acceptance, and freedom to express her authentic self. Caroline also embraced art as a tool for self-discovery and advocacy, began mentoring transgender youth, and engaged deeply with the LGBTQ+ community.",
+      "expected_answer": "Changes to her body, losing unsupportive friends",
+      "category": 1,
+      "reason": "Used multiple STATE and EVENT nodes describing Caroline's transition journey, relationships, support network, emotional growth, and advocacy activities.",
+      "elapsed_time": 12.357399702072144,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "What does Melanie do with her family on hikes?",
+      "question_tokens": 10,
+      "answer": "Melanie hikes with her family to explore nature, enjoy amazing views, roast marshmallows around the campfire, and share stories, fostering bonding and relaxation.",
+      "expected_answer": "Roast marshmallows, tell stories",
+      "category": 1,
+      "reason": "Based on multiple recent event descriptions involving Melanie and her family hiking during camping trips, where they explore nature, roast marshmallows, share stories, and enjoy views together.",
+      "elapsed_time": 11.319570064544678,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "When did Caroline go biking with friends?",
+      "question_tokens": 8,
+      "answer": "The weekend of 2-3 September 2023",
+      "expected_answer": "The weekend before 13 September 2023",
+      "category": 2,
+      "reason": "Based on the event dated the weekend of 2-3 September 2023, Caroline went biking with friends then.",
+      "elapsed_time": 9.00022029876709,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "How long has Melanie been practicing art?",
+      "question_tokens": 8,
+      "answer": "Seven years",
+      "expected_answer": "Since 2016",
+      "category": 2,
+      "reason": "Based on multiple state entries since around September 2016 indicating Melanie has been involved in art, including painting and pottery, for seven years.",
+      "elapsed_time": 10.470079898834229,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "What personality traits might Melanie say Caroline has?",
+      "question_tokens": 9,
+      "answer": "supportive, emotionally strong, motivated, family-oriented, creative, resilient",
+      "expected_answer": "Thoughtful, authentic, driven",
+      "category": 3,
+      "reason": "Based on ongoing conversations and states describing Melanie and Caroline's interactions, Melanie sees Caroline as supportive, emotionally strong, motivated by helping others, family-oriented, creative, and resilient.",
+      "elapsed_time": 9.776571989059448,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "What transgender-specific events has Caroline attended?",
+      "question_tokens": 8,
+      "answer": "Caroline has attended a transgender conference, a transgender poetry reading, and an LGBTQ+ counseling workshop focused on working with trans people.",
+      "expected_answer": "Poetry reading, conference",
+      "category": 1,
+      "reason": "Used multiple event nodes explicitly involving Caroline attending transgender-specific events such as the transgender conference, transgender poetry reading, and LGBTQ+ counseling workshop focused on trans people.",
+      "elapsed_time": 15.18624758720398,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "What book did Melanie read from Caroline's suggestion?",
+      "question_tokens": 10,
+      "answer": "Becoming Nicole",
+      "expected_answer": "\"Becoming Nicole\"",
+      "category": 1,
+      "reason": "STATE node from 13 October 2023 indicates Melanie is reading a book recommended by Caroline while recovering from injury; ENTITY node identifies 'Becoming Nicole' as an inspirational book linked to Caroline.",
+      "elapsed_time": 59.77834963798523,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 33,
+        "expanded_nodes": 56,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "When did Melanie's friend adopt a child?",
+      "question_tokens": 9,
+      "answer": "Last year",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on the event from last year where Melanie's friend completed an adoption after a long process.",
+      "elapsed_time": 16.70335841178894,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 34,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "When did Melanie get hurt?",
+      "question_tokens": 6,
+      "answer": "September 2023",
+      "expected_answer": "September 2023",
+      "category": 2,
+      "reason": "Based on the event recorded in September 2023 stating Melanie got hurt last month and had to pause pottery, and the supporting states confirming recovery since then.",
+      "elapsed_time": 8.251127243041992,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "When did Melanie's family go on a roadtrip?",
+      "question_tokens": 11,
+      "answer": "14-15 October 2023",
+      "expected_answer": "The weekend before 20 October 2023",
+      "category": 2,
+      "reason": "Based on event nodes describing Melanie's family road trip with a specific date and related details about the accident during that trip.",
+      "elapsed_time": 7.979197978973389,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "How many children does Melanie have?",
+      "question_tokens": 7,
+      "answer": "At least two children.",
+      "expected_answer": "3",
+      "category": 1,
+      "reason": "Entities and events mention Melanie's kids in plural, including a son and a daughter, indicating multiple children. Specific references to 'Melanie's son' and 'Melanie's daughter' confirm at least two children.",
+      "elapsed_time": 7.49891209602356,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "When did Melanie go on a hike after the roadtrip?",
+      "question_tokens": 12,
+      "answer": "19 October 2023",
+      "expected_answer": "19 October 2023",
+      "category": 1,
+      "reason": "Based on event nodes, Melanie and her family went on a road trip the weekend of 14-15 October 2023, and the next day (19 October 2023) Melanie and her kids went on a camping trip that included hiking and nature activities, which was after the road trip.",
+      "elapsed_time": 8.707082748413086,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "Would Melanie go on another roadtrip soon?",
+      "question_tokens": 9,
+      "answer": "No; she is focusing on peaceful nature and camping trips to recover from the recent traumatic road trip.",
+      "expected_answer": "Likely no; since this one went badly",
+      "category": 3,
+      "reason": "Melanie recently went on a road trip with her family that involved a serious accident with her son, causing trauma. Following this, she and her family engaged in camping and nature activities to find peace and emotional renewal, indicating a preference for calmer, restorative outings rather than immediate road trips.",
+      "elapsed_time": 11.098382472991943,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "What items has Melanie bought?",
+      "question_tokens": 6,
+      "answer": "Figurines and pottery items (including a pottery plate)",
+      "expected_answer": "Figurines, shoes",
+      "category": 1,
+      "reason": "Based on the recent state and event information mentioning Melanie buying figurines recently and making pottery items like a pottery plate.",
+      "elapsed_time": 26.878076553344727,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 43,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "When did Caroline pass the adoption interview?",
+      "question_tokens": 8,
+      "answer": "13 October 2023",
+      "expected_answer": "The Friday before 22 October 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:55 am on 22 October 2023, Caroline passed the adoption agency interviews last Friday, which corresponds to 13 October 2023.",
+      "elapsed_time": 6.581610202789307,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "When did Melanie buy the figurines?",
+      "question_tokens": 8,
+      "answer": "20 October 2023",
+      "expected_answer": "21 October 2023",
+      "category": 2,
+      "reason": "Based on the state recorded on 21 October 2023 indicating Melanie bought the figurines recently, specifically noted as 'yesterday' relative to that date.",
+      "elapsed_time": 9.3043372631073,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "Would Caroline want to move back to her home country soon?",
+      "question_tokens": 12,
+      "answer": "No; there is no indication Caroline wants to move back to her home country soon.",
+      "expected_answer": "No; she's in the process of adopting children.",
+      "category": 3,
+      "reason": "Recent events and states show Caroline is focused on building a family through adoption, continuing education and career development locally, and maintaining a strong support network in her current location without mention of plans to move back.",
+      "elapsed_time": 23.82632827758789,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "What did the charity race raise awareness for?",
+      "question_tokens": 9,
+      "answer": "mental health",
+      "expected_answer": "mental health",
+      "category": 4,
+      "reason": "Based on the event information about Melanie's charity race held last Saturday, which specifically raised awareness for mental health.",
+      "elapsed_time": 9.171959161758423,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What did Melanie realize after the charity race?",
+      "question_tokens": 9,
+      "answer": "She realized the importance of self-care for her well-being and ability to care for her family.",
+      "expected_answer": "self-care is important",
+      "category": 4,
+      "reason": "Based on the event dated 20 May 2023 where Melanie ran a charity race for mental health and the related state indicating she was inspired to focus on self-care.",
+      "elapsed_time": 9.319170951843262,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "How does Melanie prioritize self-care?",
+      "question_tokens": 7,
+      "answer": "Melanie prioritizes self-care by carving out daily 'me-time' for activities such as running, reading, playing violin, and engaging in creative outlets like painting and pottery, which she uses as calming, therapeutic ways to express emotions, find comfort, and maintain well-being.",
+      "expected_answer": "by carving out some me-time each day for activities like running, reading, or playing the violin",
+      "category": 4,
+      "reason": "Based on multiple current and recent states and events describing Melanie's ongoing self-care practices, including daily 'me-time' activities, creative outlets like painting and pottery, running, reading, and music, all used as therapeutic and refreshing methods.",
+      "elapsed_time": 9.10584044456482,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What are Caroline's plans for the summer?",
+      "question_tokens": 9,
+      "answer": "Caroline plans to go on a special outing with Melanie to explore nature, attend a transgender conference, and prepare for an LGBTQ art show during the summer.",
+      "expected_answer": "researching adoption agencies",
+      "category": 4,
+      "reason": "Based on events from summer 2023, Caroline plans a special outing with Melanie to explore nature, is preparing for an LGBTQ art show, and is attending a transgender conference. These are concrete summer activities directly involving Caroline.",
+      "elapsed_time": 21.893283367156982,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What type of individuals does the adoption agency Caroline is considering support?",
+      "question_tokens": 13,
+      "answer": "LGBTQ+ individuals",
+      "expected_answer": "LGBTQ+ individuals",
+      "category": 4,
+      "reason": "Based on multiple event and context nodes describing Caroline's adoption agency choice and preferences, the agency she is considering specifically supports LGBTQ+ individuals and emphasizes inclusivity and support.",
+      "elapsed_time": 8.624432802200317,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "Why did Caroline choose the adoption agency?",
+      "question_tokens": 8,
+      "answer": "Because the agency is LGBTQ+ inclusive and supportive, valuing inclusivity and support for diverse families.",
+      "expected_answer": "because of their inclusivity and support for LGBTQ+ individuals",
+      "category": 4,
+      "reason": "Based on ongoing context and event information, Caroline chose the adoption agency because it is known for supporting LGBTQ+ individuals with adoption, emphasizing inclusivity and support, which aligns with her values and needs.",
+      "elapsed_time": 20.67867684364319,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What is Caroline excited about in the adoption process?",
+      "question_tokens": 10,
+      "answer": "Starting the adoption process and providing a safe, loving home for children, especially through LGBTQ+ inclusive adoption agencies.",
+      "expected_answer": "creating a family for kids who need one",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes from October 2023 and May 2023 showing Caroline's excitement about starting the adoption process, passing agency interviews, and creating a safe, loving home for children, especially valuing LGBTQ+ inclusive agencies.",
+      "elapsed_time": 8.022115707397461,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What does Melanie think about Caroline's decision to adopt?",
+      "question_tokens": 11,
+      "answer": "positive and supportive",
+      "expected_answer": "she thinks Caroline is doing something amazing and will be an awesome mom",
+      "category": 4,
+      "reason": "Based on the recent state from 22 October 2023 and related events, Melanie feels happy and supportive of Caroline's adoption journey and values family love, reflecting a positive attitude toward Caroline's decision.",
+      "elapsed_time": 7.7019853591918945,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "How long have Mel and her husband been married?",
+      "question_tokens": 10,
+      "answer": "About 5 years",
+      "expected_answer": "Mel and her husband have been married for 5 years.",
+      "category": 4,
+      "reason": "Based on the event from around June 2018 describing Melanie's wedding celebration 5 years ago from 2023, indicating the marriage started then.",
+      "elapsed_time": 20.867220401763916,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What does Caroline's necklace symbolize?",
+      "question_tokens": 8,
+      "answer": "Caroline's necklace symbolizes love, faith, strength, and connection to her roots and family support.",
+      "expected_answer": "love, faith, and strength",
+      "category": 4,
+      "reason": "Entity node 53 and context information specify the necklace's symbolism directly.",
+      "elapsed_time": 7.815325021743774,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "What country is Caroline's grandma from?",
+      "question_tokens": 8,
+      "answer": "Sweden",
+      "expected_answer": "Sweden",
+      "category": 4,
+      "reason": "Context node states the necklace gifted by Caroline's grandmother is from Sweden, linking her grandmother's origin to that country.",
+      "elapsed_time": 18.16671085357666,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 54,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "What was grandma's gift to Caroline?",
+      "question_tokens": 8,
+      "answer": "A necklace symbolizing love, faith, strength, and connection to roots.",
+      "expected_answer": "necklace",
+      "category": 4,
+      "reason": "Entity_53 describes a necklace gifted by Caroline's grandmother, and context confirms it is a sentimental gift symbolizing love, faith, strength, and connection to roots.",
+      "elapsed_time": 7.679750919342041,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "What is Melanie's hand-painted bowl a reminder of?",
+      "question_tokens": 12,
+      "answer": "Art, self-expression, and friendship",
+      "expected_answer": "art and self-expression",
+      "category": 4,
+      "reason": "Entity_55 states the hand-painted bowl is a sentimental object gifted by a friend to Caroline symbolizing art, self-expression, and friendship.",
+      "elapsed_time": 11.099338054656982,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "What did Melanie and her family do while camping?",
+      "question_tokens": 10,
+      "answer": "Melanie and her family explored nature, went on hikes, roasted marshmallows around the campfire, and shared stories while camping.",
+      "expected_answer": "explored nature, roasted marshmallows, and went on a hike",
+      "category": 4,
+      "reason": "Based on multiple EVENT nodes describing Melanie's camping trips with her family, detailing specific activities such as exploring nature, roasting marshmallows, hiking, and sharing stories around the campfire.",
+      "elapsed_time": 22.532848119735718,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "What kind of counseling and mental health services is Caroline interested in pursuing?",
+      "question_tokens": 14,
+      "answer": "Counseling and mental health services focused on helping transgender people accept themselves and supporting LGBTQ+ individuals, creating safe and supportive spaces.",
+      "expected_answer": "working with trans people, helping them accept themselves and supporting their mental health",
+      "category": 4,
+      "reason": "Based on multiple recent states and events describing Caroline's focus on counseling and mental health work, especially her attendance at an LGBTQ+ counseling workshop and her mentoring of transgender youth, the information directly relates to her interest in counseling trans people and supporting LGBTQ+ mental health.",
+      "elapsed_time": 21.744790077209473,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "What workshop did Caroline attend recently?",
+      "question_tokens": 7,
+      "answer": "LGBTQ+ counseling workshop",
+      "expected_answer": "LGBTQ+ counseling workshop",
+      "category": 4,
+      "reason": "Based on the event dated 23 June 2023, Caroline attended an LGBTQ+ counseling workshop last Friday, which is the most recent workshop event involving her.",
+      "elapsed_time": 14.695839405059814,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "What was discussed in the LGBTQ+ counseling workshop?",
+      "question_tokens": 10,
+      "answer": "The workshop covered different therapeutic methods and how to best work with trans people, providing an enlightening and inspiring experience.",
+      "expected_answer": "therapeutic methods and how to best work with trans people",
+      "category": 4,
+      "reason": "Based on the event on 27 June 2023 where Caroline attended the LGBTQ+ counseling workshop, the information directly describes the workshop content.",
+      "elapsed_time": 18.074283838272095,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What motivated Caroline to pursue counseling?",
+      "question_tokens": 7,
+      "answer": "Her own mental health struggles and the support she received during her transition motivated her to pursue counseling to help others facing similar challenges.",
+      "expected_answer": "her own journey and the support she received, and how counseling improved her life",
+      "category": 4,
+      "reason": "Multiple state and event nodes indicate Caroline's motivation stems from her own mental health struggles, the support she received during her transition and acceptance process, and her desire to help others, especially within the LGBTQ+ community.",
+      "elapsed_time": 20.099085330963135,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "What kind of place does Caroline want to create for people?",
+      "question_tokens": 12,
+      "answer": "A safe, inviting, supportive, and inclusive place for people to grow and live authentically.",
+      "expected_answer": "a safe and inviting place for people to grow",
+      "category": 4,
+      "reason": "Based on multiple current states describing Caroline's motivations and activities, including her passion for creating safe, inviting, supportive, and inclusive environments, especially for LGBTQ+ individuals and children needing loving homes.",
+      "elapsed_time": 18.931480407714844,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "Did Melanie make the black and white bowl in the photo?",
+      "question_tokens": 12,
+      "answer": "Yes, Melanie made the black and white bowl in the photo.",
+      "expected_answer": "Yes",
+      "category": 4,
+      "reason": "Multiple event records show Melanie shared pictures of finished pottery bowls she made in her class, confirming her direct involvement in creating pottery items.",
+      "elapsed_time": 14.287415504455566,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What kind of books does Caroline have in her library?",
+      "question_tokens": 11,
+      "answer": "Children's books including classics, stories from different cultures, and educational books.",
+      "expected_answer": "kids' books - classics, stories from different cultures, educational books",
+      "category": 4,
+      "reason": "Based on the ongoing project state at 6 July 2023 and related context, Caroline is creating a library of children's books including classics, stories from different cultures, and educational books.",
+      "elapsed_time": 9.616350650787354,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What was Melanie's favorite book from her childhood?",
+      "question_tokens": 10,
+      "answer": "Charlotte's Web",
+      "expected_answer": "\"Charlotte's Web\"",
+      "category": 4,
+      "reason": "entity_64 states that 'Charlotte's Web' is a children's book personally meaningful to Melanie, symbolizing themes of friendship and compassion, indicating it was her favorite from childhood.",
+      "elapsed_time": 9.721153020858765,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "What book did Caroline recommend to Melanie?",
+      "question_tokens": 8,
+      "answer": "Becoming Nicole",
+      "expected_answer": "\"Becoming Nicole\"",
+      "category": 4,
+      "reason": "State information from October 2023 indicates Melanie is reading a book recommended by Caroline while recovering from an injury. Context nodes identify 'Becoming Nicole' as an inspirational book important to Caroline and relevant to their shared interests.",
+      "elapsed_time": 13.398019552230835,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 33,
+        "expanded_nodes": 44,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "What did Caroline take away from the book \"Becoming Nicole\"?",
+      "question_tokens": 14,
+      "answer": "Caroline took away self-acceptance, hope, and the importance of support systems.",
+      "expected_answer": "Lessons on self-acceptance and finding support",
+      "category": 4,
+      "reason": "Derived from context and state nodes describing Caroline's ongoing influence from the book 'Becoming Nicole' and her reflections on self-acceptance, hope, and support systems.",
+      "elapsed_time": 12.299554586410522,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What are the new shoes that Melanie got used for?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "Running",
+      "category": 4,
+      "reason": "No event or entity information specifies the purpose or use of new shoes Melanie got.",
+      "elapsed_time": 22.307737827301025,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 32,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What is Melanie's reason for getting into running?",
+      "question_tokens": 10,
+      "answer": "To de-stress and improve her mental health as part of her self-care routine.",
+      "expected_answer": "To de-stress and clear her mind",
+      "category": 4,
+      "reason": "Based on event and state information showing Melanie started running longer distances to de-stress and improve mental health, and that she is prioritizing self-care to stay present for her family.",
+      "elapsed_time": 10.801181077957153,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "What does Melanie say running has been great for?",
+      "question_tokens": 10,
+      "answer": "Running has been great for de-stressing and improving Melanie's mental health.",
+      "expected_answer": "Her mental health",
+      "category": 4,
+      "reason": "Based on the state information describing Melanie's running activities and its purpose for her mental health and stress relief.",
+      "elapsed_time": 10.654133081436157,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What did Mel and her kids make during the pottery workshop?",
+      "question_tokens": 12,
+      "answer": "They made their own clay pots.",
+      "expected_answer": "pots",
+      "category": 4,
+      "reason": "Based on event information from 7 July 2023, Melanie and her kids attended a pottery workshop where they all made their own pots.",
+      "elapsed_time": 8.492882013320923,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What kind of pot did Mel and her kids make with clay?",
+      "question_tokens": 13,
+      "answer": "They made their own clay pots at a pottery workshop.",
+      "expected_answer": "a cup with a dog face on it",
+      "category": 4,
+      "reason": "Based on the event from 7 July 2023 describing Melanie and her kids attending a pottery workshop where they made their own pots.",
+      "elapsed_time": 9.371408939361572,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "What creative project do Mel and her kids do together besides pottery?",
+      "question_tokens": 13,
+      "answer": "Nature-inspired painting",
+      "expected_answer": "painting",
+      "category": 4,
+      "reason": "Based on events involving Melanie and her kids, besides pottery, they also do nature-inspired painting together as a creative project.",
+      "elapsed_time": 9.906434774398804,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What did Mel and her kids paint in their latest project in July 2023?",
+      "question_tokens": 17,
+      "answer": "A nature-inspired painting featuring elements like flowers.",
+      "expected_answer": "a sunset with a palm tree",
+      "category": 4,
+      "reason": "Based on the event dated 8-9 July 2023 where Melanie and her kids completed a nature-inspired painting together, bonding over the creative process and appreciating small things like flowers.",
+      "elapsed_time": 10.780770063400269,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "What did Caroline see at the council meeting for adoption?",
+      "question_tokens": 11,
+      "answer": "Caroline saw many people expressing a desire to create loving homes for children in need, finding the experience inspiring and emotional.",
+      "expected_answer": "many people wanting to create loving homes for children in need",
+      "category": 4,
+      "reason": "Based on the event dated 15 July 2023 where Caroline attended a council meeting for adoption, the fragment describes her experience and what she saw there.",
+      "elapsed_time": 7.0039708614349365,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "What do sunflowers represent according to Caroline?",
+      "question_tokens": 9,
+      "answer": "Sunflowers represent joy, growth, beauty, and appreciation of small moments according to Caroline.",
+      "expected_answer": "warmth and happiness",
+      "category": 4,
+      "reason": "Based on STATE and CONTEXT nodes describing Caroline's use of flowers in her art and symbolic meanings associated with flowers.",
+      "elapsed_time": 24.16907000541687,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 34,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "Why are flowers important to Melanie?",
+      "question_tokens": 7,
+      "answer": "They symbolize joy, growth, beauty, and appreciation of small moments; they hold personal significance for Melanie, including in her wedding.",
+      "expected_answer": "They remind her to appreciate the small moments and were a part of her wedding decor",
+      "category": 4,
+      "reason": "Based on entity_73 and related context states describing flowers as symbolic elements representing joy, growth, beauty, and appreciation of small moments, personally significant in Melanie's life and wedding.",
+      "elapsed_time": 14.942205429077148,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "What inspired Caroline's painting for the art show?",
+      "question_tokens": 10,
+      "answer": "Caroline's painting for the art show was inspired by her visit to an LGBTQ center, focusing on themes of unity and strength within the community.",
+      "expected_answer": "visiting an LGBTQ center and wanting to capture unity and strength",
+      "category": 4,
+      "reason": "Based on the CONTEXT node stating Caroline's visit to an LGBTQ center inspired her painting for the upcoming LGBTQ art show, aiming to capture themes of unity and strength within the community.",
+      "elapsed_time": 8.40291166305542,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "How often does Melanie go to the beach with her kids?",
+      "question_tokens": 12,
+      "answer": "Melanie goes to the beach with her kids regularly, at least several times during the warmer months.",
+      "expected_answer": "once or twice a year",
+      "category": 4,
+      "reason": "Multiple recent events show Melanie going to the beach or swimming with her kids, including a beach visit in July 2023 and swimming in May 2023, alongside frequent outdoor family activities like camping and park visits, indicating regular outings.",
+      "elapsed_time": 8.896195411682129,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What did Melanie and her family see during their camping trip last year?",
+      "question_tokens": 14,
+      "answer": "They saw the Perseid meteor shower, watching streaks of light across a clear star-filled sky.",
+      "expected_answer": "Perseid meteor shower",
+      "category": 4,
+      "reason": "Based on the event from 2022 labeled 'last year' where Melanie and her family saw the Perseid meteor shower during their camping trip.",
+      "elapsed_time": 10.525331974029541,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "How did Melanie feel while watching the meteor shower?",
+      "question_tokens": 10,
+      "answer": "awe-inspired",
+      "expected_answer": "in awe of the universe",
+      "category": 4,
+      "reason": "Based on the event describing Melanie and her family watching the Perseid meteor shower during a camping trip, which was noted as an awe-inspiring experience.",
+      "elapsed_time": 9.391199111938477,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "Whose birthday did Melanie celebrate recently?",
+      "question_tokens": 8,
+      "answer": "Melanie's daughter",
+      "expected_answer": "Melanie's daughter",
+      "category": 4,
+      "reason": "Based on the event dated 13 August 2023, Melanie celebrated her daughter's birthday last night with a concert and her kids.",
+      "elapsed_time": 13.175357818603516,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "Who performed at the concert at Melanie's daughter's birthday?",
+      "question_tokens": 12,
+      "answer": "Matt Patterson",
+      "expected_answer": "Matt Patterson",
+      "category": 4,
+      "reason": "Based on the event dated 13 August 2023 describing Melanie's daughter's birthday celebration with a concert featuring Matt Patterson.",
+      "elapsed_time": 10.203510999679565,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "Why did Melanie choose to use colors and patterns in her pottery project?",
+      "question_tokens": 14,
+      "answer": "Melanie chose to use colors and patterns in her pottery project to express her emotions, find comfort, and experience personal growth through a calming and therapeutic creative outlet.",
+      "expected_answer": "She wanted to catch the eye and make people smile.",
+      "category": 4,
+      "reason": "State and context nodes describe Melanie's use of pottery as a calming, therapeutic creative outlet for emotional expression, comfort, and personal growth.",
+      "elapsed_time": 10.232596635818481,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What pet does Caroline have?",
+      "question_tokens": 6,
+      "answer": "Guinea pig",
+      "expected_answer": "guinea pig",
+      "category": 4,
+      "reason": "Entity node entity_12 and current state from 23 August 2023 confirm Caroline has a guinea pig named Oscar.",
+      "elapsed_time": 8.939531803131104,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "What pets does Melanie have?",
+      "question_tokens": 6,
+      "answer": "Two cats named Oliver and Bailey, and a dog named Luna",
+      "expected_answer": "Two cats and a dog",
+      "category": 4,
+      "reason": "Based on recent STATE nodes from August and July 2023 describing Melanie's pets and their characteristics.",
+      "elapsed_time": 7.281547784805298,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "Where did Oliver hide his bone once?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "In Melanie's slipper",
+      "category": 4,
+      "reason": "No event or entity information specifies where Oliver hid his bone.",
+      "elapsed_time": 19.222519397735596,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 61,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What activity did Caroline used to do with her dad?",
+      "question_tokens": 11,
+      "answer": "Horseback riding",
+      "expected_answer": "Horseback riding",
+      "category": 4,
+      "reason": "The context from 23 August 2023 states Caroline's childhood experience of horseback riding with her dad, directly answering the question.",
+      "elapsed_time": 7.853841066360474,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "What did Caroline make for a local church?",
+      "question_tokens": 9,
+      "answer": "Caroline made a stained glass window for a local church.",
+      "expected_answer": "a stained glass window",
+      "category": 4,
+      "reason": "Based on the event at 1:33 pm on 25 August 2023 involving Caroline at a local church.",
+      "elapsed_time": 12.010375738143921,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "What did Caroline find in her neighborhood during her walk?",
+      "question_tokens": 11,
+      "answer": "A vibrant rainbow sidewalk for Pride Month",
+      "expected_answer": "a rainbow sidewalk",
+      "category": 4,
+      "reason": "Based on the event at 1:33 pm on 25 August 2023, Caroline found a vibrant rainbow sidewalk for Pride Month in her neighborhood, which she photographed.",
+      "elapsed_time": 10.402527809143066,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "Which song motivates Caroline to be courageous?",
+      "question_tokens": 9,
+      "answer": "Brave by Sara Bareilles",
+      "expected_answer": "Brave by Sara Bareilles",
+      "category": 4,
+      "reason": "Entity_25 identifies 'Brave' by Sara Bareilles as a song symbolizing courage, directly linked to Caroline's motivation for courage.",
+      "elapsed_time": 7.984411716461182,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "Which  classical musicians does Melanie enjoy listening to?",
+      "question_tokens": 10,
+      "answer": "Bach, Mozart",
+      "expected_answer": "Bach and Mozart",
+      "category": 4,
+      "reason": "Entities identified as classical composers Bach and Mozart are directly linked to Melanie's musical context.",
+      "elapsed_time": 6.978209018707275,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "Who is Melanie a fan of in terms of modern music?",
+      "question_tokens": 12,
+      "answer": "Summer Sounds",
+      "expected_answer": "Ed Sheeran",
+      "category": 4,
+      "reason": "Melanie attended a live show of the pop band 'Summer Sounds' recently, which was lively and fun, indicating her interest in modern music. No other modern music artists are explicitly mentioned as her favorites.",
+      "elapsed_time": 13.619742393493652,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 33,
+        "expanded_nodes": 45,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "How long has Melanie been creating art?",
+      "question_tokens": 8,
+      "answer": "About seven years",
+      "expected_answer": "7 years",
+      "category": 4,
+      "reason": "Based on multiple state nodes indicating Melanie has been involved in art, specifically painting and pottery, for seven years since around September 2016.",
+      "elapsed_time": 6.066962718963623,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "What precautionary sign did Melanie see at the café?",
+      "question_tokens": 11,
+      "answer": "thoughtful precautionary signs",
+      "expected_answer": "A sign stating that someone is not being able to leave",
+      "category": 4,
+      "reason": "Based on the event from the weekend of 2-3 September 2023 where Melanie went to a café with thoughtful precautionary signs mentioned.",
+      "elapsed_time": 9.019853115081787,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "What advice does Caroline give for getting started with adoption?",
+      "question_tokens": 11,
+      "answer": "Caroline advises starting adoption by attending supportive advice groups, researching and selecting LGBTQ+ inclusive adoption agencies, contacting mentors for guidance, and preparing emotionally and practically for the agency process.",
+      "expected_answer": "Do research, find an adoption agency or lawyer, gather necessary documents, and prepare emotionally.",
+      "category": 4,
+      "reason": "Based on events and context describing Caroline attending an adoption advice/assistance group, contacting mentors, researching LGBTQ+ inclusive agencies, and progressing through agency interviews, the advice she follows emphasizes structured research, seeking guidance from supportive groups and mentors, choosing inclusive agencies, and preparing emotionally and practically for the process.",
+      "elapsed_time": 11.627168893814087,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "What setback did Melanie face in October 2023?",
+      "question_tokens": 11,
+      "answer": "Melanie faced the setback of her son getting into an accident during a family road trip in mid-October 2023.",
+      "expected_answer": "She got hurt and had to take a break from pottery.",
+      "category": 4,
+      "reason": "Based on event and state information from October 2023, Melanie's son was involved in an accident during a family road trip, causing trauma and fear for the family, marking a significant setback.",
+      "elapsed_time": 7.419001817703247,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "What does Melanie do to keep herself busy during her pottery break?",
+      "question_tokens": 13,
+      "answer": "She keeps busy by reading and painting.",
+      "expected_answer": "Read a book and paint.",
+      "category": 4,
+      "reason": "Based on states and events since Melanie's injury in September 2023, she is unable to do pottery and copes by reading a book recommended by Caroline and painting.",
+      "elapsed_time": 7.5040998458862305,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "What painting did Melanie show to Caroline on October 13, 2023?",
+      "question_tokens": 16,
+      "answer": "Insufficient information",
+      "expected_answer": "A painting inspired by sunsets with a pink sky.",
+      "category": 4,
+      "reason": "No event or fragment explicitly states which painting Melanie showed Caroline on October 13, 2023; only general ongoing use of painting as creative outlet is mentioned.",
+      "elapsed_time": 25.839954137802124,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 34,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "What kind of painting did Caroline share with Melanie on October 13, 2023?",
+      "question_tokens": 18,
+      "answer": "An abstract painting used for emotional expression and identity exploration.",
+      "expected_answer": "An abstract painting with blue streaks on a wall.",
+      "category": 4,
+      "reason": "Based on the ongoing session on 13 October 2023, Caroline and Melanie both use painting as a creative outlet to express emotions, find calm, and explore identity. Caroline is exploring abstract painting recently as a freeing form of self-expression, putting feelings on canvas without a plan. There is no specific event or detail about a particular painting Caroline shared with Melanie on that exact date, but the context indicates it was an abstract painting used for emotional and identity expression.",
+      "elapsed_time": 13.913298606872559,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "What was the poetry reading that Caroline attended about?",
+      "question_tokens": 10,
+      "answer": "It was about transgender individuals sharing their stories through poetry, fostering community, self-expression, and identity celebration.",
+      "expected_answer": "It was a transgender poetry reading where transgender people shared their stories.",
+      "category": 4,
+      "reason": "Based on the event dated 6 October 2023 and related context, Caroline attended a transgender poetry reading where transgender individuals shared their stories through poetry in a safe and empowering environment.",
+      "elapsed_time": 12.281419277191162,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "What did the posters at the poetry reading say?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "\"Trans Lives Matter\"",
+      "category": 4,
+      "reason": "No EVENT or fragment nodes provide specific text or content of the posters at the transgender poetry reading or any other poetry reading.",
+      "elapsed_time": 21.399502515792847,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 57,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "What does Caroline's drawing symbolize for her?",
+      "question_tokens": 10,
+      "answer": "Her drawing symbolizes acceptance, self-love, empowerment, and the expression of her transgender identity.",
+      "expected_answer": "Freedom and being true to herself.",
+      "category": 4,
+      "reason": "Based on multiple states and events describing Caroline's use of art and painting, including her recent painting 'Embracing Identity' and her expression of her transgender experience, her drawing symbolizes her journey of acceptance, self-love, empowerment, and sharing her story to promote inclusivity and understanding.",
+      "elapsed_time": 11.404242992401123,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "How do Melanie and Caroline describe their journey through life together?",
+      "question_tokens": 12,
+      "answer": "They describe their journey together as one of mutual support, emotional expression through creative arts, and shared strength drawn from family, friendship, and community involvement.",
+      "expected_answer": "An ongoing adventure of learning and growing.",
+      "category": 4,
+      "reason": "Based on ongoing states and events involving Caroline and Melanie, including their shared use of painting for emotional expression, mutual support through family and community, and valuing their friendship as a source of strength.",
+      "elapsed_time": 9.760855913162231,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "What happened to Melanie's son on their road trip?",
+      "question_tokens": 11,
+      "answer": "Melanie's son got into an accident during their road trip but was okay.",
+      "expected_answer": "He got into an accident",
+      "category": 4,
+      "reason": "Based on the event information from 14-15 October 2023, Melanie's son was involved in an accident during their road trip, causing fear and trauma for the family, but he was ultimately okay.",
+      "elapsed_time": 9.421014785766602,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "How did Melanie's son handle the accident?",
+      "question_tokens": 9,
+      "answer": "Melanie's son was involved in a serious accident but was okay afterward. He handled it with resilience, supported by Melanie's reassurance and the emotional strength of the family.",
+      "expected_answer": "He was scared but reassured by his family",
+      "category": 4,
+      "reason": "Based on event and state nodes describing the accident during the road trip on 14-15 October 2023 and subsequent family reactions, including Melanie reassuring her kids and the noted resilience of her children.",
+      "elapsed_time": 8.474621295928955,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "How did Melanie feel about her family after the accident?",
+      "question_tokens": 11,
+      "answer": "Scared, traumatized, thankful, and deeply grateful for her family's support and strength.",
+      "expected_answer": "They are important and mean the world to her",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes since the accident weekend (14-15 October 2023), Melanie felt scared and traumatized but also thankful her son was okay. She reflected on life's preciousness and felt deeply grateful for her family, who provided motivation, strength, and support during this difficult time.",
+      "elapsed_time": 11.231258869171143,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "How did Melanie's children handle the accident?",
+      "question_tokens": 9,
+      "answer": "Melanie's children handled the accident with resilience and emotional strength, supported by Melanie's reassurance that their brother would be okay.",
+      "expected_answer": "They were scared but resilient",
+      "category": 4,
+      "reason": "Based on event and state nodes describing the accident weekend and subsequent family responses, Melanie reassured her kids immediately after the accident, helping them cope. The kids are described as resilient and emotionally strong, able to bounce back from the trauma with their mother's reassurance.",
+      "elapsed_time": 11.931641340255737,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "How did Melanie feel after the accident?",
+      "question_tokens": 8,
+      "answer": "Scared and traumatized but also thankful and deeply grateful for her family.",
+      "expected_answer": "Grateful and thankful for her family",
+      "category": 4,
+      "reason": "Based on states and events dated 14-15 October 2023 and session notes on 20 October 2023 describing Melanie's emotional response immediately after and since the accident involving her son.",
+      "elapsed_time": 10.971917390823364,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 33,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "What was Melanie's reaction to her children enjoying the Grand Canyon?",
+      "question_tokens": 13,
+      "answer": "Relieved and appreciative; Melanie was thankful her family could enjoy the Grand Canyon despite recent trauma.",
+      "expected_answer": "She was happy and thankful",
+      "category": 4,
+      "reason": "Based on the event information from 14-15 October 2023 and related states, Melanie and her family enjoyed the Grand Canyon trip despite the trauma of her son's accident. Melanie values family bonding and nature, and the family found peace and emotional renewal through the experience.",
+      "elapsed_time": 9.82689118385315,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What do Melanie's family give her?",
+      "question_tokens": 8,
+      "answer": "Love, motivation, strength, support, and emotional backing",
+      "expected_answer": "Strength and motivation",
+      "category": 4,
+      "reason": "Multiple state and event nodes describe Melanie's family providing her with love, motivation, strength, support, and emotional backing especially during tough times like her son's accident and her move.",
+      "elapsed_time": 6.449844598770142,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 32,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 151,
+      "question": "How did Melanie feel about her family supporting her?",
+      "question_tokens": 10,
+      "answer": "Deeply grateful, appreciative, lucky, and supported",
+      "expected_answer": "She appreciated them a lot",
+      "category": 4,
+      "reason": "Based on multiple state entries describing Melanie's feelings during and after family events, moves, and crises, including the accident involving her son, Melanie consistently feels grateful, lucky, appreciative, supported, motivated, and loved by her family.",
+      "elapsed_time": 6.448324918746948,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 152,
+      "question": "What did Melanie do after the road trip to relax?",
+      "question_tokens": 11,
+      "answer": "She went on a camping trip with her kids to relax.",
+      "expected_answer": "Went on a nature walk or hike",
+      "category": 4,
+      "reason": "Based on the event information following the road trip and accident, Melanie and her kids went on a camping trip which provided relaxation and emotional renewal.",
+      "elapsed_time": 7.70942234992981,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\": \"WRONG\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1357121,
+      "completion_tokens": 40397,
+      "total_tokens": 1397518,
+      "calls": 526,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1294748,
+          "completion_tokens": 39482,
+          "total_tokens": 1334230,
+          "calls": 374
+        },
+        "None": {
+          "prompt_tokens": 62373,
+          "completion_tokens": 915,
+          "total_tokens": 63288,
+          "calls": 152
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 152,
+    "correct_count": 129,
+    "accuracy": 0.8285714285714286,
+    "category_stats": {
+      "2": {
+        "total": 37,
+        "correct": 32
+      },
+      "3": {
+        "total": 13,
+        "correct": 11
+      },
+      "1": {
+        "total": 32,
+        "correct": 28
+      },
+      "4": {
+        "total": 70,
+        "correct": 58
+      }
+    }
+  }
+}

@@ -1,0 +1,1752 @@
+{
+  "conversation_idx": 1,
+  "namespace": "locomo_conv_1",
+  "model": "gpt-4.1-mini",
+  "total_questions": 81,
+  "total_time": 863.9288213253021,
+  "total_wall_time": 76.33766913414001,
+  "results": [
+    {
+      "index": 1,
+      "question": "When Jon has lost his job as a banker?",
+      "question_tokens": 10,
+      "answer": "19 January 2023",
+      "expected_answer": "19 January, 2023",
+      "category": 2,
+      "reason": "Based on event nodes stating Jon lost his job as a banker yesterday relative to 20 January 2023 and another event confirming job loss on 9 April 2023 before starting his studio, the most precise and consistent date is 19 January 2023.",
+      "elapsed_time": 11.692086696624756,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "When Gina has lost her job at Door Dash?",
+      "question_tokens": 10,
+      "answer": "January 2023",
+      "expected_answer": "January, 2023",
+      "category": 2,
+      "reason": "Multiple event nodes specify Gina lost her job at Door Dash in January 2023, with the earliest precise timestamp being 20 January 2023 and references to 'this month' and 'recently' around that time.",
+      "elapsed_time": 15.60098147392273,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "How do Jon and Gina both like to destress?",
+      "question_tokens": 11,
+      "answer": "They both like to destress through dance.",
+      "expected_answer": "by dancing",
+      "category": 4,
+      "reason": "Based on states and contexts describing Jon and Gina's activities and passions, both use dance as their primary method to destress and find joy, supported by multiple references to dance as stress relief and self-expression for both.",
+      "elapsed_time": 11.70400357246399,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "What do Jon and Gina both have in common?",
+      "question_tokens": 10,
+      "answer": "They both share a passion for dance, use it as stress relief, and mutually support each other's entrepreneurial and creative pursuits.",
+      "expected_answer": "They lost their jobs and decided to start their own businesses.",
+      "category": 1,
+      "reason": "Based on multiple STATE and CONTEXT nodes showing Jon and Gina both share a passion for dance as a form of self-expression and stress relief, mutual support and encouragement in their entrepreneurial ventures, and involvement in dance-related activities and mentorship.",
+      "elapsed_time": 10.567905187606812,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "Why did Jon decide to start his dance studio?",
+      "question_tokens": 10,
+      "answer": "Jon decided to start his dance studio after losing his banking job, using it as a catalyst to turn his passion for dance into a business and a place for expression and mentorship.",
+      "expected_answer": "He lost his job and decided to start his own business to share his passion.",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes, Jon decided to start his dance studio after losing his job as a banker. This job loss was a catalyst that motivated him to pursue his passion for dance and create a business and community space to share joy, express creativity, and mentor others.",
+      "elapsed_time": 14.800018548965454,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "What Jon thinks the ideal dance studio should look like?",
+      "question_tokens": 11,
+      "answer": "Jon thinks the ideal dance studio should be located by the water with an inspiring view, have good natural light and accessibility, and serve as a supportive, inclusive, and expressive space for dancers of all ages and backgrounds to grow, express themselves, and build community.",
+      "expected_answer": "By the water, with natural light and Marley flooring",
+      "category": 1,
+      "reason": "Used multiple CONTEXT and STATE nodes describing Jon's vision and preferences for his dance studio, including location, environment, and purpose.",
+      "elapsed_time": 12.20039415359497,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "When is Jon's group performing at a festival?",
+      "question_tokens": 10,
+      "answer": "Jon's group is performing at a festival next month.",
+      "expected_answer": "February, 2023",
+      "category": 2,
+      "reason": "Based on multiple event and context nodes dated 20 January 2023 and 4 February 2023, Jon's dance group is scheduled to perform at a local festival next month from those dates.",
+      "elapsed_time": 10.44391918182373,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "When did Gina launch an ad campaign for her store?",
+      "question_tokens": 11,
+      "answer": "29 January 2023",
+      "expected_answer": "29 January, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:32 pm on 29 January 2023, Gina launched an ad campaign specifically for her clothing store.",
+      "elapsed_time": 13.519331455230713,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "When was Jon in Paris?",
+      "question_tokens": 6,
+      "answer": "28 January 2023",
+      "expected_answer": "28 January 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:32 pm on 29 January 2023, Jon visited Paris yesterday, which places his presence in Paris on 28 January 2023.",
+      "elapsed_time": 12.464168310165405,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "Which city have both Jean and John visited?",
+      "question_tokens": 9,
+      "answer": "Insufficient information",
+      "expected_answer": "Rome",
+      "category": 1,
+      "reason": "Events show Jon visited Paris and Rome; no evidence of John visiting either city or any other city is found.",
+      "elapsed_time": 19.741639375686646,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 16,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When did Gina team up with a local artist for some cool designs?",
+      "question_tokens": 14,
+      "answer": "early February 2023",
+      "expected_answer": "February, 2023",
+      "category": 2,
+      "reason": "Based on the event at 9:32 am on 8 February 2023, Gina recently teamed up with a local artist to create some cool designs for her online store.",
+      "elapsed_time": 12.548562288284302,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "When did Gina get her tattoo?",
+      "question_tokens": 7,
+      "answer": "A few years before February 2023",
+      "expected_answer": "A few years ago",
+      "category": 2,
+      "reason": "The tattoo is described as obtained 'a few years ago' in the context dated 8 February 2023, with no more specific timing provided.",
+      "elapsed_time": 12.786698341369629,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "When did Jon start to go to the gym?",
+      "question_tokens": 10,
+      "answer": "The week before 16 March 2023",
+      "expected_answer": "March, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:35 pm on 16 March 2023, Jon started going to the gym last week to stay on track with his venture.",
+      "elapsed_time": 14.749563217163086,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "When did Gina open her online clothing store?",
+      "question_tokens": 9,
+      "answer": "16 March 2023",
+      "expected_answer": "16 March, 2023",
+      "category": 2,
+      "reason": "Multiple event nodes consistently indicate Gina opened her online clothing store shortly after losing her job, with the earliest specific date of launch being 16 March 2023.",
+      "elapsed_time": 14.237257242202759,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "When did Jon start expanding his studio's social media presence?",
+      "question_tokens": 12,
+      "answer": "April 2023",
+      "expected_answer": "April, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 3 April 2023, Jon started expanding his dance studio's social media presence at that time.",
+      "elapsed_time": 10.95241665840149,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "When did Jon host a dance competition?",
+      "question_tokens": 8,
+      "answer": "In May 2023",
+      "expected_answer": "May, 2023",
+      "category": 2,
+      "reason": "Based on event information, Jon is hosting a dance competition next month from the latest timestamps in April 2023.",
+      "elapsed_time": 11.281761646270752,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 29,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "When did Jon go to a fair to get more exposure for his dance studio?",
+      "question_tokens": 16,
+      "answer": "24 April 2023",
+      "expected_answer": "24 April, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 11:24 am on 25 April 2023, Jon went to a fair yesterday to show off his dance studio and gain exposure.",
+      "elapsed_time": 9.10922908782959,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "Why did Gina decide to start her own clothing store?",
+      "question_tokens": 11,
+      "answer": "Gina decided to start her own clothing store after losing her job, using it as an opportunity to pursue her passion for fashion and dance while taking control of her career.",
+      "expected_answer": "She always loved fashion trends and finding unique pieces and she lost her job so decided it was time to start her own business.",
+      "category": 1,
+      "reason": "Based on multiple event nodes, Gina started her own online clothing store after losing her job, motivated by the need to create a new career path that blends her passions for fashion and dance.",
+      "elapsed_time": 8.885239124298096,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "Do Jon and Gina start businesses out of what they love?",
+      "question_tokens": 12,
+      "answer": "Yes; both Jon and Gina start businesses based on their passions—Jon with dance and Gina with fashion and dance.",
+      "expected_answer": "Yes",
+      "category": 1,
+      "reason": "Multiple states and events describe Jon's dance studio as a business driven by his passion for dance and sharing joy, while Gina's online clothing store reflects her love for fashion and dance, blending her passions into her business. Their mutual encouragement and commitment to these ventures confirm they start businesses out of what they love.",
+      "elapsed_time": 10.851016521453857,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "When did Gina interview for a design internship?",
+      "question_tokens": 9,
+      "answer": "10 May 2023",
+      "expected_answer": "10 May, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 3:14 pm on 11 May 2023, Gina had an interview for a design internship the day before that date.",
+      "elapsed_time": 6.577690362930298,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "When did Gina get accepted for the design internship?",
+      "question_tokens": 10,
+      "answer": "By late May 2023",
+      "expected_answer": "27 May, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 27 May 2023, Gina got accepted for a part-time fashion internship in the fashion department of an international company.",
+      "elapsed_time": 16.111006021499634,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 20,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "When did Jon start reading \"The Lean Startup\"?",
+      "question_tokens": 10,
+      "answer": "By 27 May 2023",
+      "expected_answer": "May, 2023",
+      "category": 2,
+      "reason": "Based on the event at 7:18 pm on 27 May 2023, Jon was currently reading 'The Lean Startup' at that time, indicating when he started reading it.",
+      "elapsed_time": 9.769948720932007,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "When did Gina develop a video presentation to teach how to style her fashion pieces? ",
+      "question_tokens": 17,
+      "answer": "13 June 2023",
+      "expected_answer": "June, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:29 pm on 13 June 2023, Gina developed a video presentation to teach how to style her fashion pieces.",
+      "elapsed_time": 16.867770195007324,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "How did Gina promote her clothes store?",
+      "question_tokens": 8,
+      "answer": "Gina promoted her clothes store by launching an ad campaign, running new offers and promotions, and collaborating with a local artist to create unique designs.",
+      "expected_answer": "worked with an artist to make unique fashion pieces, made limited-edition sweatshirts, got some new offers and promotions for online store, developed a video presentation showing how to style her pieces",
+      "category": 1,
+      "reason": "Based on event information about Gina launching an ad campaign for her clothing store and running new offers and promotions on her online store, plus collaborating with a local artist to create designs.",
+      "elapsed_time": 12.4743070602417,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "Which events has Jon participated in to promote his business venture?",
+      "question_tokens": 12,
+      "answer": "Jon has participated in networking events, a fair to showcase his dance studio, dance workshops and classes at local schools and centers, and a dance competition to promote his business.",
+      "expected_answer": "fair, networking events, dance competition",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes involving Jon, including attending networking events, going to a fair to showcase his dance studio, preparing for and hosting dance workshops and competitions, and promoting his business through social media and direct outreach.",
+      "elapsed_time": 8.489610433578491,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "What does Jon's dance studio offer?",
+      "question_tokens": 8,
+      "answer": "Jon's dance studio offers dance classes, workshops, one-on-one mentoring and training, and hosts dance competitions to support dancers' growth and expression.",
+      "expected_answer": "one-on-one metoring and training to dancers,  workshops and classes to local schools and centers",
+      "category": 1,
+      "reason": "Based on multiple event and context nodes describing Jon's dance studio activities and offerings, including classes, workshops, one-on-one mentoring, and hosting dance competitions.",
+      "elapsed_time": 7.87841796875,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "When did Jon receive mentorship to promote his venture?",
+      "question_tokens": 11,
+      "answer": "15 June 2023",
+      "expected_answer": "15 June, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:38 pm on 16 June 2023, Jon was mentored by an experienced business professional yesterday, which directly relates to his mentorship for promoting his venture.",
+      "elapsed_time": 6.114102602005005,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "Did Jon and Gina both participate in dance competitions?",
+      "question_tokens": 10,
+      "answer": "Gina participated in dance competitions; Jon did not personally compete but was involved through his dance crew.",
+      "expected_answer": "Yes",
+      "category": 1,
+      "reason": "Based on event and state information, Gina has experience competing in dance competitions, including winning first place at a regional competition at age fifteen. Jon's dance crew won a local competition, and Jon is actively involved in dance events and rehearsals, but there is no direct evidence that Jon personally competed in dance competitions himself.",
+      "elapsed_time": 8.183774948120117,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "When was Jon in Rome?",
+      "question_tokens": 6,
+      "answer": "The week before 19 June 2023",
+      "expected_answer": "June 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 10:04 am on 19 June 2023, Jon took a short trip to Rome last week.",
+      "elapsed_time": 10.792210102081299,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "Which cities has Jon visited?",
+      "question_tokens": 6,
+      "answer": "Paris and Rome",
+      "expected_answer": "Paris, Rome",
+      "category": 1,
+      "reason": "Based on event nodes and timeline information showing Jon's trips to specific cities.",
+      "elapsed_time": 6.601707935333252,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "When Jon is planning to open his dance studio?",
+      "question_tokens": 10,
+      "answer": "Jon planned to open his dance studio on 20 June 2023.",
+      "expected_answer": "20 June, 2023",
+      "category": 2,
+      "reason": "Based on multiple event and state nodes from January to June 2023, Jon was preparing for the official opening night of his dance studio on 20 June 2023 and planned to attend the grand opening on 19 June 2023.",
+      "elapsed_time": 9.361291885375977,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "How long did it take for Jon to open his studio?",
+      "question_tokens": 12,
+      "answer": "About five months",
+      "expected_answer": "six months",
+      "category": 1,
+      "reason": "Based on timeline events, Jon lost his banking job on 19 January 2023 and was still searching for a studio location in early February. By 11 May 2023, he was living his dream owning and teaching at the dance studio, and by 19 June 2023, he was preparing for the official opening night. This indicates the process from job loss to opening took about five months.",
+      "elapsed_time": 7.738521337509155,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "When did Gina design a limited collection of hoodies?",
+      "question_tokens": 11,
+      "answer": "In the week before 21 June 2023",
+      "expected_answer": "June 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:15 pm on 21 June 2023 stating Gina created a limited edition clothing line last week.",
+      "elapsed_time": 7.533371448516846,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "When did Jon visit networking events for his store?",
+      "question_tokens": 10,
+      "answer": "Jon visited networking events on 20 June 2023, 21 June 2023, and 21 July 2023.",
+      "expected_answer": "20 June, 2023",
+      "category": 2,
+      "reason": "Based on multiple event nodes showing Jon attended networking events on 20 June 2023, 21 June 2023, and 21 July 2023, including a networking event with investors on 21 July 2023.",
+      "elapsed_time": 9.791517734527588,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "When did Gina start being recognized by fashion editors?",
+      "question_tokens": 10,
+      "answer": "Late May 2023",
+      "expected_answer": "July 2023",
+      "category": 2,
+      "reason": "Based on the event on 27 May 2023 when Gina got accepted for a part-time fashion internship in the fashion department of an international company, which likely marks the start of recognition by fashion editors.",
+      "elapsed_time": 9.426575183868408,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "When did Jon start learning marketing and analytics tools?",
+      "question_tokens": 10,
+      "answer": "9 July 2023",
+      "expected_answer": "July, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 1:25 pm on 9 July 2023, Jon started learning marketing and analytics tools to advance his business.",
+      "elapsed_time": 7.042851209640503,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "When did Jon and Gina decide to collaborate to create dance content?",
+      "question_tokens": 13,
+      "answer": "21 July 2023",
+      "expected_answer": "21 July 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 5:44 pm on 21 July 2023, Jon and Gina agreed to collaborate on content creation and social media management to promote the dance studio.",
+      "elapsed_time": 8.328273296356201,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "When did Gina mention Shia Labeouf?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": " 23 July, 2023",
+      "category": 2,
+      "reason": "No event or fragment mentions Gina referring to Shia LaBeouf directly or indirectly.",
+      "elapsed_time": 19.798336267471313,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 43,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "When did Gina go to a dance class with a group of friends?",
+      "question_tokens": 14,
+      "answer": "23 July 2023",
+      "expected_answer": "21 July 2023",
+      "category": 2,
+      "reason": "Based on the event at 6:46 pm on 23 July 2023, Gina attended a dance class with a group of friends.",
+      "elapsed_time": 8.098721742630005,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "What is Gina's favorite style of dance?",
+      "question_tokens": 9,
+      "answer": "contemporary dance",
+      "expected_answer": "Contemporary",
+      "category": 4,
+      "reason": "Based on multiple references to Gina's dance preferences and experiences, including her enjoyment of expressive and graceful dance styles and the specific mention of contemporary dance as meaningful to her.",
+      "elapsed_time": 7.918097972869873,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "What is Jon's favorite style of dance?",
+      "question_tokens": 9,
+      "answer": "Contemporary dance",
+      "expected_answer": "Contemporary",
+      "category": 4,
+      "reason": "Based on multiple states and contexts describing Jon's dance activities and preferences, Jon enjoys contemporary and hip-hop dance styles, with emphasis on expressive and graceful movement, particularly contemporary dance.",
+      "elapsed_time": 9.22771167755127,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "What was Gina's favorite dancing memory?",
+      "question_tokens": 8,
+      "answer": "Winning first place at a regional dance competition at age fifteen.",
+      "expected_answer": "Winning first place at a regionals dance competition",
+      "category": 4,
+      "reason": "Based on the event at age fifteen where Gina competed in dance competitions and shows, her favorite dancing memory is explicitly noted as winning first place at a regional competition.",
+      "elapsed_time": 9.152761936187744,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "What kind of dance piece did Gina's team perform to win first place?",
+      "question_tokens": 15,
+      "answer": "A contemporary dance piece known for emotional depth and powerful expression.",
+      "expected_answer": "\"Finding Freedom\"",
+      "category": 4,
+      "reason": "Based on the event where Gina won first place at a regional competition at age fifteen and the description of the dance piece 'Finding Freedom' as a contemporary dance known for emotional depth and powerful expression, which aligns with Gina's competitive dance experience and preference for contemporary dance.",
+      "elapsed_time": 10.402077436447144,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 33,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "What do the dancers in the photo represent?",
+      "question_tokens": 9,
+      "answer": "They represent a dance crew embodying intensity, teamwork, skill, emotional expression, and community connection.",
+      "expected_answer": "They are performing at the festival",
+      "category": 4,
+      "reason": "Based on the entities and context describing the dance crew, festival, and Jon's dance studio, the dancers represent a group focused on expressive, graceful, and competitive dance performance, embodying teamwork, skill, emotional expression, and community.",
+      "elapsed_time": 7.503155946731567,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "What does Gina say about the dancers in the photo?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "They look graceful",
+      "category": 4,
+      "reason": "No direct statement or opinion from Gina about the dancers in the photo is found in the knowledge graph or conversation fragments.",
+      "elapsed_time": 21.270649433135986,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 39,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "What is Jon's attitude towards being part of the dance festival?",
+      "question_tokens": 13,
+      "answer": "positive and enthusiastic",
+      "expected_answer": "Glad",
+      "category": 4,
+      "reason": "Based on Jon's recent participation and feelings about the festival event where he received compliments and was reminded of his passion, plus his ongoing motivation and excitement related to dance activities and his studio.",
+      "elapsed_time": 7.475338697433472,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "What kind of flooring is Jon looking for in his dance studio?",
+      "question_tokens": 13,
+      "answer": "Marley flooring",
+      "expected_answer": "Marley flooring",
+      "category": 4,
+      "reason": "The context information explicitly states Marley flooring is preferred for dance studios due to its grip, movement facilitation, durability, and ease of maintenance, directly relating to Jon's dance studio.",
+      "elapsed_time": 8.458124160766602,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "What did Gina find for her clothing store on 1 February, 2023?",
+      "question_tokens": 17,
+      "answer": "Gina found wholesaler approval that allowed her to expand her clothing store.",
+      "expected_answer": "The perfect spot for her store",
+      "category": 4,
+      "reason": "Based on the event and state information dated 1 February 2023, Gina received a positive reply from wholesalers enabling her to expand her physical clothing store and felt excited about this opportunity.",
+      "elapsed_time": 8.732800960540771,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "What did Gina design for her store?",
+      "question_tokens": 8,
+      "answer": "She designed the interior space of her clothing store, choosing furniture and decor to create a cozy and inviting atmosphere.",
+      "expected_answer": "the space, furniture, and decor",
+      "category": 4,
+      "reason": "Based on the event at 12:48 am on 1 February 2023, Gina designed the interior space of her clothing store, focusing on furniture and decor to create a cozy and inviting atmosphere reflecting her personal style and customer focus.",
+      "elapsed_time": 8.15487289428711,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "What did Gina want her customers to feel in her store?",
+      "question_tokens": 12,
+      "answer": "She wanted her customers to feel cozy, comfortable, inviting, and like they were in a cool oasis.",
+      "expected_answer": "cozy and comfortable",
+      "category": 4,
+      "reason": "Based on state and event information from 1 February 2023 describing Gina's design choices and goals for her physical clothing store.",
+      "elapsed_time": 7.6786723136901855,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "What did Jon say about Gina's progress with her store?",
+      "question_tokens": 12,
+      "answer": "Jon said Gina's store is doing great and described it as a wild ride; he feels motivated and encouraged by her progress and support.",
+      "expected_answer": "hard work's paying off",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes showing Jon's feelings and statements about Gina's store progress, including his motivation and encouragement derived from Gina's support and her active efforts expanding and managing her clothing store.",
+      "elapsed_time": 10.014433860778809,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "What made Gina choose the furniture and decor for her store?",
+      "question_tokens": 12,
+      "answer": "She chose them to create a cozy, inviting atmosphere reflecting her personal style and to make customers feel comfortable and welcomed.",
+      "expected_answer": "personal style and customer comfort",
+      "category": 4,
+      "reason": "Based on the event at 12:48 am on 1 February 2023 and related states, Gina chose the furniture and decor to create a cozy and inviting atmosphere that reflects her personal style and enhances the customer experience.",
+      "elapsed_time": 9.606987476348877,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "What did Jon say about creating a special experience for customers?",
+      "question_tokens": 12,
+      "answer": "Jon said he wants to create a dance studio that offers a special experience by being a supportive and encouraging place where people of all ages and levels can express themselves through dance, sharing joy and passion.",
+      "expected_answer": "It's the key to making them feel welcome and coming back",
+      "category": 4,
+      "reason": "Based on multiple state and event descriptions involving Jon's business activities and motivations, Jon aims to create a dance studio that serves as a supportive, encouraging, and expressive space for dancers, focusing on sharing joy through dance and fostering community engagement.",
+      "elapsed_time": 9.412715196609497,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "What did Gina say about creating an experience for her customers?",
+      "question_tokens": 12,
+      "answer": "Gina said she aims to create a cozy, inviting, and comfortable shopping experience that makes customers feel like they are in a cool oasis, reflecting her personal style and customer focus.",
+      "expected_answer": "making them want to come back",
+      "category": 4,
+      "reason": "Used event and state nodes describing Gina's design and customer experience focus in her clothing store.",
+      "elapsed_time": 9.456982612609863,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "How is Gina's store doing?",
+      "question_tokens": 7,
+      "answer": "Gina's store is doing well; it is a tough but rewarding and growing online clothing business with positive customer response.",
+      "expected_answer": "The store is doing great.",
+      "category": 4,
+      "reason": "Used recent STATE and CONTEXT nodes from 2023 indicating Gina's online clothing store is active, growing, and described as a 'wild ride' but rewarding, with positive customer response and ongoing efforts to expand and improve the business.",
+      "elapsed_time": 9.109851598739624,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "What does Gina's tattoo symbolize?",
+      "question_tokens": 8,
+      "answer": "Gina's tattoo symbolizes freedom and self-expression, serving as a reminder to follow her passions without concern for others' opinions.",
+      "expected_answer": "Freedom and expressing herself through dance",
+      "category": 4,
+      "reason": "Based on entity_29 and the context from 8 February 2023, the tattoo is described as a personal symbol representing freedom and self-expression, reminding Gina to follow her passions without worrying about others' opinions.",
+      "elapsed_time": 7.400521755218506,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "What did Jon and Gina compare their entrepreneurial journeys to?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "dancing together and supporting each other",
+      "category": 4,
+      "reason": "No direct event or fragment states what Jon and Gina compared their entrepreneurial journeys to.",
+      "elapsed_time": 17.853036165237427,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "What advice does Gina give to Jon about running a successful business?",
+      "question_tokens": 13,
+      "answer": "Gina advises Jon to have confidence and self-belief, embrace risks despite fear, stay resilient through challenges, and keep pushing forward without quitting to run a successful business.",
+      "expected_answer": "build relationships with customers, create a strong brand image, stay positive",
+      "category": 4,
+      "reason": "Based on multiple states and contexts describing Gina's encouragement and advice to Jon, including her emphasis on confidence, resilience, taking risks, and mutual support in their entrepreneurial journeys.",
+      "elapsed_time": 9.872044324874878,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "Why did Jon shut down his bank account?",
+      "question_tokens": 9,
+      "answer": "To help his dance studio business grow.",
+      "expected_answer": "for his business",
+      "category": 4,
+      "reason": "Based on the event and context nodes from 3 April 2023, Jon shut down his bank account as a difficult but strategic decision to support the growth of his dance studio business.",
+      "elapsed_time": 7.479871511459351,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "Why did Gina combine her clothing business with dance?",
+      "question_tokens": 10,
+      "answer": "To blend her passions for dance and fashion, using dance as stress relief and fashion to fuel creativity.",
+      "expected_answer": "she is passionate about dance and fashion",
+      "category": 4,
+      "reason": "Gina combined her clothing business with dance because she is passionate about both, using dance as stress relief and fashion to fuel her creativity, creating a unique business niche blending these interests.",
+      "elapsed_time": 7.641180038452148,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "What does Jon's dance make him?",
+      "question_tokens": 8,
+      "answer": "a passionate and expressive dance mentor and entrepreneur",
+      "expected_answer": "happy",
+      "category": 4,
+      "reason": "Based on multiple states and events describing Jon's passion for dance, his role as a mentor and dance teacher, and his ownership of a dance studio where he expresses creativity and motivates others.",
+      "elapsed_time": 9.626507043838501,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What did Gina receive from a dance contest?",
+      "question_tokens": 9,
+      "answer": "First place at a regional dance competition",
+      "expected_answer": "a trophy",
+      "category": 4,
+      "reason": "Based on the event at age fifteen where Gina competed in a regional dance competition and won first place, as recorded in the timeline information.",
+      "elapsed_time": 10.855289459228516,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "How does Gina stay confident in her business?",
+      "question_tokens": 9,
+      "answer": "By staying resilient and focused, embracing risks as part of growth, drawing motivation from her passion for dance and fashion, and supporting and encouraging peers like Jon.",
+      "expected_answer": "By reminding herself of her successes and progress, having a support system, and focusing on why she started",
+      "category": 4,
+      "reason": "Derived from multiple state and context nodes describing Gina's mindset and business approach, including her resilience, focus, embracing risks, passion for blending dance and fashion, and mutual encouragement with Jon.",
+      "elapsed_time": 8.759488821029663,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "What kind of professional experience did Gina get accepted for on May 23, 2023?",
+      "question_tokens": 19,
+      "answer": "part-time fashion internship in the fashion department of an international company",
+      "expected_answer": "fashion internship",
+      "category": 4,
+      "reason": "Based on the event dated 27 May 2023, Gina was accepted for a part-time fashion internship in the fashion department of an international company.",
+      "elapsed_time": 6.756701946258545,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "Where is Gina's fashion internship?",
+      "question_tokens": 7,
+      "answer": "In the fashion department of an international company.",
+      "expected_answer": "fashion department of an international company",
+      "category": 4,
+      "reason": "Based on the event at 7:18 pm on 27 May 2023, Gina was accepted for a part-time fashion internship in the fashion department of an international company.",
+      "elapsed_time": 6.856810092926025,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "What book is Jon currently reading?",
+      "question_tokens": 7,
+      "answer": "The Lean Startup",
+      "expected_answer": "The Lean Startup",
+      "category": 4,
+      "reason": "Based on the event at 7:18 pm on 27 May 2023, Jon is currently reading 'The Lean Startup' to gain business tips.",
+      "elapsed_time": 7.413370609283447,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "What is Jon offering to the dancers at his dance studio?",
+      "question_tokens": 12,
+      "answer": "Jon is offering dance classes, workshops, and personalized one-on-one mentoring and training to dancers at his dance studio.",
+      "expected_answer": "One-on-one mentoring and training",
+      "category": 4,
+      "reason": "Based on multiple event and context nodes describing Jon's dance studio activities, including classes, workshops, and one-on-one mentoring.",
+      "elapsed_time": 6.74920916557312,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "How does Jon use the clipboard with a notepad attached to it?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "To set goals, track achievements, and find areas for improvement",
+      "category": 4,
+      "reason": "No information in the knowledge graph or event fragments describes Jon using a clipboard with a notepad attached to it.",
+      "elapsed_time": 15.30380630493164,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "What does Jon tell Gina he won't do?",
+      "question_tokens": 10,
+      "answer": "Jon tells Gina he won't quit.",
+      "expected_answer": "quit",
+      "category": 4,
+      "reason": "Based on multiple states and events involving Jon and Gina, Jon repeatedly expresses commitment to not quitting or giving up on his dance studio and business despite challenges.",
+      "elapsed_time": 8.654595375061035,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "What did Jon take a trip to Rome for?",
+      "question_tokens": 10,
+      "answer": "To clear his mind.",
+      "expected_answer": "To clear his mind",
+      "category": 4,
+      "reason": "Based on the event at 10:04 am on 19 June, 2023, Jon took a short trip to Rome last week specifically to clear his mind.",
+      "elapsed_time": 7.829248905181885,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "What is Jon working on opening?",
+      "question_tokens": 7,
+      "answer": "his dance studio",
+      "expected_answer": "a dance studio",
+      "category": 4,
+      "reason": "Recent STATE and EVENT nodes from June and July 2023 consistently show Jon working on opening his dance studio, preparing for its official opening, and developing related business aspects.",
+      "elapsed_time": 9.055171728134155,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "How does Gina describe the studio that Jon has opened?",
+      "question_tokens": 11,
+      "answer": "Gina describes Jon's studio as a creative and supportive space for dancers to express themselves, grow through classes and mentoring, and build a joyful community.",
+      "expected_answer": "amazing",
+      "category": 4,
+      "reason": "Based on contextual and event information describing Jon's dance studio and Gina's involvement, Gina views the studio as a creative, supportive space for dancers to grow, express themselves, and build community, aligning with Jon's passion and mentorship.",
+      "elapsed_time": 9.244800090789795,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "How does Jon feel about the opening night of his dance studio?",
+      "question_tokens": 13,
+      "answer": "Excited and motivated",
+      "expected_answer": "excited",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes around 19 June 2023, Jon is described as feeling good, excited, motivated, and ready for the dance studio opening night after a challenging preparation period.",
+      "elapsed_time": 9.141906023025513,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "How does Gina describe the feeling that dance brings?",
+      "question_tokens": 10,
+      "answer": "Dance brings a feeling of freedom, stress relief, joy, and self-expression.",
+      "expected_answer": "magical",
+      "category": 4,
+      "reason": "Based on multiple states and contexts describing Gina's views on dance as a form of stress relief, self-expression, joy, and freedom, including her tattoo symbolizing dancing without worry and her emphasis on emotional and mental health benefits.",
+      "elapsed_time": 8.480404376983643,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "What does Jon plan to do at the grand opening of his dance studio?",
+      "question_tokens": 15,
+      "answer": "Jon plans to offer dance classes, workshops, and one-on-one mentoring and training to young dancers at the grand opening of his dance studio.",
+      "expected_answer": "savor all the good vibes",
+      "category": 4,
+      "reason": "Based on event information about Jon preparing for the grand opening and attending it with Gina, including his activities related to the studio's operation and mentoring.",
+      "elapsed_time": 8.091168880462646,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What does Gina say to Jon about the grand opening?",
+      "question_tokens": 11,
+      "answer": "Gina expresses support and encouragement to Jon about the grand opening, showing excitement and offering help with content and social media management for the dance studio.",
+      "expected_answer": "Let's live it up and make some great memories",
+      "category": 4,
+      "reason": "Based on the event at 10:04 am on 19 June 2023 where Jon and Gina plan to attend the grand opening of Jon's dance studio tomorrow, and the related states showing Gina's support and encouragement to Jon around that time.",
+      "elapsed_time": 8.534480810165405,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "What is the general sentiment about the upcoming grand opening?",
+      "question_tokens": 11,
+      "answer": "positive",
+      "expected_answer": "excitement",
+      "category": 4,
+      "reason": "Based on Jon's and Gina's states and events around the grand opening, Jon is feeling excited, motivated, and ready to give his best, and both plan to attend the event with positive anticipation.",
+      "elapsed_time": 21.304531812667847,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 48,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "What did Gina make a limited edition line of?",
+      "question_tokens": 10,
+      "answer": "a limited edition clothing line",
+      "expected_answer": "Hoodies",
+      "category": 4,
+      "reason": "Based on the event at 2:15 pm on 21 June 2023, Gina created a limited edition clothing line to showcase her style and creativity.",
+      "elapsed_time": 8.101256847381592,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "According to Gina, what makes Jon a perfect mentor and guide?",
+      "question_tokens": 13,
+      "answer": "His passion for dance, resilience in business challenges, commitment to mentoring aspiring dancers, and ability to motivate and support others.",
+      "expected_answer": "His positivity and determination",
+      "category": 4,
+      "reason": "Based on the knowledge graph, Gina values Jon's commitment, motivation, resilience, and his passion for dance and mentoring, which make him a perfect mentor and guide.",
+      "elapsed_time": 19.167341232299805,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "What plans does Jon have after receiving advice at the networking event?",
+      "question_tokens": 13,
+      "answer": "He plans to refine his business plan and pitch to attract investors for his dance studio.",
+      "expected_answer": "Sprucing up his business plan, tweaking his pitch to investors, and working on an online platform.",
+      "category": 4,
+      "reason": "Based on recent events where Jon attended a networking event, met investors, received good advice, and is currently updating his business plan and pitch to investors.",
+      "elapsed_time": 16.861783742904663,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "What offer does Gina make to Jon regarding social media?",
+      "question_tokens": 11,
+      "answer": "Gina offers to help Jon with making content and managing social media accounts for the dance studio.",
+      "expected_answer": "Helping with making content and managing his social media accounts.",
+      "category": 4,
+      "reason": "Based on the event at 5:44 pm on 21 July 2023 involving Gina and Jon, Gina offered to help Jon with content creation and managing social media accounts for his dance studio.",
+      "elapsed_time": 18.202861547470093,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 620303,
+      "completion_tokens": 20201,
+      "total_tokens": 640504,
+      "calls": 265,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 587078,
+          "completion_tokens": 19715,
+          "total_tokens": 606793,
+          "calls": 184
+        },
+        "None": {
+          "prompt_tokens": 33225,
+          "completion_tokens": 486,
+          "total_tokens": 33711,
+          "calls": 81
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 81,
+    "correct_count": 65,
+    "accuracy": 0.7954545454545454,
+    "category_stats": {
+      "2": {
+        "total": 26,
+        "correct": 23
+      },
+      "4": {
+        "total": 44,
+        "correct": 35
+      },
+      "1": {
+        "total": 11,
+        "correct": 7
+      }
+    }
+  }
+}

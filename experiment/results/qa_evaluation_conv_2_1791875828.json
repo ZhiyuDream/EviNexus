@@ -1,0 +1,3247 @@
+{
+  "conversation_idx": 2,
+  "namespace": "locomo_conv_2",
+  "model": "gpt-4.1-mini",
+  "total_questions": 152,
+  "total_time": 1706.310495853424,
+  "total_wall_time": 135.6795027256012,
+  "results": [
+    {
+      "index": 1,
+      "question": "Who did Maria have dinner with on May 3, 2023?",
+      "question_tokens": 15,
+      "answer": "Maria had dinner with her mom.",
+      "expected_answer": "her mother",
+      "category": 2,
+      "reason": "Based on the event at 3:18 pm on 4 May 2023, Maria had dinner with her mom last night, which corresponds to the evening of May 3, 2023.",
+      "elapsed_time": 24.684627532958984,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 75,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "When did Maria donate her car?",
+      "question_tokens": 7,
+      "answer": "22 December 2022",
+      "expected_answer": "21 December 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 6:10 pm on 22 December 2022, Maria donated her old car to the homeless shelter she volunteers at.",
+      "elapsed_time": 11.080982685089111,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "What martial arts has John done?",
+      "question_tokens": 7,
+      "answer": "Taekwondo and kickboxing",
+      "expected_answer": "Kickboxing, Taekwondo",
+      "category": 1,
+      "reason": "Based on multiple event nodes describing John's activities, including current and past participation in martial arts and fitness classes.",
+      "elapsed_time": 11.277667999267578,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "What type of volunteering have John and Maria both done?",
+      "question_tokens": 11,
+      "answer": "Volunteering at a homeless shelter",
+      "expected_answer": "Volunteering at a homeless shelter",
+      "category": 1,
+      "reason": "Based on event and state information, both John and Maria have volunteered at a homeless shelter.",
+      "elapsed_time": 13.141015768051147,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "When did John join the online support group?",
+      "question_tokens": 9,
+      "answer": "The week before 1 January 2023",
+      "expected_answer": "The week before 1 January 2023",
+      "category": 2,
+      "reason": "Based on the event at 8:30 pm on 1 January 2023, John joined a service-focused online group last week, which is the only direct reference to him joining an online support group.",
+      "elapsed_time": 13.60782241821289,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "When did Maria go to the beach?",
+      "question_tokens": 8,
+      "answer": "Last month (January 2023) and last year during her solo trip to Spain",
+      "expected_answer": "December 2022",
+      "category": 2,
+      "reason": "Based on event nodes describing Maria's activities at the beach, she took a picture at the beach last month on 1 January 2023 and also went surfing during her solo trip to Spain last year.",
+      "elapsed_time": 15.821893692016602,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "Where has Maria made friends?",
+      "question_tokens": 6,
+      "answer": "At the homeless shelter and with her church friends",
+      "expected_answer": "homeless shelter, gym, church",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes, Maria has formed friendships primarily through her volunteering at the homeless shelter and her involvement with church friends in community activities such as picnics, hiking, and community work.",
+      "elapsed_time": 12.87874460220337,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "What items des John mention having as a child?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "A doll, a film camera",
+      "category": 1,
+      "reason": "No direct information or events mention specific items John had as a child.",
+      "elapsed_time": 27.183512210845947,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 49,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "What might John's financial status be?",
+      "question_tokens": 8,
+      "answer": "John is currently under financial strain and stress due to job loss and car troubles but is actively seeking new employment.",
+      "expected_answer": "Middle-class or wealthy",
+      "category": 3,
+      "reason": "Recent states and events indicate John lost his job due to company failure, is experiencing financial strain and stress from car troubles, and is actively seeking new job opportunities while maintaining a positive attitude.",
+      "elapsed_time": 12.9765145778656,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "Who gave Maria's family money when she was younger and her family was going through tough times?",
+      "question_tokens": 19,
+      "answer": "Maria's auntie",
+      "expected_answer": "Her aunt",
+      "category": 1,
+      "reason": "Based on the state at 5 February 2023 describing Maria's youth, it is stated that during financial hardship when Maria was younger, her family relied on help from her auntie.",
+      "elapsed_time": 13.670181512832642,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 9,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When did Maria meet Jean?",
+      "question_tokens": 6,
+      "answer": "25 February 2023",
+      "expected_answer": "February 24, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:55 pm on 25 February 2023, Maria met Jean while volunteering.",
+      "elapsed_time": 11.740933418273926,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "What people has Maria met and helped while volunteering?",
+      "question_tokens": 10,
+      "answer": "Maria has met and helped homeless shelter residents, including Jean, a resilient woman who inspired her, and other shelter residents for whom she organized and prepared meals.",
+      "expected_answer": "David, Jean, Cindy, Laura",
+      "category": 1,
+      "reason": "Based on event nodes describing Maria's volunteering activities and interactions at the homeless shelter, including meeting Jean and helping shelter residents.",
+      "elapsed_time": 14.438646078109741,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "What test has John taken multiple times?",
+      "question_tokens": 8,
+      "answer": "military aptitude test",
+      "expected_answer": "The military aptitude test",
+      "category": 1,
+      "reason": "Based on events dated 1 January 2023 and 6 March 2023, John failed and then retook the military aptitude test multiple times.",
+      "elapsed_time": 11.025122880935669,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "When did Maria's grandmother pass away?",
+      "question_tokens": 8,
+      "answer": "The week before 6 March 2023",
+      "expected_answer": "The week before 6 March 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 6:03 pm on 6 March 2023, Maria's grandmother passed away last week, which directly answers the timing of her passing.",
+      "elapsed_time": 10.796052932739258,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "Would John be considered a patriotic person?",
+      "question_tokens": 8,
+      "answer": "Yes; John demonstrates patriotism through his military background, active support for veterans, volunteering to serve his country, and engagement in community projects honoring military service.",
+      "expected_answer": "Yes",
+      "category": 3,
+      "reason": "Multiple states and events describe John's strong motivation to serve his country through volunteering, support for veterans, participation in military-related community events, and a military background influencing his sense of duty and camaraderie.",
+      "elapsed_time": 13.793577671051025,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "What writing classes has Maria taken?",
+      "question_tokens": 7,
+      "answer": "Creative Writing Class and Poetry Class",
+      "expected_answer": "Poetry, creative writing",
+      "category": 1,
+      "reason": "Based on event and state nodes describing Maria's recent activities, she has taken a creative writing class and is currently taking a poetry class.",
+      "elapsed_time": 7.653937101364136,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "When did John get his degree?",
+      "question_tokens": 7,
+      "answer": "Late March 2023",
+      "expected_answer": "The week before 2 April 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:36 am on 2 April 2023, John graduated last week, completing his degree.",
+      "elapsed_time": 7.407577037811279,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "What might John's degree be in?",
+      "question_tokens": 8,
+      "answer": "Mechanical Engineering",
+      "expected_answer": "Political science, Public administration, Public affairs",
+      "category": 3,
+      "reason": "John's recent graduation and his job at a mechanical engineering company, plus his mechanical skills used in a tech company's hardware team, indicate his degree is related to mechanical engineering.",
+      "elapsed_time": 7.700044631958008,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "Who did John go to yoga with?",
+      "question_tokens": 8,
+      "answer": "John went to yoga with his colleague Rob.",
+      "expected_answer": "Rob",
+      "category": 1,
+      "reason": "Based on the event at 12:24 am on 7 April 2023 and 8:55 pm on 25 February 2023, John attended a weekend beginner yoga class with a colleague, and earlier was invited by his colleague Rob to a beginner's yoga class.",
+      "elapsed_time": 15.831865072250366,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 43,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "What damages have happened to John's car?",
+      "question_tokens": 9,
+      "answer": "John's car broke down.",
+      "expected_answer": "Broken windshield, Car broke down",
+      "category": 1,
+      "reason": "Based on the event from 10 April 2023, John's car broke down on his way to work, causing financial strain as he is trying to get it fixed.",
+      "elapsed_time": 9.050275325775146,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "When did John take a road trip to the Pacific Northwest?",
+      "question_tokens": 12,
+      "answer": "Last year",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on the event at 6:13 pm on 10 April 2023, John shared a picture reminding him of a road trip taken last year exploring the Pacific Northwest coast and national parks.",
+      "elapsed_time": 16.755619287490845,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 27,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "What areas of the U.S. has John been to or is planning to go to?",
+      "question_tokens": 18,
+      "answer": "Pacific Northwest coast and national parks; planning to go to the East Coast",
+      "expected_answer": "Pacific northwest, east coast",
+      "category": 1,
+      "reason": "Based on event nodes, John recently returned from a family road trip exploring the Pacific Northwest coast and national parks, and he is planning a trip to the East Coast soon.",
+      "elapsed_time": 11.43029260635376,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "When did John go to a convention with colleagues?",
+      "question_tokens": 10,
+      "answer": "March 2023",
+      "expected_answer": "March 2023",
+      "category": 2,
+      "reason": "Based on the event dated 18 April 2023, John attended a convention with his colleagues last month.",
+      "elapsed_time": 7.684102773666382,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "What desserts has Maria made?",
+      "question_tokens": 6,
+      "answer": "Baked goods",
+      "expected_answer": "Banana split sundae, Peach cobbler",
+      "category": 1,
+      "reason": "Based on the event at 1:59 pm on 31 July 2023, Maria dropped off baked goods at the homeless shelter as a volunteer activity, indicating she made baked desserts.",
+      "elapsed_time": 17.150840997695923,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 35,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "When did John start boot camp with his family?",
+      "question_tokens": 10,
+      "answer": "April 2023",
+      "expected_answer": "April.2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 4 May 2023, John started boot camp with his family last month.",
+      "elapsed_time": 7.597601413726807,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "What European countries has Maria been to?",
+      "question_tokens": 8,
+      "answer": "Spain and England",
+      "expected_answer": "Spain, England",
+      "category": 1,
+      "reason": "Based on event nodes describing Maria's travels, she has been to Spain and London, England, both European countries.",
+      "elapsed_time": 6.176238298416138,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "What has Maria done to feel closer to her faith?",
+      "question_tokens": 11,
+      "answer": "Bought a cross necklace, joined a nearby church, and took up community volunteering with church friends.",
+      "expected_answer": "Join a local church, buy a cross necklace",
+      "category": 1,
+      "reason": "Based on recent event and state nodes showing Maria bought a cross necklace, joined a church, and engaged in volunteering and community work with church friends, all to feel closer to her faith.",
+      "elapsed_time": 12.003592729568481,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "When did John have a party with veterans?",
+      "question_tokens": 9,
+      "answer": "19 May 2023",
+      "expected_answer": "The Friday before 20 May 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 7:38 pm on 20 May 2023, John hosted a small party with some veterans last Friday to share their stories and foster camaraderie.",
+      "elapsed_time": 7.520365238189697,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "What causes does John feel passionate about supporting?",
+      "question_tokens": 9,
+      "answer": "Education, infrastructure, veterans' rights and support, community improvement, local politics, volunteerism, and fire-fighting service.",
+      "expected_answer": "Veterans, schools, infrastructure",
+      "category": 1,
+      "reason": "Multiple state and event nodes describe John's ongoing passion and motivation for community improvement, education, infrastructure, veterans' support, local politics, volunteerism, and fire-fighting brigade involvement.",
+      "elapsed_time": 8.335573673248291,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "What events is Maria planning for the homeless shelter funraiser?",
+      "question_tokens": 13,
+      "answer": "Maria is planning a ring-toss tournament and a chili cook-off for the homeless shelter fundraiser.",
+      "expected_answer": "Chili cook-off, ring-toss tournament",
+      "category": 1,
+      "reason": "Based on multiple event nodes involving Maria and the homeless shelter, including events on 20 May and 25 May 2023, Maria is planning a ring-toss tournament and a chili cook-off as part of the fundraiser for the homeless shelter.",
+      "elapsed_time": 7.165964841842651,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "What shelters does Maria volunteer at?",
+      "question_tokens": 7,
+      "answer": "Maria volunteers at a homeless shelter and a local dog shelter.",
+      "expected_answer": "The homeless shelter, the dog shelter",
+      "category": 1,
+      "reason": "Multiple event nodes and timeline information consistently show Maria volunteering at a homeless shelter and also at a local dog shelter once a month.",
+      "elapsed_time": 11.299332618713379,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "When did John get his dog Max?",
+      "question_tokens": 8,
+      "answer": "Around 2013",
+      "expected_answer": "In 2013",
+      "category": 2,
+      "reason": "Based on the event stating Max was a beloved family dog for 10 years and John and his family said goodbye to Max in June 2023, it implies Max joined the family about 10 years prior.",
+      "elapsed_time": 7.931094169616699,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "What outdoor activities has John done with his colleagues?",
+      "question_tokens": 10,
+      "answer": "John has done hiking and mountaineering with his colleagues.",
+      "expected_answer": "Hiking, mountaineering",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes involving John and his workmates, including a hiking trip and a mountaineering trip with colleagues.",
+      "elapsed_time": 7.662700176239014,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "What types of yoga has Maria practiced?",
+      "question_tokens": 8,
+      "answer": "aerial yoga, kundalini yoga",
+      "expected_answer": "Aerial, kundalini",
+      "category": 1,
+      "reason": "Based on event records and states involving Maria, she has practiced aerial yoga and kundalini yoga.",
+      "elapsed_time": 8.19821548461914,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "When did Maria join a gym?",
+      "question_tokens": 7,
+      "answer": "The week before 16 June 2023",
+      "expected_answer": "The week before 16 June 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 7:20 pm on 16 June 2023, Maria joined a gym last week and has been maintaining her workout routine since then.",
+      "elapsed_time": 7.158751726150513,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "What states has Maria vacationed at?",
+      "question_tokens": 8,
+      "answer": "Oregon",
+      "expected_answer": "Oregon, Florida",
+      "category": 1,
+      "reason": "Based on event nodes describing Maria's family road trip to Oregon when she was younger and her solo trip to Spain last year.",
+      "elapsed_time": 20.89313793182373,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 75,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "What music events has John attended?",
+      "question_tokens": 7,
+      "answer": "John attended a live music event and a violin concert last week with his family.",
+      "expected_answer": "Live music event, violin concert",
+      "category": 1,
+      "reason": "Based on event nodes describing John's participation in music-related events with his family, specifically a live music event last week and a violin concert last week.",
+      "elapsed_time": 10.144294261932373,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "What events for veterans has John participated in?",
+      "question_tokens": 9,
+      "answer": "John has participated in a marching event for veterans' rights, organized a 5K charity run to raise funds for veterans and their families, visited a veteran's hospital meeting veterans including Samuel, hosted a small party with veterans to share their stories, and invited family and friends to a virtual support group advocating for military personnel.",
+      "expected_answer": "Petition, march, party, visiting veterans hospital, 5K charity run",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes involving John and veterans, including a marching event for veterans' rights, organizing a 5K charity run for veterans and their families, visiting a veteran's hospital, hosting a small party with veterans to share stories, and inviting family and friends to a virtual support group advocating for the military.",
+      "elapsed_time": 11.195578336715698,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "When did Maria get in a car accident?",
+      "question_tokens": 9,
+      "answer": "3 July 2023",
+      "expected_answer": "July 2, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:43 pm on 3 July 2023, Maria was involved in a car accident when a car ran a red light and hit her and others.",
+      "elapsed_time": 12.607651233673096,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "Around which US holiday did Maria get into a car accident?",
+      "question_tokens": 12,
+      "answer": "around Independence Day",
+      "expected_answer": "Independence Day",
+      "category": 3,
+      "reason": "The car accident involving Maria occurred at 8:43 pm on 3 July 2023, which is just before the US Independence Day holiday on 4 July.",
+      "elapsed_time": 8.333625555038452,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "What are the names of John's children?",
+      "question_tokens": 9,
+      "answer": "Sara and Kyle",
+      "expected_answer": "Kyle, Sara",
+      "category": 1,
+      "reason": "Based on entity nodes directly related to John and his family, specifically entity_45 (Sara) and entity_88 (Kyle), who are identified as John's children.",
+      "elapsed_time": 10.443234205245972,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "Does John live close to a beach or the mountains?",
+      "question_tokens": 11,
+      "answer": "Close to a beach",
+      "expected_answer": "beach",
+      "category": 3,
+      "reason": "John shares recent family beach pictures and appreciates nature including beach sunsets; no direct mention of mountain residence, though he enjoys mountaineering trips separately.",
+      "elapsed_time": 8.132430076599121,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "What area was hit by a flood?",
+      "question_tokens": 8,
+      "answer": "John's old area",
+      "expected_answer": "West County",
+      "category": 1,
+      "reason": "Context and state nodes from 7 July 2023 specify a nasty flood occurred last week in John's old area, causing significant home damage due to poor infrastructure.",
+      "elapsed_time": 7.924133777618408,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "When was John's old area hit with a flood?",
+      "question_tokens": 11,
+      "answer": "The week before 7 July 2023",
+      "expected_answer": "The week before 7 July 2023",
+      "category": 2,
+      "reason": "Based on the timeline information, a nasty flood occurred last week before 7 July 2023 in John's old area, causing significant damage.",
+      "elapsed_time": 12.367277145385742,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "What activities has Maria done with her church friends?",
+      "question_tokens": 10,
+      "answer": "Maria has done community work, had picnics with games like charades and scavenger hunts, gone camping, and gone hiking with her church friends.",
+      "expected_answer": "Hiking, picnic, volunteer work",
+      "category": 1,
+      "reason": "Based on multiple event records involving Maria and her church friends, detailing specific activities they did together.",
+      "elapsed_time": 12.15108346939087,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "Would John be open to moving to another country?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "No, he has goals specifically in the U.S. like joining the military and running for office.",
+      "category": 3,
+      "reason": "No information indicates John considering or expressing openness to moving to another country; all activities and plans are local and community-focused.",
+      "elapsed_time": 21.395298719406128,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 48,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "When did Maria go hiking with her church friends?",
+      "question_tokens": 10,
+      "answer": "last weekend, 22 July 2023",
+      "expected_answer": "The weekend before 22 July 2023",
+      "category": 2,
+      "reason": "Based on multiple event nodes specifying Maria went hiking with her church friends last weekend, with the most precise timestamp being 6:21 pm on 22 July 2023.",
+      "elapsed_time": 7.272928714752197,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "What exercises has John done?",
+      "question_tokens": 6,
+      "answer": "John has done kickboxing, weight training classes at a yoga studio, taekwondo, rock climbing, boot camp workouts with his family, yoga, and intense fire brigade training.",
+      "expected_answer": "Weight training, Circuit training, Kickboxing, yoga",
+      "category": 1,
+      "reason": "Used multiple EVENT nodes describing John's workout activities and routines.",
+      "elapsed_time": 6.5641539096832275,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "When did John have his first firefighter call-out?",
+      "question_tokens": 10,
+      "answer": "Last Sunday before 31 July 2023",
+      "expected_answer": "The sunday before 3` July 2023",
+      "category": 2,
+      "reason": "Based on the event dated 31 July 2023, John and his fire brigade team responded to their first call-out last Sunday, rescuing a family from a burning building.",
+      "elapsed_time": 6.301347970962524,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "What food item did Maria drop off at the homeless shelter?",
+      "question_tokens": 12,
+      "answer": "baked goods",
+      "expected_answer": "Cakes",
+      "category": 1,
+      "reason": "Based on the event at 1:59 pm on 31 July, 2023, where Maria dropped off baked goods at the homeless shelter as a volunteer activity.",
+      "elapsed_time": 5.915809392929077,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "What attributes describe John?",
+      "question_tokens": 5,
+      "answer": "Community-oriented, family-oriented, supportive, reflective, passionate about education, infrastructure, veterans' rights, teamwork, and mentoring; values meaningful connections, personal growth, and wellbeing; has a military background influencing his sense of duty and camaraderie.",
+      "expected_answer": "Selfless, family-oriented, passionate, rational",
+      "category": 3,
+      "reason": "Synthesized from multiple entity and state nodes describing John's personality, values, activities, and relationships.",
+      "elapsed_time": 9.447211027145386,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "When did Maria start volunteering at the homeless shelter?",
+      "question_tokens": 10,
+      "answer": "Around August 2022",
+      "expected_answer": "Around August 2022",
+      "category": 2,
+      "reason": "Based on the event dated 3 August 2023 stating Maria started volunteering at the homeless shelter about a year ago after witnessing a family struggling on the streets.",
+      "elapsed_time": 9.26580262184143,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "Who have written notes of gratitude to Maria?",
+      "question_tokens": 9,
+      "answer": "Insufficient information",
+      "expected_answer": "Cindy, Laura",
+      "category": 1,
+      "reason": "No event or entity information indicates anyone writing notes of gratitude to Maria.",
+      "elapsed_time": 17.943686485290527,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 66,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "When did John help renovate his hometown community center?",
+      "question_tokens": 11,
+      "answer": "Last year",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on CONTEXT node stating John's previous volunteer experience renovating a rundown community center last year.",
+      "elapsed_time": 15.093668937683105,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 32,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "When did Maria take up community work with her church friends?",
+      "question_tokens": 12,
+      "answer": "5 August 2023",
+      "expected_answer": "August 4, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 5:19 pm on 5 August 2023, Maria took up community work with her church friends on that date.",
+      "elapsed_time": 8.756671667098999,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "When did Maria receive a medal from the homeless shelter?",
+      "question_tokens": 11,
+      "answer": "The week before 9 August 2023",
+      "expected_answer": "The week before 9 August 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:06 pm on 9 August 2023, Maria volunteered at the homeless shelter and received a medal for her efforts.",
+      "elapsed_time": 7.791424512863159,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "When did John participate in a 5K charity run?",
+      "question_tokens": 12,
+      "answer": "9 August 2023",
+      "expected_answer": "first weekend of August 2023",
+      "category": 2,
+      "reason": "Based on the event dated 9 August 2023 where John organized and participated in a 5K charity run in his neighborhood to raise funds for veterans and their families.",
+      "elapsed_time": 9.324521780014038,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "What causes has John done events for?",
+      "question_tokens": 8,
+      "answer": "John has done events for causes including supporting homeless shelter residents, raising awareness and funds for victims of domestic abuse, helping people who lost their jobs through community food drives, and supporting military veterans.",
+      "expected_answer": "Toy drive, Community food drive, veterans, domestic violence",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing John's participation in community service and fundraising activities for specific causes.",
+      "elapsed_time": 9.4997398853302,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "When did Maria get Coco?",
+      "question_tokens": 6,
+      "answer": "Around late July 2023",
+      "expected_answer": "Two weeks before 11 August 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 12:10 am on 11 August 2023, Maria got a puppy named Coco two weeks prior to that date.",
+      "elapsed_time": 8.42572832107544,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "When did John go on a camping trip with Max?",
+      "question_tokens": 11,
+      "answer": "Last summer",
+      "expected_answer": "The summer of 2022",
+      "category": 2,
+      "reason": "Based on the event at 12:10 am on 11 August 2023, John shared a photo and reminisced about a camping trip with Max that took place last summer.",
+      "elapsed_time": 8.701828241348267,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "What are Maria's dogs' names?",
+      "question_tokens": 8,
+      "answer": "Coco and Shadow",
+      "expected_answer": "Coco, Shadow",
+      "category": 1,
+      "reason": "Based on event and state nodes describing Maria's pets, two puppies named Coco and Shadow are directly associated with her.",
+      "elapsed_time": 6.987499952316284,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "When did Maria adopt Shadow?",
+      "question_tokens": 6,
+      "answer": "The week before 13 August 2023",
+      "expected_answer": "The week before 13 August 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 3:14 pm on 13 August 2023, Maria adopted Shadow from a shelter last week.",
+      "elapsed_time": 8.910090208053589,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "How many dogs has Maria adopted from the dog shelter she volunteers at?",
+      "question_tokens": 14,
+      "answer": "Two dogs",
+      "expected_answer": "two",
+      "category": 1,
+      "reason": "Events show Maria adopted two puppies, Coco two weeks ago and Shadow last week, both from shelters.",
+      "elapsed_time": 29.443185091018677,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "How many weeks passed between Maria adopting Coco and Shadow?",
+      "question_tokens": 11,
+      "answer": "Approximately one week",
+      "expected_answer": "two weeks",
+      "category": 2,
+      "reason": "Used event timestamps for Maria adopting Coco (two weeks before 11 August 2023) and Shadow (last week before 13 August 2023) to calculate the interval.",
+      "elapsed_time": 11.91017770767212,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 34,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "What job might Maria pursue in the future?",
+      "question_tokens": 9,
+      "answer": "Community service or social work",
+      "expected_answer": "Shelter coordinator, Counselor",
+      "category": 3,
+      "reason": "Maria is consistently involved in volunteering at the homeless shelter and community work, finding it fulfilling and motivated by these activities, with no other job aspirations mentioned.",
+      "elapsed_time": 8.81041955947876,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "What is John's main focus in local politics?",
+      "question_tokens": 10,
+      "answer": "Improving education and infrastructure",
+      "expected_answer": "Improving education and infrastructure",
+      "category": 4,
+      "reason": "Based on multiple recent STATE and EVENT nodes, John is consistently focused on improving education and infrastructure in his local political involvement.",
+      "elapsed_time": 6.2703821659088135,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "What sparked John's interest in improving education and infrastructure in the community?",
+      "question_tokens": 14,
+      "answer": "John's interest was sparked by growing up witnessing the negative effects of lack of education and crumbling infrastructure in his neighborhood, and by hearing community members' worries about these issues at meetings.",
+      "expected_answer": "Seeing how lack of education and crumbling infrastructure affected his neighborhood while growing up.",
+      "category": 4,
+      "reason": "Based on context and event nodes, John’s interest was sparked by witnessing the negative effects of poor education and crumbling infrastructure in his neighborhood during his upbringing, and by hearing community concerns at meetings highlighting these issues.",
+      "elapsed_time": 11.213847875595093,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "How did the extra funding help the school shown in the photo shared by John?",
+      "question_tokens": 16,
+      "answer": "The extra funding helped the school by enabling needed repairs and renovations, which improved the learning environment for students.",
+      "expected_answer": "Enabled needed repairs and renovations, making the learning environment safer and more modern for students.",
+      "category": 4,
+      "reason": "Based on the context from 17 December 2022, which states that additional funding enabled needed repairs and renovations to a local school, improving the learning environment for students.",
+      "elapsed_time": 6.788637399673462,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "What type of workout class did Maria start doing in December 2023?",
+      "question_tokens": 15,
+      "answer": "aerial yoga",
+      "expected_answer": "aerial yoga",
+      "category": 4,
+      "reason": "Based on the event dated 17 December 2022, Maria started doing aerial yoga, and no other workout class starting in December 2023 is mentioned.",
+      "elapsed_time": 7.598365306854248,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "What did Maria donate to a homeless shelter in December 2023?",
+      "question_tokens": 14,
+      "answer": "Her old car",
+      "expected_answer": "old car",
+      "category": 4,
+      "reason": "Event on 22 December 2022 states Maria donated her old car to a homeless shelter.",
+      "elapsed_time": 15.879326105117798,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 46,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "What kind of meal did John and his family make together in the photo shared by John?",
+      "question_tokens": 18,
+      "answer": "They made pizza together.",
+      "expected_answer": "pizza",
+      "category": 4,
+      "reason": "Based on the event at 6:10 pm on 22 December, 2022, where John shared a picture of his family making pizza together at dinner.",
+      "elapsed_time": 23.522730112075806,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 29,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "What kind of online group did John join?",
+      "question_tokens": 9,
+      "answer": "A service-focused online group dedicated to serving others and fostering connection through shared stories and encouragement.",
+      "expected_answer": "service-focused online group",
+      "category": 4,
+      "reason": "Based on the event at 8:30 pm on 1 January 2023 and related states, John joined a service-focused online group where members share inspiring stories and encourage each other.",
+      "elapsed_time": 8.148197889328003,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "What kind of activities did John and his mates from the online group do as part of their service efforts?",
+      "question_tokens": 21,
+      "answer": "They visited a homeless shelter to distribute food and supplies and organized a toy drive for kids in need.",
+      "expected_answer": "gave out food and supplies at a homeless shelter, organized a toy drive for kids in need",
+      "category": 4,
+      "reason": "Based on the event on 1 January 2023 involving John and the service-focused online group, which describes their activities directly.",
+      "elapsed_time": 11.946001768112183,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "Who inspired Maria to start volunteering?",
+      "question_tokens": 7,
+      "answer": "Jean",
+      "expected_answer": "Her aunt",
+      "category": 4,
+      "reason": "Event on 25 February 2023 shows Maria met Jean, a resilient woman who inspired her with optimism despite hardships.",
+      "elapsed_time": 30.60096526145935,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 44,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "Why did Maria sit with the little girl at the shelter event in February 2023?",
+      "question_tokens": 18,
+      "answer": "Maria sat with the little girl to offer comfort and kindness, creating an uplifting and meaningful connection during her volunteering at the shelter.",
+      "expected_answer": "The girl seemed sad and had no other family",
+      "category": 4,
+      "reason": "Based on the event and context information from February 2023, Maria volunteered at the homeless shelter and found the experience rewarding and fulfilling. The environment fostered gratitude, connection, and kindness, which motivated her. Additionally, small acts of kindness such as comforting children at the shelter provided uplifting and memorable experiences that reinforced her commitment to spreading positivity.",
+      "elapsed_time": 8.795078754425049,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What did Jean go through before meeting Maria?",
+      "question_tokens": 9,
+      "answer": "Jean went through divorce, job loss, and homelessness before meeting Maria.",
+      "expected_answer": "divorce, job loss, homelessness",
+      "category": 4,
+      "reason": "Used the state and event information about Jean describing her personal hardships before meeting Maria, specifically the state at 8:55 pm on 25 February 2023 and the event of their meeting.",
+      "elapsed_time": 9.111747026443481,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "Why did John decide to run for office again?",
+      "question_tokens": 10,
+      "answer": "Because he wants to make a positive difference in his community and fulfill his dream of community improvement.",
+      "expected_answer": "saw the impact he could make in the community through politics",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes from early 2023 and mid-2023, John decided to run for office again motivated by his desire and passion to make a positive impact in his community, improve education and infrastructure, and fulfill his dream of community improvement despite previous setbacks.",
+      "elapsed_time": 14.112263202667236,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "What activity did John's colleague, Rob, invite him to?",
+      "question_tokens": 13,
+      "answer": "A beginner's yoga class",
+      "expected_answer": "beginner's yoga class",
+      "category": 4,
+      "reason": "Based on the event at 8:55 pm on 25 February, 2023, where Rob invited John to a beginner's yoga class.",
+      "elapsed_time": 11.857836246490479,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "What is the name of John's one-year-old child?",
+      "question_tokens": 12,
+      "answer": "Kyle",
+      "expected_answer": "Kyle",
+      "category": 4,
+      "reason": "Entity node entity_88 directly states Kyle is John's one-year-old child.",
+      "elapsed_time": 23.963568925857544,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 30,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "How often does John take his kids to the park?",
+      "question_tokens": 11,
+      "answer": "A few times a week",
+      "expected_answer": "A few times a week",
+      "category": 4,
+      "reason": "Multiple event records show John and his family went to the park several times a week recently and continue to include park visits as part of their regular outdoor activities.",
+      "elapsed_time": 7.359278202056885,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "What did Maria make for her home to remind her of a trip to England?",
+      "question_tokens": 16,
+      "answer": "A painting inspired by London, England.",
+      "expected_answer": "painting of a castle on a hill",
+      "category": 4,
+      "reason": "Based on the event dated 6 March 2023, Maria created a painting inspired by her trip to London, England, capturing castles and architecture, which directly relates to a home item reminding her of England.",
+      "elapsed_time": 10.663101434707642,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "Where did Maria get the idea for the castle shadow box in her home?",
+      "question_tokens": 15,
+      "answer": "From her trip to London, England.",
+      "expected_answer": "England",
+      "category": 4,
+      "reason": "Based on the event at 6:03 pm on 6 March 2023, Maria created a painting inspired by a trip to London, England, capturing the magic of castles and architecture, which directly relates to the castle shadow box idea.",
+      "elapsed_time": 9.502808809280396,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "What did John receive a certificate for?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "completion of a university degree",
+      "category": 4,
+      "reason": "No event or entity information in the knowledge graph indicates John receiving a certificate for any activity or achievement.",
+      "elapsed_time": 19.39214324951172,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What areas is John particularly interested in for policymaking?",
+      "question_tokens": 11,
+      "answer": "Education and infrastructure",
+      "expected_answer": "education and infrastructure",
+      "category": 4,
+      "reason": "Based on multiple states and events describing John's focus and activities in policymaking and local politics, particularly his consistent emphasis on education and infrastructure improvements.",
+      "elapsed_time": 10.118835926055908,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "What did Maria participate in last weekend before April 10, 2023?",
+      "question_tokens": 16,
+      "answer": "5K charity run for a homeless shelter",
+      "expected_answer": "a 5K charity run",
+      "category": 4,
+      "reason": "Based on the event dated 7 April 2023 (last weekend before April 10, 2023), Maria participated in a 5K charity run for a homeless shelter.",
+      "elapsed_time": 18.33440375328064,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 30,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What event did John volunteer at last weekend?",
+      "question_tokens": 9,
+      "answer": "John volunteered with his fire-fighting brigade team to rescue a family from a burning building.",
+      "expected_answer": "career fair at a local school",
+      "category": 4,
+      "reason": "Based on the event dated 31 July 2023 (last Sunday relative to the 5 August 2023 context), John volunteered with his fire-fighting brigade team to rescue a family from a burning building, which corresponds to last weekend.",
+      "elapsed_time": 9.453776836395264,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What did John do that put a strain on his wallet?",
+      "question_tokens": 12,
+      "answer": "John's car broke down and the cost of repairing it put a strain on his wallet.",
+      "expected_answer": "His car broke down",
+      "category": 4,
+      "reason": "Based on the event from fragment_3 where John reported his car broke down last Friday and he is trying to get it fixed despite financial strain.",
+      "elapsed_time": 11.7993803024292,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "Where did John explore on a road trip last year?",
+      "question_tokens": 11,
+      "answer": "the Pacific Northwest coast and national parks",
+      "expected_answer": "Pacific Northwest",
+      "category": 4,
+      "reason": "Based on the event at 6:13 pm on 10 April 2023, John shared a picture reminding him of a road trip taken last year exploring the Pacific Northwest coast and national parks, which directly answers the question about his road trip location last year.",
+      "elapsed_time": 10.110655307769775,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What topic has John been blogging about recently?",
+      "question_tokens": 9,
+      "answer": "Politics and government, focusing on education reform and infrastructure development",
+      "expected_answer": "politics and the government",
+      "category": 4,
+      "reason": "Based on the event at 7:34 pm on 18 April 2023, John has been blogging about politics and government, specifically focusing on education reform and infrastructure development.",
+      "elapsed_time": 10.559072494506836,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "Why did John start blogging about politics and policies?",
+      "question_tokens": 10,
+      "answer": "John started blogging about politics and policies to raise awareness and initiate conversations aimed at improving education and infrastructure in his community.",
+      "expected_answer": "raise awareness and start conversations to create positive change",
+      "category": 4,
+      "reason": "Based on events and states showing John’s passion for community improvement, education reform, and infrastructure development, and his motivation to raise awareness and start conversations for positive change through blogging.",
+      "elapsed_time": 11.748756170272827,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What was the focus of John's recent research and writing on his blog?",
+      "question_tokens": 15,
+      "answer": "Education reform and infrastructure development",
+      "expected_answer": "education reform and infrastructure development",
+      "category": 4,
+      "reason": "Based on the event at 7:34 pm on 18 April 2023 and related states, John has been blogging about politics and government with a focus on education reform and infrastructure development.",
+      "elapsed_time": 10.252925395965576,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What did John attend with his colleagues in March 2023?",
+      "question_tokens": 13,
+      "answer": "a convention focused on using technology for good in their community",
+      "expected_answer": "a tech-for-good convention",
+      "category": 2,
+      "reason": "Based on the event dated 7:34 pm on 18 April 2023, John and his colleagues attended a convention last month (March 2023) focused on using technology for good in their community.",
+      "elapsed_time": 9.421148300170898,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "How often does John work out with his family?",
+      "question_tokens": 10,
+      "answer": "Three times a week",
+      "expected_answer": "Three times a week",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes dated from late 2022 through mid-2023, John and his family consistently work out together three times a week as part of their routine to maintain fitness and build healthy habits.",
+      "elapsed_time": 9.040298700332642,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "How has John's fitness improved since starting boot camps with his family?",
+      "question_tokens": 14,
+      "answer": "John's fitness has improved with increased energy, strength, and endurance since starting boot camps with his family last month.",
+      "expected_answer": "More energy, gains in strength and endurance",
+      "category": 4,
+      "reason": "Based on state and event information from May 2023, John and his family have increased energy, strength, and endurance since starting boot camps together last month, supported by a consistent thrice-weekly workout routine and mutual emotional encouragement.",
+      "elapsed_time": 9.342843294143677,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "What kind of food did Maria have on her dinner spread iwth her mother?",
+      "question_tokens": 16,
+      "answer": "Insufficient information",
+      "expected_answer": "Salads, sandwiches, homemade desserts",
+      "category": 4,
+      "reason": "Based on the event at 3:18 pm on 4 May 2023 describing Maria and her mom making dinner together last night; no specific food details were provided in the knowledge graph or fragments.",
+      "elapsed_time": 20.293859481811523,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 84,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "What activity did Maria and her mom do together in May 2023?",
+      "question_tokens": 15,
+      "answer": "They made dinner together.",
+      "expected_answer": "Made dinner together",
+      "category": 4,
+      "reason": "Based on the event recorded at 4 May 2023, Maria and her mom made dinner together.",
+      "elapsed_time": 7.633112907409668,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "What did Maria do to feel closer to a community and her faith?",
+      "question_tokens": 14,
+      "answer": "Maria joined a nearby church, volunteered at a homeless shelter including organizing meals, took up community work with church friends, and bought a cross necklace to feel closer to her community and faith.",
+      "expected_answer": "joined a nearby church",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes describing Maria's actions and feelings, including joining a nearby church, volunteering at a homeless shelter, organizing meals, engaging in community work with church friends, and buying a cross necklace.",
+      "elapsed_time": 8.516029119491577,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "Why did Maria join a nearby church recently?",
+      "question_tokens": 9,
+      "answer": "To feel closer to a community and her faith",
+      "expected_answer": "to feel closer to a community and her faith",
+      "category": 4,
+      "reason": "Based on the event at 5:04 pm on 6 May 2023, Maria joined a nearby church to feel closer to a community and her faith.",
+      "elapsed_time": 8.977848768234253,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "What did John host for the veterans in May 2023 as part of the project?",
+      "question_tokens": 18,
+      "answer": "A small party to share veterans' stories and foster camaraderie",
+      "expected_answer": "a small party to share their stories",
+      "category": 4,
+      "reason": "Based on the event at 7:38 pm on 20 May 2023, John hosted a small party with some veterans to share their stories and foster camaraderie as part of his veterans support project.",
+      "elapsed_time": 8.848757982254028,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What did John and the veterans do during the small party?",
+      "question_tokens": 12,
+      "answer": "They shared their stories and fostered camaraderie.",
+      "expected_answer": "share stories and make connections",
+      "category": 4,
+      "reason": "Based on the event dated last Friday (20 May 2023) involving John and veterans, the information states John hosted a small party with some veterans to share their stories and foster camaraderie.",
+      "elapsed_time": 7.757535219192505,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "What emotions did John feel during the small party with the veterans?",
+      "question_tokens": 13,
+      "answer": "Passionate, motivated, somewhat stressed but rewarded",
+      "expected_answer": "heartwarming",
+      "category": 4,
+      "reason": "Based on the event at 7:38 pm on 20 May 2023 where John hosted a small party with veterans to share stories and foster camaraderie, and the related states describing John's feelings around that time.",
+      "elapsed_time": 8.339593887329102,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "What event is Maria getting ready for at the shelter on May 25, 2023?",
+      "question_tokens": 19,
+      "answer": "A fundraiser featuring a chili cook-off event",
+      "expected_answer": "fundraiser",
+      "category": 4,
+      "reason": "Based on the event at 1:24 pm on 25 May 2023, Maria is preparing at the homeless shelter for a fundraiser that includes organizing a chili cook-off event.",
+      "elapsed_time": 6.73589301109314,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What does Maria need to spread the word about for the fundraiser for the volunteer shelter?",
+      "question_tokens": 17,
+      "answer": "The chili cook-off event for the homeless shelter fundraiser.",
+      "expected_answer": "chili cook-off",
+      "category": 4,
+      "reason": "Based on events involving Maria organizing a fundraiser at the homeless shelter, specifically the chili cook-off event, she needs to spread the word about the chili cook-off and recruit volunteers for it.",
+      "elapsed_time": 8.049386978149414,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What was the name of the pet that John had to say goodbye to on 3 June, 2023?",
+      "question_tokens": 23,
+      "answer": "Max",
+      "expected_answer": "Max",
+      "category": 4,
+      "reason": "Based on the event at 11:51 am on 3 June, 2023, John and his family said goodbye to their beloved family dog Max.",
+      "elapsed_time": 19.933668613433838,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 32,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "How long was Max a part of John's family?",
+      "question_tokens": 11,
+      "answer": "10 years",
+      "expected_answer": "10 years",
+      "category": 4,
+      "reason": "Entity node states Max was a cherished member of John's family for 10 years; event node confirms family said goodbye to Max after 10 years.",
+      "elapsed_time": 17.764022827148438,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 27,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "How does John plan to honor the memories of his beloved pet?",
+      "question_tokens": 13,
+      "answer": "By adopting a rescue dog soon to provide a loving home and teach responsibility and compassion.",
+      "expected_answer": "By considering adopting a rescue dog",
+      "category": 4,
+      "reason": "Based on recent EVENT nodes and STATE nodes describing John's actions and plans after Max's passing, including his and his family's consideration to adopt a rescue dog and his plan to look into shelters soon.",
+      "elapsed_time": 7.9301371574401855,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What important values does John want to teach his kids through adopting a rescue dog?",
+      "question_tokens": 16,
+      "answer": "Responsibility and compassion",
+      "expected_answer": "Responsibility and compassion",
+      "category": 4,
+      "reason": "Based on the event on 3 June 2023 where John and his family consider adopting a rescue dog to provide a loving home and teach their kids responsibility and compassion, supported by the entity description of 'Rescue dog' emphasizing responsibility and compassion.",
+      "elapsed_time": 7.384327411651611,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What new activity did Maria start recently, as mentioned on 3 June, 2023?",
+      "question_tokens": 19,
+      "answer": "Volunteering at a local dog shelter once a month",
+      "expected_answer": "volunteering at a local dog shelter once a month",
+      "category": 4,
+      "reason": "Based on the event recorded at 11:51 am on 3 June 2023, Maria started volunteering at a local dog shelter once a month, which is a new activity distinct from her ongoing volunteering at the homeless shelter and other fitness activities.",
+      "elapsed_time": 6.480756521224976,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "What did Maria say it was like being at the waterfall in Oregon?",
+      "question_tokens": 14,
+      "answer": "Maria said it was magical.",
+      "expected_answer": "Like being in a fairy tale",
+      "category": 4,
+      "reason": "Based on the event at 2:47 pm on 12 June 2023 describing Maria's memory of a family road trip to Oregon with a magical waterfall and bridge.",
+      "elapsed_time": 18.301043272018433,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What does Maria say she feels when doing upside-down yoga poses?",
+      "question_tokens": 13,
+      "answer": "She feels peaceful and able to switch off and focus.",
+      "expected_answer": "Free and light",
+      "category": 4,
+      "reason": "Maria's feelings related to yoga are described in states about aerial yoga and yoga sessions, indicating peacefulness and the ability to switch off and focus.",
+      "elapsed_time": 8.677581548690796,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What exciting news did Maria share on 16 June, 2023?",
+      "question_tokens": 15,
+      "answer": "Maria shared that she was excited about her new gym membership and workout routine.",
+      "expected_answer": "joined a gym",
+      "category": 4,
+      "reason": "Based on the state recorded at 7:20 pm on 16 June 2023, Maria shared that she was motivated and enjoying her new gym membership and workout routine.",
+      "elapsed_time": 9.176937341690063,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "What yoga activity has Maria been trying to improve her strength and endurance?",
+      "question_tokens": 14,
+      "answer": "kundalini yoga",
+      "expected_answer": "kundalini yoga",
+      "category": 4,
+      "reason": "Based on the event at 7:20 pm on 16 June 2023, Maria is trying kundalini yoga specifically to improve her strength and endurance.",
+      "elapsed_time": 10.471760988235474,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What did John recently get promoted to?",
+      "question_tokens": 8,
+      "answer": "assistant manager",
+      "expected_answer": "assistant manager",
+      "category": 4,
+      "reason": "Based on the event at 7:20 pm on 16 June 2023, John was promoted at work to assistant manager.",
+      "elapsed_time": 8.819398164749146,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "What was one of the biggest challenges John faced in his journey to becoming assistant manager?",
+      "question_tokens": 17,
+      "answer": "Technical issues, workplace difficulties, and self-doubt",
+      "expected_answer": "self-doubt",
+      "category": 4,
+      "reason": "Based on event and state information from 16 June 2023 and related context, John faced technical issues, workplace difficulties, and self-doubt as major challenges on his journey to becoming assistant manager, supported by his family.",
+      "elapsed_time": 12.075911521911621,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "How does John describe the support he received during his journey to becoming assistant manager?",
+      "question_tokens": 16,
+      "answer": "John describes the support as motivating, encouraging, unwavering, and crucial; he feels proud, supported, and part of a passionate, inspiring team and family that helped him persevere through challenges.",
+      "expected_answer": "having support at home and his own grit",
+      "category": 4,
+      "reason": "Derived from multiple states and contexts describing John's feelings about support from family, workmates, and team during his career progression to assistant manager.",
+      "elapsed_time": 10.605559825897217,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "What kind of event did John and his family attend in June 2023?",
+      "question_tokens": 16,
+      "answer": "a live music event",
+      "expected_answer": "live music event",
+      "category": 4,
+      "reason": "Based on the event recorded at 27 June 2023, John and his family attended a live music event where they enjoyed dancing and an energetic atmosphere.",
+      "elapsed_time": 11.260525465011597,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "Why did Maria need to help her cousin find a new place to live?",
+      "question_tokens": 15,
+      "answer": "Because her cousin was experiencing recent housing difficulties and stress.",
+      "expected_answer": "Her cousin had to leave and find a new place in a hurry.",
+      "category": 4,
+      "reason": "Based on the event at 8:43 pm on 3 July 2023, Maria is helping her cousin find a new place to live due to recent housing difficulties and a stressful housing situation.",
+      "elapsed_time": 10.000620365142822,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What event did John participate in to show support for veterans' rights?",
+      "question_tokens": 14,
+      "answer": "a marching event for veterans' rights",
+      "expected_answer": "marching event",
+      "category": 4,
+      "reason": "Based on the event at 8:43 pm on 3 July 2023, John participated in a marching event specifically for veterans' rights, directly showing his support.",
+      "elapsed_time": 8.50581169128418,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What inspired John to join the marching event for veterans' rights?",
+      "question_tokens": 13,
+      "answer": "Hearing inspiring and heartbreaking stories from veterans, especially an elderly veteran named Samuel, and his sense of duty and camaraderie inspired John to join the marching event for veterans' rights.",
+      "expected_answer": "Respect for the military and the desire to show support",
+      "category": 4,
+      "reason": "Based on events where John met veterans including Samuel and heard inspiring stories at a veteran's hospital, plus his strong sense of duty, camaraderie, and respect for military service as described in his profile and states of feeling inspired and motivated.",
+      "elapsed_time": 10.59929084777832,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "How often does John get to see sunsets like the one he shared with Maria?",
+      "question_tokens": 17,
+      "answer": "John sees sunsets like the one he shared with Maria on a weekly basis.",
+      "expected_answer": "At least once a week",
+      "category": 4,
+      "reason": "Based on state information from 5 July 2023 indicating John regularly takes weekly walks to see sunsets for peace and reflection.",
+      "elapsed_time": 9.060455322265625,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "What natural disaster affected John's old area on 7 July, 2023?",
+      "question_tokens": 17,
+      "answer": "flood",
+      "expected_answer": "Flood",
+      "category": 4,
+      "reason": "Context and state nodes dated 7 July 2023 report a nasty flood in John's old area causing significant home damage.",
+      "elapsed_time": 16.751761436462402,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 27,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "How did the flood impact the homes in John's old area?",
+      "question_tokens": 13,
+      "answer": "The flood caused significant damage to many homes in John's old area due to poor infrastructure.",
+      "expected_answer": "Lots of homes were ruined.",
+      "category": 4,
+      "reason": "Based on timeline and context nodes describing a nasty flood last week in John's old area that caused significant damage to homes due to poor infrastructure, and John's concern and community meeting efforts addressing this damage.",
+      "elapsed_time": 9.504609823226929,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "What motivated Maria and John to discuss potential solutions for their community on 7 July, 2023?",
+      "question_tokens": 21,
+      "answer": "The recent flood damage and the need to improve local infrastructure and community resilience motivated Maria and John to discuss potential solutions.",
+      "expected_answer": "Flood in John's old area",
+      "category": 4,
+      "reason": "Based on the event at 7 July 2023 where John organized a community meeting to address recent flood damage and improve local infrastructure, and Maria's agreement to join motivated by their shared commitment to community improvement and resilience.",
+      "elapsed_time": 9.843322992324829,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What did Maria plan to do later on the evening of 7 July, 2023?",
+      "question_tokens": 19,
+      "answer": "Join the community meeting and contribute to efforts aimed at improving the community.",
+      "expected_answer": "have dinner with friends from the gym",
+      "category": 4,
+      "reason": "Based on the event at 6:29 pm on 7 July 2023, Maria agreed to join the community meeting later that evening following John's invitation.",
+      "elapsed_time": 7.0956056118011475,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "What kind of activities did Maria do at the picnic with her church friends?",
+      "question_tokens": 15,
+      "answer": "They played games like charades and a scavenger hunt, enjoyed food, and relaxed under the trees.",
+      "expected_answer": "played games like charades and a scavenger hunt",
+      "category": 4,
+      "reason": "Based on the event at 3:34 pm on 17 July 2023, Maria's picnic with church friends involved specific activities.",
+      "elapsed_time": 10.090015172958374,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "What does John appreciate about the veteran's hospital visit?",
+      "question_tokens": 11,
+      "answer": "The inspiring and heartfelt stories of resilience from veterans that reinforce his motivation to serve and the importance of giving back.",
+      "expected_answer": "the resilience of the veterans and their inspiring stories",
+      "category": 4,
+      "reason": "Based on the event and state information from 17 July 2023 and subsequent states, John appreciates the inspiring and heartbreaking stories from veterans, especially Samuel, which remind him of his motivation to join the military and the importance of giving back.",
+      "elapsed_time": 9.897218704223633,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What did John take away from visiting the veteran's hospital?",
+      "question_tokens": 12,
+      "answer": "John took away inspiration, hope, and a renewed motivation to support veterans, appreciating their resilience and the importance of giving back.",
+      "expected_answer": "appreciation for giving back",
+      "category": 4,
+      "reason": "Based on the event at the veteran's hospital where John met Samuel and heard inspiring and heartbreaking stories, and the related state describing John's feelings afterward.",
+      "elapsed_time": 10.370197534561157,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "Why did John feel inspired to join the military after the visit to the hospital?",
+      "question_tokens": 16,
+      "answer": "Because hearing inspiring and heartbreaking stories from veterans at the hospital reminded him of his motivation to join the military.",
+      "expected_answer": "seeing the resilience of the veterans",
+      "category": 4,
+      "reason": "Based on the event at 3:34 pm on 17 July 2023 where John visited a veteran's hospital, met Samuel and other veterans, and heard inspiring and heartbreaking stories that reminded him of his motivation to join the military.",
+      "elapsed_time": 11.782097816467285,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "In what activity did Maria and her church friends participate in July 2023?",
+      "question_tokens": 16,
+      "answer": "They participated in a picnic with games like charades and a scavenger hunt, and also went hiking.",
+      "expected_answer": "hiking",
+      "category": 4,
+      "reason": "Based on multiple event nodes from July 2023 involving Maria and her church friends, including a picnic with games and a hiking outing.",
+      "elapsed_time": 8.244966506958008,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "What does John think about trying new classes at the yoga studio?",
+      "question_tokens": 13,
+      "answer": "positive; he feels great mentally and physically and enjoys the welcoming environment",
+      "expected_answer": "Trying new classes is a fun way to switch up the exercise routine.",
+      "category": 4,
+      "reason": "Based on John's statements about starting a weekend beginner yoga class, feeling great mentally and physically after sessions, and describing the experience as awesome and positive.",
+      "elapsed_time": 8.421693325042725,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "Which activity has John done apart from yoga at the studio?",
+      "question_tokens": 12,
+      "answer": "weight training classes and kickboxing",
+      "expected_answer": "weight training",
+      "category": 4,
+      "reason": "Based on event nodes describing John's activities at the yoga studio and other workout events involving John.",
+      "elapsed_time": 7.589799165725708,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "What community service did Maria mention that she was involved in on 31 July, 2023?",
+      "question_tokens": 20,
+      "answer": "Community work with her church friends",
+      "expected_answer": "volunteered at a homeless shelter",
+      "category": 4,
+      "reason": "Based on the event dated 5 August 2023, Maria took up community work with her church friends, which is the closest community service activity mentioned around 31 July 2023.",
+      "elapsed_time": 8.454050064086914,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "How did Maria start volunteering at the homeless shelter?",
+      "question_tokens": 10,
+      "answer": "She began volunteering after seeing a family struggling on the streets and offering them help.",
+      "expected_answer": "Witnessed a family struggling on the streets and reached out to the shelter",
+      "category": 4,
+      "reason": "Based on the event dated 3 August 2023, Maria started volunteering at the homeless shelter after witnessing a family struggling on the streets and reaching out to offer help.",
+      "elapsed_time": 9.029243230819702,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "What did John do the week before August 3, 2023 involving his kids?",
+      "question_tokens": 18,
+      "answer": "John and his family visited a military memorial with his kids.",
+      "expected_answer": "Had a meaningful experience at a military memorial",
+      "category": 4,
+      "reason": "Based on the event dated 6:20 pm on 3 August 2023, which is the week before 3 August 2023, John and his family visited a military memorial with his kids.",
+      "elapsed_time": 7.897956848144531,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "How did John describe his kids' reaction at the military memorial?",
+      "question_tokens": 13,
+      "answer": "John described his kids' reaction at the military memorial as strongly impacted and moved by the experience.",
+      "expected_answer": "awestruck and humbled",
+      "category": 4,
+      "reason": "Based on the event at 6:20 pm on 3 August 2023 at the military memorial involving John and his family, it was noted that the visit was meaningful and moving, having a strong impact on his children.",
+      "elapsed_time": 7.487141847610474,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "Why does Maria think it's important for younger generations to visit military memorials?",
+      "question_tokens": 16,
+      "answer": "Because she believes military memorials provide meaningful reflection and teach younger generations to respect and appreciate veterans' service and sacrifice.",
+      "expected_answer": "To remember and appreciate those who served",
+      "category": 4,
+      "reason": "Based on Maria's values of kindness, compassion, and spreading positivity, and the role of military memorials as meaningful sites for reflection and teaching respect for veterans.",
+      "elapsed_time": 22.200098037719727,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 69,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "What does John believe is important for children regarding veterans?",
+      "question_tokens": 11,
+      "answer": "John believes it is important for children to learn respect and appreciation for veterans.",
+      "expected_answer": "Teaching them to respect and appreciate those who served",
+      "category": 4,
+      "reason": "Based on John's visits to a military memorial with his family that had a strong impact on his children, and his passion for supporting veterans and fostering respect for their service, it is clear he values teaching children to appreciate and respect veterans.",
+      "elapsed_time": 11.00959849357605,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "What happened to John's job in August 2023?",
+      "question_tokens": 12,
+      "answer": "John lost his job due to the failure of the mechanical engineering company in August 2023.",
+      "expected_answer": "John lost his job at the mechanical engineering company.",
+      "category": 4,
+      "reason": "Based on event and context nodes dated 5 August 2023, John lost his job because the mechanical engineering company he worked for failed.",
+      "elapsed_time": 6.745971918106079,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "What activity did Maria take up with her friends from church in August 2023?",
+      "question_tokens": 17,
+      "answer": "community work",
+      "expected_answer": "community work",
+      "category": 4,
+      "reason": "Based on the event dated 5 August 2023, Maria took up community work with her friends from church.",
+      "elapsed_time": 7.300535678863525,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "What did John do to help his community last year in his hometown?",
+      "question_tokens": 14,
+      "answer": "Last year, John renovated a rundown community center, organized and participated in community food drives, distributed food and supplies at a homeless shelter, ran a toy drive for kids in need, supported veterans through petitions and events, raised awareness and funds for domestic abuse victims, joined a fire-fighting brigade, mentored local students, and engaged in local politics to improve education and infrastructure.",
+      "expected_answer": "Helped renovate a rundown community center.",
+      "category": 4,
+      "reason": "Based on multiple event records from last year, John renovated a rundown community center, helped organize and participate in community food drives, visited homeless shelters to distribute food and supplies, organized a toy drive for kids in need, supported veterans through petitions and events, raised awareness and funds for domestic abuse victims, joined a fire-fighting brigade, volunteered as a mentor for local students, and engaged in local politics and community meetings to improve education and infrastructure.",
+      "elapsed_time": 10.796177864074707,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "What cause did the 5K charity run organized by John support?",
+      "question_tokens": 14,
+      "answer": "veterans and their families",
+      "expected_answer": "veterans and their families",
+      "category": 4,
+      "reason": "Based on the event at 8:06 pm on 9 August 2023 where John organized a 5K charity run specifically to raise funds for veterans and their families, as detailed in the timeline information.",
+      "elapsed_time": 7.299884796142578,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "Who did John work with to raise awareness and funds for victims of domestic abuse?",
+      "question_tokens": 16,
+      "answer": "a local organization that helps victims of domestic abuse",
+      "expected_answer": "a local organization",
+      "category": 4,
+      "reason": "Based on the event at 8:06 pm on 9 August 2023, John worked with a local organization to raise awareness and funds for victims of domestic abuse. The local organization is the only collaborator explicitly mentioned in this context.",
+      "elapsed_time": 9.841795682907104,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "What recognition did Maria receive at the homeless shelter in August 2023?",
+      "question_tokens": 15,
+      "answer": "She received a medal for her volunteering efforts.",
+      "expected_answer": "a medal for volunteering",
+      "category": 4,
+      "reason": "Based on the event at 8:06 pm on 9 August 2023, Maria volunteered at the homeless shelter and received a medal for her efforts.",
+      "elapsed_time": 8.193053960800171,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "What is the name of Maria's puppy she got two weeks before August 11, 2023?",
+      "question_tokens": 21,
+      "answer": "Coco",
+      "expected_answer": "Coco",
+      "category": 4,
+      "reason": "Based on the event at 12:10 am on 11 August 2023, Maria got a puppy named Coco two weeks before that date.",
+      "elapsed_time": 19.249874353408813,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 36,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "What activity did John and Max enjoy together last summer?",
+      "question_tokens": 11,
+      "answer": "Camping, including hiking and swimming",
+      "expected_answer": "Camping",
+      "category": 4,
+      "reason": "Based on the event from last summer where John shared a photo and reminisced about a camping trip with Max involving hiking, swimming, and making great memories.",
+      "elapsed_time": 9.26227068901062,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "How does John describe the camping trip with Max?",
+      "question_tokens": 10,
+      "answer": "Nostalgic and peaceful; he describes it as a memorable trip with hiking, swimming, and enjoying nature as a reset for mind and spirit.",
+      "expected_answer": "Peaceful and awesome",
+      "category": 4,
+      "reason": "Based on the event and state nodes from 11 August 2023, John reminisced about a camping trip with Max last summer involving hiking, swimming, and making great memories, feeling nostalgic and peaceful while appreciating nature as a mental reset.",
+      "elapsed_time": 12.58280897140503,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "Why does John say he feels stuck and questioning his decisions and goals?",
+      "question_tokens": 14,
+      "answer": "Because he is facing personal challenges like losing his job and financial strain, leading to doubt about his impact and goals while feeling stuck but still motivated to find better focus.",
+      "expected_answer": "Not feeling like making much of an impact",
+      "category": 4,
+      "reason": "Based on recent states and events, John feels stuck and questions his decisions and goals due to personal challenges including job loss, financial strain, and stress, which cause doubt about his impact and direction despite ongoing motivation and family support.",
+      "elapsed_time": 10.041452407836914,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "What is the name of Maria's second puppy?",
+      "question_tokens": 10,
+      "answer": "Shadow",
+      "expected_answer": "Shadow",
+      "category": 4,
+      "reason": "Based on event and state nodes about Maria's puppies, Coco was adopted first two weeks ago, and Shadow was adopted last week as the second puppy.",
+      "elapsed_time": 18.941819190979004,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "How is Maria's new puppy adjusting to its new home?",
+      "question_tokens": 12,
+      "answer": "Maria's new puppies, Coco and Shadow, are adjusting well; she is experiencing joy and actively training Shadow with commands and house training.",
+      "expected_answer": "doing great - learning commands and house training",
+      "category": 4,
+      "reason": "Based on recent state and event information from August 2023 describing Maria's experiences with her new puppies Coco and Shadow, including training and joyful adjustment.",
+      "elapsed_time": 8.993329286575317,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What is John currently doing as a volunteer in August 2023?",
+      "question_tokens": 14,
+      "answer": "Volunteering as a mentor for a local school",
+      "expected_answer": "mentoring students at a local school",
+      "category": 4,
+      "reason": "Based on the event from 13 August 2023, John is volunteering as a mentor for a local school, helping students improve their confidence and skills.",
+      "elapsed_time": 9.334588289260864,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 151,
+      "question": "What activities does John's family enjoy doing together?",
+      "question_tokens": 10,
+      "answer": "John's family enjoys outdoor activities like hiking, park visits, picnics, playground games, and attending live music events. They also engage in indoor activities such as board games, movie nights, making pizza together, and regular family workouts including kickboxing and boot camps.",
+      "expected_answer": "going for hikes, hanging out at the park, having picnics, playing board games, having movie nights",
+      "category": 4,
+      "reason": "Based on multiple event nodes describing activities involving John and his family, including outdoor recreation, indoor games, workouts, and social events.",
+      "elapsed_time": 11.136605978012085,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 152,
+      "question": "What did the donations help John's community acquire on 16 August, 2023?",
+      "question_tokens": 18,
+      "answer": "a brand new fire truck",
+      "expected_answer": "a brand new fire truck",
+      "category": 4,
+      "reason": "Based on the event on 16 August 2023 involving John, the fire-fighting brigade, and community members, donations raised included canned food, toiletries, and clothes, which helped purchase a brand new fire truck for the local fire station.",
+      "elapsed_time": 10.027825832366943,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1282959,
+      "completion_tokens": 39795,
+      "total_tokens": 1322754,
+      "calls": 521,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1220716,
+          "completion_tokens": 38880,
+          "total_tokens": 1259596,
+          "calls": 369
+        },
+        "None": {
+          "prompt_tokens": 62243,
+          "completion_tokens": 915,
+          "total_tokens": 63158,
+          "calls": 152
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 152,
+    "correct_count": 133,
+    "accuracy": 0.9186046511627907,
+    "category_stats": {
+      "2": {
+        "total": 27,
+        "correct": 22
+      },
+      "1": {
+        "total": 31,
+        "correct": 27
+      },
+      "3": {
+        "total": 8,
+        "correct": 5
+      },
+      "4": {
+        "total": 86,
+        "correct": 79
+      }
+    }
+  }
+}

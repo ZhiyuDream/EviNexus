@@ -1,0 +1,4066 @@
+{
+  "conversation_idx": 7,
+  "namespace": "locomo_conv_7",
+  "model": "gpt-4.1-mini",
+  "total_questions": 191,
+  "total_time": 2285.872358560562,
+  "total_wall_time": 185.48317003250122,
+  "results": [
+    {
+      "index": 1,
+      "question": "What kind of project was Jolene working on in the beginning of January 2023?",
+      "question_tokens": 19,
+      "answer": "An engineering robotics project",
+      "expected_answer": "electricity engineering project",
+      "category": 2,
+      "reason": "Based on events and states from early 2023, Jolene was assigned and started working on a large engineering robotics project in early February 2023, which she found creatively stimulating and enjoyable. She had just finished an electrical engineering project in late January 2023, so at the beginning of January she was likely transitioning between projects but the first major project she was actively working on in early 2023 was the robotics project.",
+      "elapsed_time": 17.083305835723877,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "Which of Deborah`s family and friends have passed away?",
+      "question_tokens": 11,
+      "answer": "Deborah's dad, Deborah's mother, and a friend who wrote a meaningful quote have passed away.",
+      "expected_answer": "mother, father, her friend Karlie",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes, Deborah's dad passed away suddenly two days ago, and her mother passed away a few years ago. Additionally, a friend who wrote a meaningful quote is no longer able to support her, implying that friend has also passed away.",
+      "elapsed_time": 13.782285451889038,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "When did Deborah`s mother pass away?",
+      "question_tokens": 8,
+      "answer": "A few years before January 2023",
+      "expected_answer": "a few years before 2023",
+      "category": 2,
+      "reason": "Based on the state information at 4:06 pm on 23 January 2023, Deborah's mother passed away a few years ago. No exact date is given, but this is the only direct timing related to her mother's passing.",
+      "elapsed_time": 12.875952959060669,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "When did Jolene`s mother pass away?",
+      "question_tokens": 10,
+      "answer": "Last year",
+      "expected_answer": "in 2022",
+      "category": 2,
+      "reason": "Based on the STATE node timestamped 23 January 2023 indicating Jolene's mother passed away last year.",
+      "elapsed_time": 19.587918996810913,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "When did Jolene's mom gift her a pendant?",
+      "question_tokens": 12,
+      "answer": "2010",
+      "expected_answer": "in 2010",
+      "category": 2,
+      "reason": "STATE node at 23 January 2023 states Jolene's mother gave her the pendant in 2010 in Paris.",
+      "elapsed_time": 22.68037748336792,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "In what country did Jolene's mother buy her the pendant?",
+      "question_tokens": 14,
+      "answer": "France",
+      "expected_answer": "In France",
+      "category": 3,
+      "reason": "STATE node from 23 January 2023 states Jolene's mother gave her the pendant in Paris in 2010.",
+      "elapsed_time": 19.276905059814453,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "What symbolic gifts do Deborah and Jolene have from their mothers?",
+      "question_tokens": 14,
+      "answer": "Deborah has a pendant (amulet) from her mother that provides comfort and a sense of closeness, while Jolene has a pendant given by her mother in 2010 in Paris symbolizing freedom and personal motivation.",
+      "expected_answer": "pendants",
+      "category": 1,
+      "reason": "Based on states and entities describing Deborah's and Jolene's symbolic items from their mothers, including pendants given by their mothers and emotional significance attached to them.",
+      "elapsed_time": 13.697422504425049,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "Which country were Jolene and her mother visiting in 2010?",
+      "question_tokens": 15,
+      "answer": "France",
+      "expected_answer": "France",
+      "category": 2,
+      "reason": "The pendant Jolene received from her mother in 2010 was given in Paris, indicating their visit there that year.",
+      "elapsed_time": 23.101234436035156,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 45,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "What helped Deborah find peace when grieving deaths of her loved ones?",
+      "question_tokens": 13,
+      "answer": "Revisiting meaningful places, cherishing family memories and photos, spending time in her garden, engaging with artwork connected to her mother, and keeping her mother's amulet provided Deborah peace while grieving.",
+      "expected_answer": "yoga, old photos, the roses and dahlias in a flower garden, nature",
+      "category": 1,
+      "reason": "Based on multiple states and events describing Deborah's grief process, she finds peace through revisiting meaningful places like her deceased mother's old house, engaging with family memories such as looking at photos and albums, spending time in her garden, connecting emotionally through artwork related to her mother, and cherishing personal items like her mother's amulet.",
+      "elapsed_time": 14.676645755767822,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "Revisiting meaningful places, cherishing family memories and photos, and spending time in her garden align closely with yoga, old photos, flowers, and nature mentioned in the gold answer, so the generated answer captures the essence of what helped Deborah find peace.  \n{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "When did Deborah's father pass away?",
+      "question_tokens": 8,
+      "answer": "25 January 2023",
+      "expected_answer": "January 25, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:49 am on 27 January 2023, Deborah's dad passed away suddenly two days prior to that date.",
+      "elapsed_time": 11.195538520812988,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When was Deborah's parents' wedding?",
+      "question_tokens": 8,
+      "answer": "1993",
+      "expected_answer": "in 1993",
+      "category": 2,
+      "reason": "Event on 27 January 2023 mentions Deborah's family looking at photos from her parents' wedding in 1993.",
+      "elapsed_time": 26.69276714324951,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 23,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "Is Deborah married?",
+      "question_tokens": 4,
+      "answer": "Yes",
+      "expected_answer": "yes",
+      "category": 3,
+      "reason": "Multiple STATE and ENTITY nodes identify Deborah's husband and describe their ongoing loving relationship.",
+      "elapsed_time": 22.98859691619873,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 27,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "When did Deborah receive an appreciation letter from her community?",
+      "question_tokens": 11,
+      "answer": "26 January 2023",
+      "expected_answer": "January 26, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:49 am on 27 January 2023, Deborah received a letter from her yoga group members thanking her for her positive influence, which is an appreciation letter from her community.",
+      "elapsed_time": 16.826430320739746,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "What places give Deborah peace?",
+      "question_tokens": 6,
+      "answer": "Deborah's mother's old house and a nearby park with a forest trail and beach",
+      "expected_answer": "sitting in a spot by the window in her Mom's house, sitting by the beach, Bali, forest trail in a nearby park",
+      "category": 1,
+      "reason": "Multiple state and context nodes describe Deborah finding peace at her mother's old house, a park near her house with a forest trail and beach, and through nature activities like yoga and reflection.",
+      "elapsed_time": 16.002575159072876,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "What were Deborah's mother's hobbies?",
+      "question_tokens": 8,
+      "answer": "Reading, travel, and enjoying flowers",
+      "expected_answer": "reading, traveling, art, cooking",
+      "category": 1,
+      "reason": "Entity node for Deborah's mom and contextual information mention her love of reading, travel, and flowers.",
+      "elapsed_time": 12.098725080490112,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "What pets does Jolene have?",
+      "question_tokens": 8,
+      "answer": "Jolene has pet snakes named Seraphim and Susie.",
+      "expected_answer": "snakes",
+      "category": 4,
+      "reason": "Multiple state and event nodes directly mention Jolene's pets, specifically her snakes Seraphim and Susie, describing their companionship and emotional support roles.",
+      "elapsed_time": 7.813045501708984,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "What are the names of Jolene's snakes?",
+      "question_tokens": 11,
+      "answer": "Seraphim and Susie",
+      "expected_answer": "Susie, Seraphim",
+      "category": 4,
+      "reason": "Multiple state and event nodes directly mention Jolene's pet snakes by name, specifically Seraphim and Susie, confirming these as her snakes.",
+      "elapsed_time": 8.861969232559204,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "When did Jolene buy her pet Seraphim?",
+      "question_tokens": 12,
+      "answer": "Around January 2022",
+      "expected_answer": "in 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:49 am on 27 January 2023, which states Jolene bought her pet snake Seraphim a year ago in Paris.",
+      "elapsed_time": 6.628442764282227,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "In what country did Jolene buy snake Seraphim?",
+      "question_tokens": 13,
+      "answer": "France",
+      "expected_answer": "In France",
+      "category": 3,
+      "reason": "Event node at 9:49 am on 27 January 2023 states Jolene bought Seraphim in Paris.",
+      "elapsed_time": 18.268717765808105,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "How many times has Jolene been to France?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "two times",
+      "category": 1,
+      "reason": "No event or state information mentions Jolene traveling to or visiting France except that she bought her pet snake Seraphim in Paris once, which does not confirm a visit count.",
+      "elapsed_time": 30.269949674606323,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 45,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "Which games have Jolene and her partner played together?",
+      "question_tokens": 12,
+      "answer": "'Detroit', 'Walking Dead', and 'It takes two'",
+      "expected_answer": "Detroit, Walking Dead, Battlefield 1, It Takes Two, Overcooked 2",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes involving Jolene and her partner playing video games together, including specific mentions of 'Detroit' and planned play of 'Walking Dead', plus the entity describing 'It takes two' as a cooperative game associated with them.",
+      "elapsed_time": 7.837260723114014,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "When do Jolene and her partner plan to complete the game \"Walking Dead\"?",
+      "question_tokens": 17,
+      "answer": "Next Saturday after 27 January 2023",
+      "expected_answer": "Saturday after 27 January, 2023",
+      "category": 2,
+      "reason": "Based on the event at 9:49 am on 27 January 2023, Jolene and her partner planned to play the game 'Walking Dead' next Saturday.",
+      "elapsed_time": 7.047449827194214,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "When did Deborah meet Anna?",
+      "question_tokens": 6,
+      "answer": "1 February 2023",
+      "expected_answer": "31 January, 2023",
+      "category": 2,
+      "reason": "Based on event information, Deborah met Anna at yoga in the park on 1 February 2023.",
+      "elapsed_time": 9.2174973487854,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "Why did Jolene sometimes put off doing yoga?",
+      "question_tokens": 11,
+      "answer": "Because of her busy schedule and difficulty prioritizing tasks amid studying and work.",
+      "expected_answer": "She's more interested in playing video games",
+      "category": 3,
+      "reason": "Jolene's yoga practice was sometimes put off due to her busy schedule balancing engineering studies and work, making it challenging to prioritize tasks despite time management efforts.",
+      "elapsed_time": 8.404897928237915,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "What new yoga poses did Deborah try?",
+      "question_tokens": 8,
+      "answer": "Dancer Pose (Natarajasana), Tree Pose, and Warrior II.",
+      "expected_answer": "Warrior II, Dancer Pose (Natarajasana), Tree pose",
+      "category": 1,
+      "reason": "Based on multiple event records showing Deborah trying specific yoga poses during recent conversations and activities.",
+      "elapsed_time": 10.780028343200684,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "What are Jolene's favorite books?",
+      "question_tokens": 9,
+      "answer": "'Sapiens' and 'Avalanche'",
+      "expected_answer": "Sapiens, Avalanche by Neal Stephenson",
+      "category": 4,
+      "reason": "Based on the context from 4 February 2023, Jolene finds intellectual stimulation and motivation from books such as 'Sapiens' and 'Avalanche'.",
+      "elapsed_time": 16.8105046749115,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "Which book did Jolene read in January 2023?",
+      "question_tokens": 13,
+      "answer": "'Avalanche' by Neal Stephenson",
+      "expected_answer": "Avalanche by Neal Stephenson",
+      "category": 2,
+      "reason": "An event dated 4 February 2023 states Jolene read the book 'Avalanche' by Neal Stephenson in one sitting, which is the closest and relevant information for January 2023 reading.",
+      "elapsed_time": 12.467641830444336,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "When was Jolene in Bogota?",
+      "question_tokens": 9,
+      "answer": "Last summer",
+      "expected_answer": "in summer 2022",
+      "category": 2,
+      "reason": "A state recorded at 9:48 am on 4 February 2023 mentions Jolene recalling a vacation last summer in Bogota where she watched a sunset over the water.",
+      "elapsed_time": 6.302652359008789,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "In what country was Jolene during summer 2022?",
+      "question_tokens": 13,
+      "answer": "Colombia",
+      "expected_answer": "Colombia",
+      "category": 3,
+      "reason": "Jolene recalled a vacation last summer in Bogota, which is in Colombia, as per the state at 9:48 am on 4 February 2023 referencing last summer.",
+      "elapsed_time": 26.007768154144287,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 39,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "When did Jolene have a mini-retreat to reflect on her career?",
+      "question_tokens": 16,
+      "answer": "1 February 2023",
+      "expected_answer": "Wednesday before 9 February, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:03 pm on 9 February 2023, Jolene had a mini retreat last Wednesday (relative to that date) to reflect on her career and life.",
+      "elapsed_time": 15.517569541931152,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "When did Jolene have a dinner and drinks with her friends?",
+      "question_tokens": 14,
+      "answer": "21 February 2023",
+      "expected_answer": "21 February, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 4:12 pm on 22 February 2023, which states Jolene had dinner and drinks with her friends last night.",
+      "elapsed_time": 14.108143091201782,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "When was the last photo of Deborah and Karlie taken?",
+      "question_tokens": 12,
+      "answer": "Last summer (before February 2023)",
+      "expected_answer": "in summer 2022",
+      "category": 2,
+      "reason": "The last photo of Deborah and Karlie was mentioned in the context from 22 February 2023, describing a photo taken last summer of them hiking together, identified as their last photo together.",
+      "elapsed_time": 13.795212745666504,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "When was Deborah in Bali?",
+      "question_tokens": 6,
+      "answer": "Last year",
+      "expected_answer": "in 2022",
+      "category": 2,
+      "reason": "Context node at 22 February 2023 states Deborah traveled to Bali last year.",
+      "elapsed_time": 26.069584846496582,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 34,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "How long have Jolene and her partner been together?",
+      "question_tokens": 12,
+      "answer": "Three years",
+      "expected_answer": "for three years",
+      "category": 4,
+      "reason": "Based on the event at 4:50 pm on 25 February 2023 stating Jolene and her partner have been together for three years, and this relationship is ongoing.",
+      "elapsed_time": 14.065097332000732,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "Which year did Jolene and her partner start dating?",
+      "question_tokens": 12,
+      "answer": "2020",
+      "expected_answer": "2020",
+      "category": 2,
+      "reason": "Based on the event dated 25 February 2023 stating Jolene and her partner have been together for three years at that time.",
+      "elapsed_time": 21.140282154083252,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 80,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "When did Deborah go for her first morning jog in a nearby park?",
+      "question_tokens": 14,
+      "answer": "25 February 2023",
+      "expected_answer": "24 February, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 4:50 pm on 25 February 2023, Deborah went for her first morning jog in a nearby park that day, described as 'yesterday' relative to that timestamp.",
+      "elapsed_time": 8.541085481643677,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "How old is Jolene?",
+      "question_tokens": 7,
+      "answer": "Insufficient information",
+      "expected_answer": "likely no more than 30; since she's in school",
+      "category": 3,
+      "reason": "No direct or indirect age information about Jolene is provided in the entities, events, states, or timeline data.",
+      "elapsed_time": 24.790531873703003,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 68,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "When did Jolene take Seraphim to the park?",
+      "question_tokens": 13,
+      "answer": "2 March 2023",
+      "expected_answer": "Sunday before 2 March, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 7:18 pm on 2 March 2023, where Jolene took Seraphim to the park.",
+      "elapsed_time": 14.195571184158325,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "When did Deborah start the yoga class in the neighborhood?",
+      "question_tokens": 11,
+      "answer": "10 March 2023",
+      "expected_answer": "Friday before 13 March, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 11:22 am on 13 March 2023, Deborah started and hosted a yoga class for her neighbors on the Friday before that date.",
+      "elapsed_time": 10.797636985778809,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "What time management techniques do Deborah and Jolene use?",
+      "question_tokens": 12,
+      "answer": "Deborah uses daily schedules and to-do lists to stay organized, while Jolene employs the Pomodoro Technique and bullet journaling; additionally, Deborah introduced Jolene to the Eisenhower Matrix for task prioritization.",
+      "expected_answer": "the Pomodoro Technique - 25 minutes work and 5-minute break, scheduler or to-do list, The Eisenhower Matrix, bullet journal",
+      "category": 1,
+      "reason": "Based on multiple events and states describing their time management methods, including Deb's use of daily schedules and to-do lists, Jolene's use of the Pomodoro Technique and bullet journaling, and Deb introducing Jolene to the Eisenhower Matrix.",
+      "elapsed_time": 12.446138620376587,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "Does Deborah live close to the beach or the mountains?",
+      "question_tokens": 11,
+      "answer": "Deborah lives close to the beach.",
+      "expected_answer": "beach",
+      "category": 3,
+      "reason": "The park near Deborah's house includes a forest trail and a beach, and Deborah practices yoga there and finds peace in this natural setting. This indicates her residence is close to both forest and beach environments, specifically mentioning a beach nearby.",
+      "elapsed_time": 10.789390802383423,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "What ways do Deborah and Jolene use to enhance their yoga practice?",
+      "question_tokens": 15,
+      "answer": "Deborah enhances her yoga practice by suggesting new routines, sharing gentle flow sequences focused on breathing and grounding, and trying challenging poses like Dancer Pose. Jolene enhances her practice by incorporating meditation, using soothing scents like lavender and rosemary, practicing yoga with her partner for bonding and relaxation, taking breaks to breathe and meditate to manage stress, and planning meditation retreats and nature-connected activities like camping.",
+      "expected_answer": "candles, music, essential oils",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes describing their yoga and meditation practices, including use of calming scents, music, sharing routines, trying new poses, practicing with partners, and planning retreats.",
+      "elapsed_time": 13.246182918548584,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "What music pieces does Deborah listen to during her yoga practice?",
+      "question_tokens": 12,
+      "answer": "Deborah listens to mellow instrumental tracks and the album 'Sleep' during her yoga practice.",
+      "expected_answer": "Savana, Sleep",
+      "category": 4,
+      "reason": "Based on multiple STATE nodes describing Deb's ongoing yoga practice and music preferences, including her current listening to the album 'Sleep' and use of mellow instrumental tracks to create a peaceful vibe.",
+      "elapsed_time": 12.796461582183838,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "When did Deborah go for a bicycle ride with Anna?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "first week of April, 2023",
+      "category": 2,
+      "reason": "Based on the EVENT node dated 9 April 2023, Deborah went biking nearby with her neighbor last week; no other bicycle ride with Anna is mentioned.",
+      "elapsed_time": 27.97621488571167,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "When did Deborah go to an art show with Anna?",
+      "question_tokens": 11,
+      "answer": "9 April 2023",
+      "expected_answer": "on 9 April, 2023",
+      "category": 2,
+      "reason": "Based on the event node dated 9 April 2023, Deborah attended an art show with a friend that day. No other event specifies Deborah going to an art show with Anna.",
+      "elapsed_time": 12.07400107383728,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "When did Jolene finish her robotics project?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "May 2023",
+      "category": 2,
+      "reason": "Based on event nodes, Jolene started the robotics project on 1 February 2023 and was still working on it as of June and September 2023, with no event indicating its completion.",
+      "elapsed_time": 23.404425144195557,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "How long did Jolene work on the robotics project given to her by her Professor?",
+      "question_tokens": 18,
+      "answer": "Jolene worked on the robotics project for about four to five months, from early February to around June 2023.",
+      "expected_answer": "four months",
+      "category": 2,
+      "reason": "Based on event nodes, Jolene started the robotics project on 1 February 2023 and had ongoing progress through at least early September 2023, with a milestone project completion noted last month (June 2023).",
+      "elapsed_time": 11.227161169052124,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "When did Jolene do yoga at Talkeetna?",
+      "question_tokens": 13,
+      "answer": "6 June 2023, yesterday morning",
+      "expected_answer": "on 5 June, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 3:56 pm on 6 June 2023, Jolene did yoga on top of Mount Talkeetna yesterday morning.",
+      "elapsed_time": 6.705040693283081,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "Which US state did Jolene visit during her internship?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "Alaska",
+      "category": 3,
+      "reason": "Event node at 2:18 pm on 12 September 2023 specifies Jolene's travel to a meditation retreat in Phuket, which is in Thailand, not a US state. No other event or state mentions a US state visited during her internship.",
+      "elapsed_time": 19.35772442817688,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 64,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "How long has Jolene been doing yoga and meditation?",
+      "question_tokens": 12,
+      "answer": "About 3 years",
+      "expected_answer": "about 3 years",
+      "category": 4,
+      "reason": "Multiple state nodes from 2023 indicate Jolene has been practicing yoga and meditation for about 3 years, with ongoing and recent practice confirmed.",
+      "elapsed_time": 7.735289812088013,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "Which year did Jolene start practicing yoga?",
+      "question_tokens": 10,
+      "answer": "Around 2020",
+      "expected_answer": "2020",
+      "category": 2,
+      "reason": "Multiple state entries from 2023 indicate Jolene has been practicing yoga for about 3 years as of mid-2023.",
+      "elapsed_time": 12.845754623413086,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "When did Jolene buy a new aquarium for Seraphim?",
+      "question_tokens": 14,
+      "answer": "24 June 2023",
+      "expected_answer": "24 June, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:17 am on 26 June 2023, Jolene bought a new aquarium two days before the conversation date.",
+      "elapsed_time": 9.25843095779419,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "When did Jolene lose a lot of progress in her work?",
+      "question_tokens": 14,
+      "answer": "The week before 1 August 2023",
+      "expected_answer": "last week of July 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:26 am on 1 August 2023, Jolene experienced a huge setback last week, losing all her work on a project.",
+      "elapsed_time": 6.889472723007202,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "When did Jolene adopt her snake Susie?",
+      "question_tokens": 11,
+      "answer": "Two years before August 2023",
+      "expected_answer": "in 2021",
+      "category": 2,
+      "reason": "Based on the event timestamped 9:26 am on 1 August 2023, which states Jolene adopted Susie two years ago.",
+      "elapsed_time": 6.220778465270996,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "Which pet did Jolene adopt first - Susie or Seraphim?",
+      "question_tokens": 16,
+      "answer": "Susie",
+      "expected_answer": "Susie",
+      "category": 2,
+      "reason": "Event nodes show Seraphim was acquired a year ago in Paris, while Susie was adopted two years ago when Jolene was feeling lonely.",
+      "elapsed_time": 17.368340492248535,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 32,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "Which pet did Jolene adopt more recently - Susie or Seraphim?",
+      "question_tokens": 17,
+      "answer": "Seraphim",
+      "expected_answer": "Seraphim",
+      "category": 2,
+      "reason": "Event nodes show Susie was adopted two years ago, while Seraphim was acquired a year ago in Paris.",
+      "elapsed_time": 17.951404333114624,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 31,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "When did Deborah lead a meditation session during the sunset?",
+      "question_tokens": 11,
+      "answer": "The week of 16 August 2023",
+      "expected_answer": "week before 16 August, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:58 pm on 16 August 2023, Deborah led a meditation yoga session at a local care home last week during sunset.",
+      "elapsed_time": 9.705268621444702,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "When did Jolene gift her partner a new console?",
+      "question_tokens": 12,
+      "answer": "17 August 2023",
+      "expected_answer": "17 August, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 12:52 am on 19 August 2023, Jolene gifted her partner a new console on the 17th of August 2023.",
+      "elapsed_time": 7.19709038734436,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "What games does Jolene recommend for Deborah?",
+      "question_tokens": 10,
+      "answer": "A card game about cats and Battlefield 1; also, 'It Takes Two' is a recommended cooperative game for bonding.",
+      "expected_answer": "Zelda BOTW for Switch , Animal Crossing: New Horizons, Overcooked 2",
+      "category": 4,
+      "reason": "Based on recent events and ongoing activities involving Jolene and Deborah, the games mentioned in connection with Jolene's recommendations or shared play with Deborah include a card game about cats that Deb plans to play with Jolene, and Jolene recently received Battlefield 1, which she shared with Deb. Additionally, 'It Takes Two' is noted as a cooperative game promoting bonding, relevant to their gaming context.",
+      "elapsed_time": 8.580080509185791,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "What do Deborah and her husband do together?",
+      "question_tokens": 9,
+      "answer": "They play detective video games and spend time outdoors exploring nature together.",
+      "expected_answer": "play detective games together, spend time outdoors and explore nature",
+      "category": 4,
+      "reason": "Based on multiple STATE and PATTERN nodes describing ongoing activities involving Deborah and her husband, including their shared enjoyment of detective video games and spending time outdoors exploring nature together.",
+      "elapsed_time": 7.288749694824219,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "When did Deborah go to a yoga retreat near her mom's place?",
+      "question_tokens": 14,
+      "answer": "The week before 24 August 2023",
+      "expected_answer": "a week before 24 August,2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:34 am on 24 August 2023, Deborah attended a yoga retreat near her mom's place last week.",
+      "elapsed_time": 7.747278690338135,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What projects is Jolene planning for next year?",
+      "question_tokens": 11,
+      "answer": "Renewable energy (solar) projects and clean water supply projects",
+      "expected_answer": "developing renewable energy finding ways to supply clean water to those with limited access",
+      "category": 4,
+      "reason": "Based on the context from 26 August 2023, Jolene is interested in future projects related to renewable energy (solar) and clean water supply to help communities and promote sustainability.",
+      "elapsed_time": 9.018935203552246,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "Where did Deborah get her cats?",
+      "question_tokens": 7,
+      "answer": "Max came from Deborah's late mother; Luna was adopted from a shelter.",
+      "expected_answer": "Luna is from the shelter and Max is her mother's cat",
+      "category": 4,
+      "reason": "Based on state information about Deborah's cats, Max originally belonged to Deborah's mother and was taken in by Deborah after her mother passed away; Luna was adopted by Deborah from a shelter.",
+      "elapsed_time": 7.731140613555908,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "How old are Deborah's cats?",
+      "question_tokens": 7,
+      "answer": "Max is about 8 years old and Luna is about 5 years old.",
+      "expected_answer": "Max is 8 years old and Luna is 5 years old",
+      "category": 4,
+      "reason": "Based on state information at 26 August 2023, Deborah currently owns two cats, Max and Luna, who are approximately 8 and 5 years old respectively.",
+      "elapsed_time": 8.451828479766846,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "Does Deborah like cats?",
+      "question_tokens": 5,
+      "answer": "Yes; she prefers cats over dogs and values their companionship.",
+      "expected_answer": "Yes",
+      "category": 4,
+      "reason": "States from 9 July 2023 and 26 August 2023 show Deborah prefers cats over dogs, owns two cats who bring joy and peace, and enjoys their companionship during outdoor activities.",
+      "elapsed_time": 7.9014787673950195,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "Which country was Jolene located in during the last week of August 2023?",
+      "question_tokens": 18,
+      "answer": "Thailand",
+      "expected_answer": "Brazil",
+      "category": 2,
+      "reason": "Event on 12 September 2023 states Jolene and her partner traveled to a meditation retreat in Phuket for a few weeks starting last weekend, which includes the last week of August 2023.",
+      "elapsed_time": 20.07395029067993,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 49,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "When did Jolene and her partner return home from Rio de Janeiro?",
+      "question_tokens": 15,
+      "answer": "Insufficient information",
+      "expected_answer": "29 August, 2023",
+      "category": 2,
+      "reason": "No event or state node mentions Jolene and her partner traveling to or returning from Rio de Janeiro.",
+      "elapsed_time": 20.059627771377563,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 43,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "What was Jolene doing with her partner in Rio de Janeiro?",
+      "question_tokens": 14,
+      "answer": "They were attending a meditation retreat in Phuket, engaging in nature, reflection, and taking a break from their studies.",
+      "expected_answer": "they went on excursions, checked out some cool yoga classes, visited a lot of delicious cafes, visited an old temple",
+      "category": 4,
+      "reason": "Based on the event at 2:18 pm on 12 September 2023, Jolene and her partner traveled to a meditation retreat in Phuket, engaging in nature, reflection, and taking a break from engineering studies.",
+      "elapsed_time": 9.371073722839355,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "When did Deborah visit Brazil?",
+      "question_tokens": 6,
+      "answer": "Three years ago",
+      "expected_answer": "2020",
+      "category": 2,
+      "reason": "Based on the event recorded at 11:46 am on 30 August 2023, Deborah shared a photo from a trip to Rio de Janeiro three years ago, indicating her visit to Brazil at that time.",
+      "elapsed_time": 9.005098581314087,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "Have Deborah and Jolene been to Rio de Janeiro?",
+      "question_tokens": 12,
+      "answer": "Deborah has been to Rio de Janeiro; Jolene has not.",
+      "expected_answer": "yes",
+      "category": 4,
+      "reason": "Deborah traveled to Rio de Janeiro three years ago as evidenced by a photo she shared from that trip. There is no event or state indicating Jolene has been to Rio de Janeiro.",
+      "elapsed_time": 9.900572299957275,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "Is the friend who wrote Deborah the motivational quote no longer alive?",
+      "question_tokens": 13,
+      "answer": "Yes; the friend who wrote the motivational quote is no longer alive.",
+      "expected_answer": "likely yes",
+      "category": 3,
+      "reason": "The event at 11:46 am on 30 August 2023 states Deborah shared a quote written by a friend who is no longer able to support her, implying that this friend is deceased or otherwise unavailable.",
+      "elapsed_time": 8.110588073730469,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "When did Deborah go to a community meetup?",
+      "question_tokens": 9,
+      "answer": "Last Friday, 1 September 2023",
+      "expected_answer": "last week of August 2023",
+      "category": 2,
+      "reason": "Based on the event node dated 3 September 2023 (last Friday) where Deb attended a community meetup.",
+      "elapsed_time": 7.306907653808594,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "When did Jolene's parents give her first console?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "when she was 10",
+      "category": 4,
+      "reason": "STATE node at 3 September 2023 mentions Jolene taught herself video games in childhood with support from her parents, but no specific event states when her parents gave her the first console.",
+      "elapsed_time": 19.66536045074463,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 71,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "Did Jolene teach herself how to play the console?",
+      "question_tokens": 12,
+      "answer": "Yes; Jolene taught herself how to play the console games.",
+      "expected_answer": "yes",
+      "category": 1,
+      "reason": "A state from childhood explicitly states Jolene taught herself video games, supported by her parents during play.",
+      "elapsed_time": 8.849747896194458,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "What do Deborah and Jolene plan to try when they meet in a new cafe?",
+      "question_tokens": 18,
+      "answer": "They plan to try discussing time management and self-care strategies.",
+      "expected_answer": "coffee and fresh pastries",
+      "category": 4,
+      "reason": "Based on the event at 7:39 pm on 8 September 2023, Deborah and Jolene planned a coffee date at a cafe to discuss time management and self-care strategies.",
+      "elapsed_time": 12.277810335159302,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What card game is Deborah talking about?",
+      "question_tokens": 8,
+      "answer": "A cat-themed card game involving taking cards from a deck and attacking opponents.",
+      "expected_answer": "Exploding Kittens",
+      "category": 3,
+      "reason": "Based on the event at 2:18 pm on 12 September 2023, Deborah recently played a card game about cats involving taking cards from a deck and attacking opponents.",
+      "elapsed_time": 11.24018383026123,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "When did Jolene and her partner try scuba diving lessons?",
+      "question_tokens": 14,
+      "answer": "17 September 2023",
+      "expected_answer": "Friday before 17 September, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 1:24 pm on 17 September 2023, Jolene and others, including her partner, tried a scuba diving lesson together.",
+      "elapsed_time": 9.891644716262817,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "Where did Jolene and her partner find a cool diving spot?",
+      "question_tokens": 14,
+      "answer": "At an unspecified dive location discovered during a scuba diving lesson.",
+      "expected_answer": "Phuket",
+      "category": 1,
+      "reason": "Based on the event at 1:24 pm on 17 September 2023, Jolene and others tried a scuba diving lesson and discovered a new dive spot together. The location is unspecified but linked to their diving activity.",
+      "elapsed_time": 10.920073986053467,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "Where did Jolene and her partner spend most of September 2023?",
+      "question_tokens": 16,
+      "answer": "At meditation retreats in Phuket and near a lake",
+      "expected_answer": "Phuket",
+      "category": 2,
+      "reason": "Based on events dated 12 September 2023 and 8 September 2023, Jolene and her partner traveled to and stayed at meditation retreats in Phuket and near a lake during September 2023.",
+      "elapsed_time": 8.799007177352905,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "Has Deborah tried surfing?",
+      "question_tokens": 5,
+      "answer": "No; Deborah has planned to try surfing but has not tried it yet.",
+      "expected_answer": "yes",
+      "category": 1,
+      "reason": "Based on the event on 17 September 2023, Deborah and Jolene planned to try surfing together next month, indicating it is a future activity rather than one Deborah has already tried.",
+      "elapsed_time": 7.669278144836426,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "Has Jolene tried surfing?",
+      "question_tokens": 7,
+      "answer": "No; she has not tried surfing yet but plans to do so soon.",
+      "expected_answer": "no",
+      "category": 1,
+      "reason": "Based on events and states from March to September 2023, Jolene has been planning and preparing to learn surfing but has not yet tried it; she and Deborah have scheduled to try surfing together next month.",
+      "elapsed_time": 8.40783977508545,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "When did the Deboran and Jolene agree to go surfing?",
+      "question_tokens": 15,
+      "answer": "17 September 2023",
+      "expected_answer": "in October 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 1:24 pm on 17 September 2023, Deborah and Jolene discussed and agreed to plan surfing together for the following month.",
+      "elapsed_time": 8.992937803268433,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "Which locations does Deborah practice her yoga at?",
+      "question_tokens": 9,
+      "answer": "The park near Deborah's house, a nearby park, a yoga retreat near her mom's place, and community yoga classes she hosts.",
+      "expected_answer": "at her mother's old home, park, yoga studio, beach",
+      "category": 1,
+      "reason": "Based on multiple event and context nodes describing Deborah's yoga practice locations, including the park near her house, a nearby park for jogging and yoga, a yoga retreat near her mom's place, and community yoga classes she hosts.",
+      "elapsed_time": 8.740655422210693,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What kind of professional activities does Jolene participate in to gain more experience in her field?",
+      "question_tokens": 19,
+      "answer": "Jolene participates in internships at engineering firms, works on challenging engineering projects (such as robotics and aerial surveillance), presents at virtual conferences, attends workshops, and engages in networking to gain more experience in her field.",
+      "expected_answer": "present work at virtual conference, attend workshops  and intern at firms",
+      "category": 1,
+      "reason": "Based on events and states describing Jolene's activities, including her internship at an engineering firm, participation in engineering projects like robotics and aerial surveillance, presenting at virtual conferences, attending workshops, and networking.",
+      "elapsed_time": 8.611443996429443,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "What kind of engineering projects has Jolene worked on?",
+      "question_tokens": 12,
+      "answer": "Jolene has worked on electrical engineering projects, a large robotics project, sustainable water purifier projects for rural communities, and is interested in renewable energy (solar) and clean water supply projects focused on sustainability and helping communities in need.",
+      "expected_answer": "electrical engineering, robotics, sustainable water purifier, productive and affordable aerial surveillance system",
+      "category": 1,
+      "reason": "Based on multiple event nodes and context describing Jolene's engineering projects, including completed electrical engineering work, ongoing robotics projects, and sustainable solutions like clean water supply and renewable energy initiatives.",
+      "elapsed_time": 9.305643558502197,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "Which community activities have Deborah and Anna participated in?",
+      "question_tokens": 10,
+      "answer": "Deborah and Anna have participated in yoga classes, started a running group together, and Deborah has run a free community gardening class and initiated a community cleanup project.",
+      "expected_answer": "yoga, running",
+      "category": 1,
+      "reason": "Based on multiple event nodes involving Deborah and Anna, including a running group they started together, yoga classes they attended, and Deborah's community gardening class and cleanup project, all directly involving Deborah and Anna or Deborah alone in community activities.",
+      "elapsed_time": 11.690119504928589,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What gifts has Deborah received?",
+      "question_tokens": 6,
+      "answer": "Deborah has received a meaningful bouquet from a friend symbolizing hope and courage, and she has a cherished pendant (amulet) from her mother that provides comfort.",
+      "expected_answer": "an appreciate letter from her community, a flower bouqet from her friend, a motivational quote from a friend",
+      "category": 1,
+      "reason": "Information from entity nodes and state descriptions about gifts Deborah received, including a bouquet from a friend and a pendant from her mother.",
+      "elapsed_time": 10.712978601455688,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "Which countries has Deborah traveled to?",
+      "question_tokens": 7,
+      "answer": "Brazil (Rio de Janeiro) and Indonesia (Bali)",
+      "expected_answer": "Thailand, Brazil",
+      "category": 1,
+      "reason": "Based on EVENT and CONTEXT nodes mentioning Deborah's travels with specific locations and times.",
+      "elapsed_time": 6.374889373779297,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What activities does Deborah pursue besides practicing and teaching yoga?",
+      "question_tokens": 11,
+      "answer": "Jogging, organizing mindfulness workshops involving meditation and self-reflection, and leading community gardening classes.",
+      "expected_answer": "biking, going to art shows, running, organizing workshops to practice mindfulness and self-care, surfing, gardening",
+      "category": 1,
+      "reason": "Based on event and state information describing Deborah's activities beyond yoga practice and teaching, including jogging, organizing mindfulness workshops, and community gardening.",
+      "elapsed_time": 15.517211437225342,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What are the names of Jolene's snakes?",
+      "question_tokens": 11,
+      "answer": "Seraphim and Susie",
+      "expected_answer": "Susie, Seraphim",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes mentioning Jolene's pet snakes, specifically naming Seraphim and Susie as her snakes providing companionship and emotional support.",
+      "elapsed_time": 5.129004955291748,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What are Jolene's favorite books?",
+      "question_tokens": 9,
+      "answer": "'Sapiens' and 'Avalanche'",
+      "expected_answer": "Sapiens, Avalanche by Neal Stephenson",
+      "category": 4,
+      "reason": "Based on the context from 4 February 2023, Jolene finds intellectual stimulation and motivation from the books 'Sapiens' and 'Avalanche'.",
+      "elapsed_time": 7.050148963928223,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What music pieces does Deborah listen to during her yoga practice?",
+      "question_tokens": 12,
+      "answer": "Deborah listens to mellow instrumental tracks and the album 'Sleep' during her yoga practice.",
+      "expected_answer": "Savana, Sleep",
+      "category": 4,
+      "reason": "Based on multiple STATE nodes and PATTERN information describing Deb's yoga practice and music preferences, including her current listening to the album 'Sleep' and preference for mellow instrumental tracks to create a peaceful vibe.",
+      "elapsed_time": 6.663245916366577,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "What games does Jolene recommend for Deborah?",
+      "question_tokens": 10,
+      "answer": "'It Takes Two' and a card game about cats",
+      "expected_answer": "Zelda BOTW for Switch , Animal Crossing: New Horizons, Overcooked 2",
+      "category": 4,
+      "reason": "Based on recent events and interactions between Jolene and Deborah, the games mentioned in relation to Jolene's recommendations or shared play with Deborah include a card game about cats and the cooperative game 'It Takes Two'.",
+      "elapsed_time": 6.941141605377197,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "What projects is Jolene planning for next year?",
+      "question_tokens": 11,
+      "answer": "Renewable energy (solar) projects and clean water supply projects",
+      "expected_answer": "developing renewable energy finding ways to supply clean water to those with limited access",
+      "category": 4,
+      "reason": "Based on the 26 August 2023 context node stating Jolene's interest in future projects related to renewable energy (solar) and clean water supply to help communities and promote sustainability.",
+      "elapsed_time": 11.647333860397339,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "Where did Deborah get her cats?",
+      "question_tokens": 7,
+      "answer": "Max came from Deborah's late mother; Luna was adopted from a shelter.",
+      "expected_answer": "Luna is from the shelter and Max is her mother's cat",
+      "category": 4,
+      "reason": "Based on state information about Deborah's cats, Max originally belonged to Deborah's mother and was taken in by Deborah after her mother passed away; Luna was adopted by Deborah from a shelter.",
+      "elapsed_time": 7.614980459213257,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "How old are Deborah's cats?",
+      "question_tokens": 7,
+      "answer": "Max is approximately 8 years old and Luna is approximately 5 years old.",
+      "expected_answer": "Max is 8 years old and Luna is 5 years old",
+      "category": 4,
+      "reason": "State nodes at 5:33 pm on 26 August 2023 specify the ages of Deborah's cats Max and Luna directly.",
+      "elapsed_time": 6.547840118408203,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "What was Jolene doing with her partner in Rio de Janeiro?",
+      "question_tokens": 14,
+      "answer": "They were attending a meditation retreat in Phuket, engaging in nature, reflection, and taking a break from their studies.",
+      "expected_answer": "they went on excursions, checked out some cool yoga classes, visited a lot of delicious cafes, visited an old temple",
+      "category": 4,
+      "reason": "Based on the event at 2:18 pm on 12 September 2023, Jolene and her partner traveled to a meditation retreat in Phuket, engaging in nature, reflection, and taking a break from engineering studies.",
+      "elapsed_time": 8.22193694114685,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "Have Deborah and Jolene been to Rio de Janeiro?",
+      "question_tokens": 12,
+      "answer": "Deborah has been to Rio de Janeiro; Jolene has not.",
+      "expected_answer": "yes",
+      "category": 4,
+      "reason": "Deborah was documented visiting Rio de Janeiro three years ago during a trip, but there is no event or state indicating Jolene has been to Rio de Janeiro.",
+      "elapsed_time": 7.778924465179443,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "When did Jolene's parents give her first console?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "when she was 10",
+      "category": 4,
+      "reason": "The state at 3 September 2023 mentions Jolene taught herself video games in childhood with support from her parents, but no event specifies when her parents gave her the first console.",
+      "elapsed_time": 16.30726146697998,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 71,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What do Deborah and Jolene plan to try when they meet in a new cafe?",
+      "question_tokens": 18,
+      "answer": "They plan to try discussing time management and self-care strategies.",
+      "expected_answer": "coffee and fresh pastries",
+      "category": 4,
+      "reason": "Based on the event at 7:39 pm on 8 September 2023, Deborah and Jolene planned a coffee date meeting at a cafe to discuss time management and self-care strategies.",
+      "elapsed_time": 8.652327299118042,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "What project did Jolene finish last week before 23 January, 2023?",
+      "question_tokens": 18,
+      "answer": "A sustainable water purifier for a rural community",
+      "expected_answer": "an electrical engineering project",
+      "category": 4,
+      "reason": "Based on the event at 9:48 am on 4 February 2023, which is last week before 23 January 2023, Jolene completed planning, researching, designing, and building a sustainable water purifier for a rural community.",
+      "elapsed_time": 9.093108177185059,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "When did Jolene buy her pet snake?",
+      "question_tokens": 10,
+      "answer": "Around January 2022 in Paris",
+      "expected_answer": "A year ago",
+      "category": 4,
+      "reason": "Based on the event recorded at 9:49 am on 27 January 2023, Jolene bought her pet snake Seraphim a year ago in Paris.",
+      "elapsed_time": 9.002899646759033,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What project was Jolene working on as of 1 February, 2023?",
+      "question_tokens": 18,
+      "answer": "an engineering robotics project",
+      "expected_answer": "Robotics project",
+      "category": 4,
+      "reason": "Based on the state and event information dated 1 February 2023, Jolene was working on a large robotics project assigned by her engineering professor and was enjoying the creative and problem-solving aspects of it.",
+      "elapsed_time": 12.401299238204956,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "Where did Deborah meet her new neighbor Anna?",
+      "question_tokens": 9,
+      "answer": "Yoga in the park",
+      "expected_answer": "yoga in the park",
+      "category": 4,
+      "reason": "Based on the event at 7:03 pm on 1 February 2023, Deborah met her new neighbor Anna at yoga in the park.",
+      "elapsed_time": 6.674282789230347,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "What activity did Jolene and her partner plan to do together instead of resuming yoga?",
+      "question_tokens": 19,
+      "answer": "They planned a camping trip to connect with nature and practice yoga together.",
+      "expected_answer": "play the console",
+      "category": 4,
+      "reason": "Based on the event at 7:39 pm on 8 September 2023, which specifically mentions a plan by Jolene and her partner involving an activity alternative to yoga.",
+      "elapsed_time": 12.588947534561157,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "What milestone did Jolene achieve recently on 4 February, 2023?",
+      "question_tokens": 17,
+      "answer": "Jolene successfully planned, researched, designed, and built a sustainable water purifier for a rural community.",
+      "expected_answer": "Design and build a sustainable water purifier for a rural community",
+      "category": 4,
+      "reason": "Based on the event recorded at 9:48 am on 4 February 2023, Jolene achieved a major milestone by planning, researching, designing, and building a sustainable water purifier for a rural community in need, which was a significant accomplishment in her engineering career.",
+      "elapsed_time": 8.44071102142334,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What is Jolene's favorite book which she mentioned on 4 February, 2023?",
+      "question_tokens": 20,
+      "answer": "'Avalanche' by Neal Stephenson",
+      "expected_answer": "\"Sapiens\"",
+      "category": 4,
+      "reason": "Based on the event at 9:48 am on 4 February 2023, Jolene read the book 'Avalanche' by Neal Stephenson and the context mentions 'Avalanche' as a source of intellectual stimulation and motivation for her at that time.",
+      "elapsed_time": 8.834617137908936,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What does Deborah bring with her whenever she comes to reflect on her mom?",
+      "question_tokens": 15,
+      "answer": "An amulet from her mother",
+      "expected_answer": "amulet",
+      "category": 4,
+      "reason": "State from 4 February 2023 indicates Deborah brings an amulet from her mother when reflecting, which provides comfort and a sense of closeness.",
+      "elapsed_time": 7.401816368103027,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "What new outlook did Jolene gain after her mini retreat on 9 February, 2023?",
+      "question_tokens": 21,
+      "answer": "Jolene gained a new outlook of increased confidence, pride in her achievements, reflection, motivation, and a commitment to making a positive impact through green technology and community volunteerism.",
+      "expected_answer": "A confidence boost",
+      "category": 4,
+      "reason": "Based on event and state nodes dated 9 February 2023, Jolene's mini retreat led her to a new outlook characterized by increased confidence, pride in her accomplishments, reflection, motivation, and a focus on making a positive impact through green technology and community programs.",
+      "elapsed_time": 11.164914846420288,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What cool stuff did Jolene accomplish at the retreat on 9 February, 2023?",
+      "question_tokens": 20,
+      "answer": "Jolene made significant progress on her engineering project with exciting solutions and completed a reflective mini retreat that boosted her confidence and gave her a new outlook on life.",
+      "expected_answer": "Came up with neat solutions for her engineering project",
+      "category": 4,
+      "reason": "Based on events and states dated 9 February 2023, Jolene made significant progress on her engineering project with neat solutions, had a reflective mini retreat that boosted her confidence, and gained new motivation for community impact through green technology.",
+      "elapsed_time": 9.032692432403564,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What idea did Jolene have to help underprivileged kids learn about STEM subjects on 9 February, 2023?",
+      "question_tokens": 25,
+      "answer": "Jolene had the idea to create a volunteer program where engineers teach STEM subjects to underprivileged kids by partnering with local schools and centers to conduct workshops and invite engineers as guest speakers.",
+      "expected_answer": "A volunteer program where engineers teach STEM to underprivileged kids",
+      "category": 4,
+      "reason": "Based on the event at 9:03 pm on 9 February 2023 where Jolene conceived an idea for a volunteer program involving engineers teaching STEM to underprivileged kids through workshops and guest speakers at local schools and centers.",
+      "elapsed_time": 8.10304594039917,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "How does Jolene plan to involve local engineers in her idea of teaching STEM to underprivileged kids?",
+      "question_tokens": 21,
+      "answer": "Jolene plans to involve local engineers by teaming up with local schools and centers to conduct STEM workshops and inviting engineers as guest speakers.",
+      "expected_answer": "As guest speakers for workshops",
+      "category": 4,
+      "reason": "Based on the event at 9:03 pm on 9 February 2023, Jolene conceived a volunteer program idea involving engineers teaching STEM to underprivileged kids by teaming up with local schools and centers to conduct workshops and inviting engineers as guest speakers.",
+      "elapsed_time": 7.426563739776611,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What gave Deborah peace in the garden she visited?",
+      "question_tokens": 10,
+      "answer": "The roses and dahlias in the garden, symbolizing peace and comfort, gave Deborah peace.",
+      "expected_answer": "Roses and dahlias",
+      "category": 4,
+      "reason": "Based on the context and event information from 22 February 2023, Deborah found peace and comfort in the garden containing roses and dahlias, which are personally significant flowers symbolizing peace and comfort to her.",
+      "elapsed_time": 8.527876615524292,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "Why did Deborah spend time in the garden?",
+      "question_tokens": 9,
+      "answer": "To find peace and comfort during grief and to engage in community-building through her love of plants.",
+      "expected_answer": "to find comfort after losing a friend",
+      "category": 4,
+      "reason": "Based on multiple states and events, Deborah spent time in the garden to find peace and comfort, especially after experiencing grief from losing a friend. The garden, containing roses and dahlias, provides emotional solace, and gardening is also a community-building activity she is passionate about.",
+      "elapsed_time": 8.187493562698364,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "How did Jolene and her partner initially meet?",
+      "question_tokens": 11,
+      "answer": "They initially met in an engineering class in college.",
+      "expected_answer": "In an engineering class in college",
+      "category": 4,
+      "reason": "Based on the event dated 25 February 2023, Jolene and her partner met in an engineering class during their college years, which led to their friendship and later relationship.",
+      "elapsed_time": 10.616336822509766,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "What activity does Deborah incorporate into her daily routine after going for a morning jog in the park?",
+      "question_tokens": 19,
+      "answer": "She incorporates meditation and yoga into her daily routine after going for a morning jog in the park.",
+      "expected_answer": "spending time with loved ones",
+      "category": 4,
+      "reason": "Based on the event at 4:50 pm on 25 February 2023 and related context, Deborah meditates and does yoga after her morning jog in the park.",
+      "elapsed_time": 8.013502359390259,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "According to Jolene, what does exercise help her to feel?",
+      "question_tokens": 14,
+      "answer": "recharged, calm, balanced, and grounded",
+      "expected_answer": "connected to her body",
+      "category": 4,
+      "reason": "Multiple state nodes describe Jolene's experience with yoga and meditation, which she uses as exercise-like practices to recharge, relieve tension, calm her mind, and feel balanced and grounded.",
+      "elapsed_time": 6.065442323684692,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What did Deb share a photo of, which brought a smile to Jolene's face?",
+      "question_tokens": 19,
+      "answer": "A photo of a wonderful sunrise.",
+      "expected_answer": "a yellow coffee cup with a handwritten message",
+      "category": 4,
+      "reason": "Based on the event at 8:31 pm on 6 September 2023, Deb shared a photo of a wonderful sunrise that reminded Jolene of her last beach getaway, which brought a smile to Jolene's face.",
+      "elapsed_time": 6.349165678024292,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 34,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What is one of Jolene's favorite dishes?",
+      "question_tokens": 11,
+      "answer": "Lasagna",
+      "expected_answer": "lasagna",
+      "category": 4,
+      "reason": "Entity nodes identify lasagna and vegan stir-fry as dishes Jolene values; lasagna is described as comfort food and a pick-me-up, indicating it is a favorite.",
+      "elapsed_time": 19.705431938171387,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 29,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "What picture did Jolene share related to feeling overwhelmed?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "a photo of a desk with a notebook and a computer monitor",
+      "category": 4,
+      "reason": "No event or state node or fragment explicitly describes a picture Jolene shared related to feeling overwhelmed.",
+      "elapsed_time": 16.903185606002808,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 46,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "What did Jolene and Deb discuss as a helpful strategy for studying and time management?",
+      "question_tokens": 18,
+      "answer": "They discussed using the Eisenhower Matrix to prioritize tasks by urgency and importance, and the Pomodoro Technique to manage focused work intervals with breaks.",
+      "expected_answer": "breaking tasks into smaller pieces and setting goals, using planners or schedulers",
+      "category": 4,
+      "reason": "Based on the event at 5:35 pm on 22 March 2023 where Deb introduced Jolene to the Eisenhower Matrix for prioritizing tasks, and the information that Jolene uses the Pomodoro Technique to manage work intervals and breaks.",
+      "elapsed_time": 7.9192609786987305,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "What did Jolene ask Deb to help with on 13 March, 2023?",
+      "question_tokens": 19,
+      "answer": "Jolene asked Deb to help with managing her Engineering assignments and to talk about time management.",
+      "expected_answer": "time management",
+      "category": 4,
+      "reason": "Based on the event at 11:22 am on 13 March, 2023, where Jolene expressed difficulty managing her Engineering assignments and asked Deb to talk about time management.",
+      "elapsed_time": 9.522916555404663,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "What method does Deb suggest Jolene to try for organizing tasks based on importance and urgency?",
+      "question_tokens": 19,
+      "answer": "Deb suggests Jolene try the Eisenhower Matrix to organize tasks based on their importance and urgency.",
+      "expected_answer": "The Eisenhower Matrix",
+      "category": 4,
+      "reason": "Based on the event at 5:35 pm on 22 March 2023 where Deb introduced Jolene to the Eisenhower Matrix as a method to prioritize tasks by urgency and importance.",
+      "elapsed_time": 7.849272727966309,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What did Jolene and Anna discuss while watching the sunset by the sea?",
+      "question_tokens": 16,
+      "answer": "They talked about each other and realized they inspire each other.",
+      "expected_answer": "They realized they inspire each other",
+      "category": 4,
+      "reason": "Based on the EVENT at 5:35 pm on 22 March 2023 involving Deb and Anna by the sea, the conversation was about each other and how they inspire one another.",
+      "elapsed_time": 8.308261156082153,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "How does Jolene plan to pursue her dream of learning to surf?",
+      "question_tokens": 15,
+      "answer": "Jolene plans to pursue her dream of learning to surf by gathering information and beginner guides, watching instructional videos, and scheduling lessons. She has arranged with Deborah to try surfing together next month.",
+      "expected_answer": "gathering information, watching videos, getting a beginners' guide",
+      "category": 4,
+      "reason": "Based on event nodes from March and September 2023, Jolene is actively gathering information, watching videos, and has obtained a beginner's guide to surfing. She is looking for time and place to take lessons and has planned with Deborah to try surfing together next month, coordinating their schedules.",
+      "elapsed_time": 8.102078199386597,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "What did Deborah buy to enhance her yoga practice besides the props?",
+      "question_tokens": 13,
+      "answer": "A candle",
+      "expected_answer": "candle",
+      "category": 4,
+      "reason": "Event at 4:03 pm on 28 March 2023 states Deborah bought a candle to improve the atmosphere and enhance her yoga practice, besides the props she bought at the same time.",
+      "elapsed_time": 19.19424843788147,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 25,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What type of music does Deborah find helpful during her yoga practice?",
+      "question_tokens": 13,
+      "answer": "Instrumental music with mellow melodies and rhythms",
+      "expected_answer": "instrumental tracks with mellow melodies and rhythms",
+      "category": 4,
+      "reason": "State nodes at 4:03 pm on 28 March 2023 describe Deb finding instrumental tracks with mellow melodies and rhythms helpful to create a peaceful vibe during yoga.",
+      "elapsed_time": 12.928179025650024,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "Who are the musicians mentioned by Jolene that she enjoys listening to during her yoga practice?",
+      "question_tokens": 19,
+      "answer": "Nils Frahm and Olafur Arnalds",
+      "expected_answer": "Nils Frahm and Olafur Arnalds",
+      "category": 4,
+      "reason": "Based on the state information at 4:03 pm on 28 March 2023, which directly mentions Jolene's music preferences during yoga practice.",
+      "elapsed_time": 11.6500244140625,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "What album does Deborah recommend for meditation and deep relaxation?",
+      "question_tokens": 11,
+      "answer": "Sleep",
+      "expected_answer": "'Sleep'",
+      "category": 4,
+      "reason": "Based on the current state information at 4:03 pm on 28 March 2023, Deb is listening to the album 'Sleep' which she finds great for meditation and deep relaxation.",
+      "elapsed_time": 16.500792264938354,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 26,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "Which show did Deborah go to with a friend on 9 April, 2023?",
+      "question_tokens": 18,
+      "answer": "art show",
+      "expected_answer": "an art show",
+      "category": 4,
+      "reason": "Based on the event at 4:30 pm on 9 April, 2023, Deborah attended an art show with a friend.",
+      "elapsed_time": 16.741525173187256,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 46,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "What does Deborah find comforting about going to art shows?",
+      "question_tokens": 11,
+      "answer": "Art evokes strong emotions and helps Deborah maintain an emotional connection to her deceased mother, providing solace and comfort.",
+      "expected_answer": "It makes her feel like she's still experiencing it with her mom",
+      "category": 4,
+      "reason": "Based on Deborah's ongoing states and events related to her connection with her deceased mother through art, and her experience at the art show, Deborah finds comfort in art as it evokes strong emotions, maintains her emotional connection to her mother, and serves as a source of solace and remembrance.",
+      "elapsed_time": 10.20747184753418,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "How does Jolene describe the time spent with her snakes and partner?",
+      "question_tokens": 15,
+      "answer": "Jolene describes time with her snakes as calming, providing companionship and emotional support, and finds caring for them a way to connect with nature. Time with her partner is described as close and bonding, strengthened by shared activities like yoga, relaxation, and meaningful conversations.",
+      "expected_answer": "Valuable and relaxing",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes describing Jolene's feelings and experiences with her snakes and partner, including emotional support, calmness, companionship, bonding through shared activities like yoga and nature outings.",
+      "elapsed_time": 9.408027648925781,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "What does Jolene enjoy doing with her partner after a long day?",
+      "question_tokens": 15,
+      "answer": "Playing video games",
+      "expected_answer": "Playing video games",
+      "category": 4,
+      "reason": "Multiple recent states and events indicate Jolene and her partner enjoy playing video games together as a relaxing and bonding activity after busy or stressful times.",
+      "elapsed_time": 7.598044157028198,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "What is Jolene currently doing in June 2023?",
+      "question_tokens": 13,
+      "answer": "Jolene is interning at an engineering firm, working hard on her internship and projects, experiencing an intense and overwhelming period but remaining determined to succeed.",
+      "expected_answer": "interning at a well-known engineering firm",
+      "category": 4,
+      "reason": "Used state information from 6 June 2023 and 26 June 2023 indicating Jolene's current activities and mindset in June 2023.",
+      "elapsed_time": 9.343291997909546,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "For how long has Jolene had Seraphim as a pet?",
+      "question_tokens": 15,
+      "answer": "About one year",
+      "expected_answer": "one year",
+      "category": 4,
+      "reason": "Based on the event dated 27 January 2023 stating Jolene bought Seraphim a year ago in Paris, and the ongoing state from 26 June 2023 indicating Seraphim has been with Jolene since last year.",
+      "elapsed_time": 9.058692216873169,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "How does Jolene feel when spending time with Seraphim?",
+      "question_tokens": 14,
+      "answer": "Jolene feels comforted, calm, and emotionally supported when spending time with Seraphim.",
+      "expected_answer": "comforted",
+      "category": 4,
+      "reason": "Based on multiple state and event nodes describing Jolene's interactions with Seraphim, her pet snake, which highlight feelings of comfort, calmness, emotional support, and a calming presence.",
+      "elapsed_time": 10.08666205406189,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "Which new yoga pose did Deborah share a photo of?",
+      "question_tokens": 11,
+      "answer": "Tree Pose",
+      "expected_answer": "tree pose",
+      "category": 4,
+      "reason": "Based on the event at 9:17 am on 26 June 2023 where Deb showed Jolene a photo from her yoga retreat featuring the Tree Pose as a new yoga pose.",
+      "elapsed_time": 18.07499647140503,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 26,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "What group activity did Deborah start with Anna?",
+      "question_tokens": 9,
+      "answer": "A running group",
+      "expected_answer": "running group",
+      "category": 4,
+      "reason": "Based on the event at 7:37 pm on 9 July 2023, Deborah started a running group with Anna where they connect and motivate each other through shared running activities.",
+      "elapsed_time": 7.103500604629517,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "What made being part of the running group easy for Deborah to stay motivated?",
+      "question_tokens": 15,
+      "answer": "Mutual support and encouragement within the running group",
+      "expected_answer": "helping and pushing each other during runs",
+      "category": 4,
+      "reason": "Based on the event and state information from 9 July 2023, Deborah found the running group easy to stay motivated in due to the mutual support and encouragement within the community environment created by shared running activities.",
+      "elapsed_time": 14.435150384902954,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "Why did Jolene decide to get a snake as a pet?",
+      "question_tokens": 14,
+      "answer": "She wanted companionship, emotional support, and a calming presence.",
+      "expected_answer": "fascinated by reptiles and it felt like the perfect pet",
+      "category": 4,
+      "reason": "Based on states and events describing Jolene's emotional connection and comfort derived from her pet snakes, especially Seraphim and Susie, including companionship, calmness, and emotional support.",
+      "elapsed_time": 9.893938779830933,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "What is the favorite game Jolene plays with her partner?",
+      "question_tokens": 13,
+      "answer": "'Detroit' (video game)",
+      "expected_answer": "It takes two",
+      "category": 4,
+      "reason": "Based on multiple EVENT and STATE nodes, Jolene and her partner regularly play console video games together, specifically 'Detroit' and 'Walking Dead' are mentioned as games they play. Gaming is described as their shared favorite leisure activity for relaxation and bonding.",
+      "elapsed_time": 21.64793086051941,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 43,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "What activity does Deborah do with her cats?",
+      "question_tokens": 9,
+      "answer": "She takes her cats out for runs in the park.",
+      "expected_answer": "take them out for a run in the park every morning and evening",
+      "category": 4,
+      "reason": "Based on the event at 7:37 pm on 9 July 2023, Deborah takes her cats out for runs in the park every morning and evening as part of her daily exercise and connection with nature.",
+      "elapsed_time": 6.916531324386597,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "How does Jolene describe the feeling of finding her snake snuggled under the bed after it got out?",
+      "question_tokens": 23,
+      "answer": "She describes it as a feeling of affection, gratitude, and love.",
+      "expected_answer": "It really showed how much she loves her.",
+      "category": 4,
+      "reason": "Based on the event at 7:37 pm on 9 July 2023 where Jolene shared the story of finding her snake snuggled under the bed after it escaped, and the associated emotional state describing her feelings of affection, gratitude, and love for her snake.",
+      "elapsed_time": 10.324589252471924,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "Why does Deborah take her cats out for a run in the park every day?",
+      "question_tokens": 16,
+      "answer": "To maintain peace and clarity through daily exercise and connection with nature.",
+      "expected_answer": "Exercise and nature are important to her",
+      "category": 4,
+      "reason": "Based on the daily routine event and states describing Deborah's values, she takes her cats out for runs in the park every day as part of her exercise and to connect with nature, which she values for peace and clarity.",
+      "elapsed_time": 10.68546438217163,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "How did Jolene come to have her pet, Susie?",
+      "question_tokens": 14,
+      "answer": "Jolene adopted Susie two years ago because she was feeling lonely and wanted companionship.",
+      "expected_answer": "She adopted her two years ago when feeling lonely.",
+      "category": 4,
+      "reason": "Based on the event dated 1 August 2023, Jolene adopted Susie two years ago when she was feeling lonely and wanted companionship.",
+      "elapsed_time": 8.549429655075073,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "What activities have been helping Jolene stay distracted during tough times?",
+      "question_tokens": 14,
+      "answer": "Meditation, yoga, playing video games, spending time with her pet, and support from friends",
+      "expected_answer": "Video games and spending time with her pet, Susie",
+      "category": 4,
+      "reason": "Based on multiple recent and ongoing states and events describing Jolene's coping methods, including meditation, yoga, video games, and support from her pet and friends.",
+      "elapsed_time": 7.838627099990845,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "What kind of yoga routine does Deborah recommend to Jolene?",
+      "question_tokens": 13,
+      "answer": "A gentle flow routine focused on breathing and grounding.",
+      "expected_answer": "A gentle flow routine focused on breathing and grounding",
+      "category": 4,
+      "reason": "Based on the event at 9:26 am on 1 August 2023, Deborah recommended a gentle flow yoga routine focused on breathing and grounding, including a tutorial video.",
+      "elapsed_time": 10.908828735351562,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "What did Jolene design inspired by their love for space and engines?",
+      "question_tokens": 15,
+      "answer": "Notebooks inspired by space and engines, featuring galaxies and circuitry designs.",
+      "expected_answer": "Notebooks",
+      "category": 4,
+      "reason": "Based on the event at 8:50 pm on 12 August 2023, Jolene shared her creative notebooks inspired by space and engines, featuring galaxies and circuitry designs.",
+      "elapsed_time": 8.578370332717896,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "What journal has Jolene been using to help track tasks and stay organized?",
+      "question_tokens": 16,
+      "answer": "bullet journal",
+      "expected_answer": "bullet journal",
+      "category": 4,
+      "reason": "Based on the event at 2:58 pm on 16 August 2023, Jolene started using a bullet journal to track tasks and stay organized.",
+      "elapsed_time": 5.916234970092773,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What game did Jolene recommend for being calming and cute?",
+      "question_tokens": 13,
+      "answer": "The card game about cats involving taking cards from a deck and attacking opponents",
+      "expected_answer": "Animal Crossing: New Horizons",
+      "category": 4,
+      "reason": "Based on EVENT node from 12 September 2023, Deb played a card game about cats involving taking cards from a deck and attacking opponents, which she plans to play with Jolene; this matches the description of a calming and cute game recommended by Jolene.",
+      "elapsed_time": 20.91910219192505,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 151,
+      "question": "What game did Jolene suggest as an awesome open-world game for the Nintendo Switch?",
+      "question_tokens": 18,
+      "answer": "Insufficient information",
+      "expected_answer": "Zelda BOTW",
+      "category": 4,
+      "reason": "No direct mention in the knowledge graph or event fragments of Jolene suggesting any specific open-world game for the Nintendo Switch.",
+      "elapsed_time": 20.85433602333069,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 41,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 152,
+      "question": "What did Deborah and her husband use to play to bond and make memories?",
+      "question_tokens": 15,
+      "answer": "Detective video games",
+      "expected_answer": "video games",
+      "category": 4,
+      "reason": "Based on ongoing states and context involving Deborah and her husband, they play detective video games together as a bonding activity.",
+      "elapsed_time": 9.197136878967285,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 153,
+      "question": "What is special about the bench at the park near Deborah's house?",
+      "question_tokens": 14,
+      "answer": "It is a meaningful spot associated with cherished memories and emotional connection to Deborah's mother.",
+      "expected_answer": "It holds special memories of conversations with her mom",
+      "category": 4,
+      "reason": "Based on state and event information describing the special bench in the park near Deborah's house as a meaningful spot full of cherished memories and emotional connection with her mother.",
+      "elapsed_time": 8.200503826141357,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 154,
+      "question": "What did Deborah and her mom chat about at their special bench in the park?",
+      "question_tokens": 16,
+      "answer": "They chatted about cherished memories and shared emotional connections.",
+      "expected_answer": "dreams and life",
+      "category": 4,
+      "reason": "Based on the event at 9:11 am on 21 August 2023, Deborah visited a special bench associated with her mother, where she and her mother used to chat. The bench is described as a meaningful spot tied to cherished memories and emotional connection.",
+      "elapsed_time": 10.965199708938599,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 155,
+      "question": "What feeling does Deborah get when she thinks about the time spent with her mom at their special spot?",
+      "question_tokens": 20,
+      "answer": "comfort and peace",
+      "expected_answer": "peace and gratitude",
+      "category": 4,
+      "reason": "Based on multiple states and events describing Deborah's visits to the special bench and her mother's old house, she experiences comfort, peace, fond memories, and emotional connection when thinking about time spent with her mom at their special spot.",
+      "elapsed_time": 14.781491994857788,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 156,
+      "question": "What habits does Jolene practice to feel balanced?",
+      "question_tokens": 11,
+      "answer": "Yoga and meditation",
+      "expected_answer": "yoga, meditation, walks, and mindfulness",
+      "category": 4,
+      "reason": "Multiple recent and ongoing state and event nodes consistently show Jolene practicing yoga and meditation to maintain balance, calm, and grounding.",
+      "elapsed_time": 9.274300813674927,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 157,
+      "question": "Which yoga pose is Jolene a fan of for rest and calmness?",
+      "question_tokens": 16,
+      "answer": "Savasana",
+      "expected_answer": "savasana (the corpse pose)",
+      "category": 4,
+      "reason": "Entity node for Savasana describes it as a calming, restorative yoga pose valued for relaxation; Jolene values yoga for calmness and relaxation according to multiple state and event nodes.",
+      "elapsed_time": 18.298693656921387,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 158,
+      "question": "How long has Jolene been doing yoga?",
+      "question_tokens": 10,
+      "answer": "About 3 years",
+      "expected_answer": "3 years",
+      "category": 4,
+      "reason": "Multiple state nodes from 2023 indicate Jolene has been practicing yoga for about 3 years, consistently referenced in updates from June and August 2023.",
+      "elapsed_time": 9.24013900756836,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 159,
+      "question": "What did Jolene participate in recently that provided her with a rewarding experience?",
+      "question_tokens": 16,
+      "answer": "Presenting at a virtual conference",
+      "expected_answer": "presenting at a virtual conference",
+      "category": 4,
+      "reason": "Based on recent EVENT nodes, Jolene presented at a virtual conference recently and described a big breakthrough with her project as exciting and rewarding.",
+      "elapsed_time": 9.336795806884766,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 160,
+      "question": "How did Jolene feel after receiving positive feedback at the virtual conference?",
+      "question_tokens": 15,
+      "answer": "thrilled and rewarded",
+      "expected_answer": "thrilled and rewarded",
+      "category": 4,
+      "reason": "Based on the state recorded at 9:34 am on 24 August 2023, shortly after Jolene's virtual conference presentation where she received positive feedback.",
+      "elapsed_time": 9.323823690414429,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 161,
+      "question": "What kind of event did Jolene present at recently?",
+      "question_tokens": 12,
+      "answer": "virtual conference",
+      "expected_answer": "virtual conference",
+      "category": 4,
+      "reason": "Based on the event at 9:34 am on 24 August 2023, Jolene presented at a virtual conference recently and received positive feedback.",
+      "elapsed_time": 8.355666875839233,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 162,
+      "question": "What did Jolene's mom stress the value of, which she wants to keep in mind for her engineering projects?",
+      "question_tokens": 24,
+      "answer": "Perseverance and resilience",
+      "expected_answer": "Helping others",
+      "category": 4,
+      "reason": "Context information states Jolene values perseverance and resilience taught by her mother and partner's father, which she aims to incorporate into her engineering projects.",
+      "elapsed_time": 7.672526597976685,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 163,
+      "question": "What type of projects is Jolene interested in getting involved in the future?",
+      "question_tokens": 16,
+      "answer": "Renewable energy (solar) and clean water supply projects focused on sustainability and community support",
+      "expected_answer": "Sustainable initiatives and developing innovative solutions for environmental issues",
+      "category": 4,
+      "reason": "Based on the context from 26 August 2023 and related states, Jolene is interested in renewable energy projects focused on solar energy and clean water supply projects to help communities and promote sustainability.",
+      "elapsed_time": 8.09975004196167,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 164,
+      "question": "How did Deborah get Luna, one of her cats?",
+      "question_tokens": 11,
+      "answer": "Deborah adopted Luna from a shelter.",
+      "expected_answer": "From the shelter",
+      "category": 4,
+      "reason": "Entity node for Luna states she was adopted from a shelter by Deborah.",
+      "elapsed_time": 6.154774188995361,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 165,
+      "question": "How old is Max?",
+      "question_tokens": 5,
+      "answer": "Approximately 8 years old",
+      "expected_answer": "8 years old",
+      "category": 4,
+      "reason": "Entity node for Max states he is approximately 8 years old, confirmed by the latest state information from 26 August 2023.",
+      "elapsed_time": 11.778679847717285,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 166,
+      "question": "What type of classes did Jolene and her partner check out during their trip to Rio de Janeiro on 30 August, 2023?",
+      "question_tokens": 29,
+      "answer": "Yoga classes",
+      "expected_answer": "Yoga classes",
+      "category": 4,
+      "reason": "Based on the event at 11:46 am on 30 August 2023, Jolene and her partner attended yoga classes during their trip to Rio de Janeiro.",
+      "elapsed_time": 7.694263458251953,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 167,
+      "question": "What type of place does Jolene visit to meditate?",
+      "question_tokens": 13,
+      "answer": "A meditation retreat in a tranquil natural setting, such as near a lake or in Phuket.",
+      "expected_answer": "A tranquil spot by a pond",
+      "category": 4,
+      "reason": "Based on multiple event nodes describing Jolene attending meditation retreats and courses, specifically at a meditation retreat in Phuket and a retreat near a lake, both characterized by tranquility and natural surroundings.",
+      "elapsed_time": 12.786288738250732,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 168,
+      "question": "What was the new plant Jolene got used as a reminder for on 30 August, 2023?",
+      "question_tokens": 23,
+      "answer": "A reminder for meditation to relieve stress and gain clarity",
+      "expected_answer": "To nurture herself and embrace fresh starts",
+      "category": 4,
+      "reason": "Based on the state at 11:46 am on 30 August 2023, Jolene regularly meditates at a nearby tranquil spot which helps her relieve stress and gain clarity, acting like a mental restart. The new plant she got was used as a reminder for this meditation practice.",
+      "elapsed_time": 17.323582887649536,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 89,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 169,
+      "question": "Why did Jolene get the new plant on 30 August, 2023?",
+      "question_tokens": 18,
+      "answer": "Insufficient information",
+      "expected_answer": "As a reminder to nurture herself and embrace fresh starts",
+      "category": 4,
+      "reason": "No event or state information directly explains why Jolene got a new plant on 30 August 2023.",
+      "elapsed_time": 24.135294675827026,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 34,
+        "expanded_nodes": 70,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 170,
+      "question": "What has Jolene been focusing on lately besides studying?",
+      "question_tokens": 12,
+      "answer": "Her relationship, yoga and meditation, and relaxing trips to the beach",
+      "expected_answer": "relationship with her partner",
+      "category": 4,
+      "reason": "Recent STATE and EVENT nodes from September 2023 and August 2023 indicate Jolene is focusing on her relationship, self-care practices like yoga and meditation, and taking little trips to the beach alongside her studies.",
+      "elapsed_time": 7.955907344818115,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 171,
+      "question": "How did Deborah's mom support her yoga practice when she first started?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "attended classes with her",
+      "category": 4,
+      "reason": "No direct event or detail in the knowledge graph or fragments describes how Deborah's mom supported her yoga practice when Deborah first started.",
+      "elapsed_time": 20.50365948677063,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 55,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 172,
+      "question": "What was the video game console that Jolene's parents got her at age 10?",
+      "question_tokens": 19,
+      "answer": "Insufficient information",
+      "expected_answer": "nintendo game console",
+      "category": 4,
+      "reason": "No information in the knowledge graph or event fragments specifies the video game console Jolene's parents got her at age 10.",
+      "elapsed_time": 21.078271627426147,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 173,
+      "question": "What was one of Jolene's favorite games to play with her mom on the nintendo wii game system?",
+      "question_tokens": 24,
+      "answer": "It Takes Two",
+      "expected_answer": "Monster Hunter: World",
+      "category": 4,
+      "reason": "The knowledge graph identifies 'It Takes Two' as a cooperative team-strategy video game promoting bonding and shared achievement, linked to Jolene's family context and gaming activities. This matches the concept of a favorite game played with her mom on the Nintendo Wii system.",
+      "elapsed_time": 9.701610803604126,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 174,
+      "question": "What course did Jolene sign up for on 6 September 2023?",
+      "question_tokens": 17,
+      "answer": "Meditation course at a retreat near a lake",
+      "expected_answer": "meditation",
+      "category": 4,
+      "reason": "Based on the event recorded at 8:31 pm on 6 September 2023, Jolene signed up for a meditation course at a retreat near a lake.",
+      "elapsed_time": 6.738467693328857,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 175,
+      "question": "Why did Jolene have to reschedule their meeting with Deborah on September 8, 2023?",
+      "question_tokens": 22,
+      "answer": "Jolene did not have to reschedule; the meeting was rescheduled to Friday at 5 pm because Deborah had prior plans.",
+      "expected_answer": "Jolene already had plans",
+      "category": 4,
+      "reason": "Based on the event on 8 September 2023, the meeting was rescheduled due to Deb's prior plans, not Jolene's circumstances.",
+      "elapsed_time": 7.473062753677368,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 176,
+      "question": "Where did Jolene and her partner travel for a few weeks in September 2023?",
+      "question_tokens": 19,
+      "answer": "a meditation retreat in Phuket",
+      "expected_answer": "Phuket",
+      "category": 4,
+      "reason": "Based on the event at 2:18 pm on 12 September 2023, Jolene and her partner traveled to a meditation retreat in Phuket for a few weeks.",
+      "elapsed_time": 7.0007758140563965,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 177,
+      "question": "What was the main focus of the session that stood out to Jolene during the retreat?",
+      "question_tokens": 19,
+      "answer": "Releasing expectations and judgments and savoring the present moment.",
+      "expected_answer": "releasing expectations and judgments and savoring the present",
+      "category": 4,
+      "reason": "Based on the event at 2:18 pm on 12 September 2023 during the meditation retreat in Phuket where Jolene attended a session focused on releasing expectations and judgments and savoring the present moment.",
+      "elapsed_time": 7.502352237701416,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 178,
+      "question": "How did Jolene feel about her progress in practicing mindfulness and gratitude?",
+      "question_tokens": 15,
+      "answer": "Very positive; Jolene feels joy, happiness, confidence, and appreciation for small moments as a result of her mindfulness and gratitude practice.",
+      "expected_answer": "experiencing a new level of joy and happiness",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes from August and September 2023 describing Jolene's mindfulness and gratitude practice, including her meditation retreat and reflections.",
+      "elapsed_time": 7.672169208526611,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 179,
+      "question": "What positive change did Jolene experience during the retreat?",
+      "question_tokens": 12,
+      "answer": "She gained a new outlook on life, boosted confidence, and experienced increased joy and happiness.",
+      "expected_answer": "finding inner peace",
+      "category": 4,
+      "reason": "Based on events and states describing Jolene's meditation retreat experiences and reflections, including confidence boost, new outlook, joy, and progress on engineering projects during the retreat.",
+      "elapsed_time": 8.832024574279785,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 180,
+      "question": "What did Jolene recently play that she described to Deb?",
+      "question_tokens": 13,
+      "answer": "Battlefield 1",
+      "expected_answer": "a card game about cats",
+      "category": 4,
+      "reason": "Based on the event at 9:11 am on 21 August 2023, Jolene received a new game for the console, Battlefield 1, last week and shared this update with Deb.",
+      "elapsed_time": 16.162770748138428,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 181,
+      "question": "What did Deborah do with their mom's old friends?",
+      "question_tokens": 11,
+      "answer": "Deborah reconnected with her mom's old friends to reminisce and look through photos, sharing memories and emotional moments.",
+      "expected_answer": "reminisced and looked through photos",
+      "category": 4,
+      "reason": "Based on event_23 (fragment_23) where the user and mom's old friends reminisced and looked through photos of the mom, sharing memories and emotional moments.",
+      "elapsed_time": 11.799047946929932,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 182,
+      "question": "Where did Deborah get married?",
+      "question_tokens": 6,
+      "answer": "Insufficient information",
+      "expected_answer": "on the beach",
+      "category": 4,
+      "reason": "No event or entity node specifies the location where Deborah got married; available information only covers family homes, memories, and other activities.",
+      "elapsed_time": 22.328290462493896,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 50,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 183,
+      "question": "What does yoga on the beach provide for Deborah?",
+      "question_tokens": 10,
+      "answer": "Peace, relaxation, emotional healing, and reflection",
+      "expected_answer": "a peaceful atmosphere",
+      "category": 4,
+      "reason": "Multiple state and context nodes describe Deborah practicing yoga on the beach near her home, highlighting it as a peaceful, relaxing, and reflective environment that provides emotional healing, grounding, and connection to nature.",
+      "elapsed_time": 10.208272218704224,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 184,
+      "question": "How does Jolene describe their home room?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "little haven for peace and rest",
+      "category": 4,
+      "reason": "No direct information or description about Jolene's home room is found in the entities, events, states, or conversation fragments.",
+      "elapsed_time": 19.61542272567749,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 58,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 185,
+      "question": "What new activity did Deborah and her neighbor organize for the community on 16 September, 2023?",
+      "question_tokens": 21,
+      "answer": "They organized a free gardening class for the community.",
+      "expected_answer": "Free gardening class",
+      "category": 4,
+      "reason": "Based on the event recorded at 1:24 pm on 17 September 2023, Deborah and her neighbor organized a free gardening class for the community.",
+      "elapsed_time": 7.967298984527588,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 186,
+      "question": "What was Deborah's mom passionate about?",
+      "question_tokens": 8,
+      "answer": "Reading, travel, and flowers",
+      "expected_answer": "Cooking",
+      "category": 4,
+      "reason": "Entity node for Deborah's mom and contextual information mention her love of reading, travel, and flowers.",
+      "elapsed_time": 8.701875925064087,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 187,
+      "question": "What food did Deborah's mom make for her on birthdays?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "Pineapple cakes",
+      "category": 4,
+      "reason": "No direct information in the knowledge graph or event fragments about what food Deborah's mom made for her on birthdays.",
+      "elapsed_time": 17.887778282165527,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 34,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 188,
+      "question": "What kind of cookies did Jolene used to bake with someone close to her?",
+      "question_tokens": 17,
+      "answer": "Insufficient information",
+      "expected_answer": "Chocolate chip cookies",
+      "category": 4,
+      "reason": "No direct information in the knowledge graph or event fragments about the specific kind of cookies Jolene used to bake with someone close to her.",
+      "elapsed_time": 20.734985828399658,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 75,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 189,
+      "question": "What outdoor activity did Jolene suggest doing together with Deborah?",
+      "question_tokens": 13,
+      "answer": "Surfing",
+      "expected_answer": "Surfing",
+      "category": 4,
+      "reason": "Based on the event at 1:24 pm on 17 September 2023 where Deborah and Jolene planned to try surfing together next month.",
+      "elapsed_time": 18.991419315338135,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 46,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 190,
+      "question": "What activity did Deborah enjoy at the music festival with their pals on September 20, 2023?",
+      "question_tokens": 21,
+      "answer": "Dancing and enjoying the music with friends",
+      "expected_answer": "Dancing and bopping around",
+      "category": 4,
+      "reason": "Based on the event at 10:17 am on 20 September 2023, Deborah attended a music festival with friends, enjoying the music, dancing, and feeling a sense of freedom and emotional connection through music.",
+      "elapsed_time": 7.427576780319214,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 191,
+      "question": "What did Deborah find freeing at the music festival?",
+      "question_tokens": 10,
+      "answer": "Dancing and expressing herself freely through music.",
+      "expected_answer": "Dancing and bopping around",
+      "category": 4,
+      "reason": "Based on the event at the music festival described in fragment_24, Deborah found dancing and moving freely to the music freeing, which brought emotional connection and a sense of freedom.",
+      "elapsed_time": 7.103214263916016,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1813368,
+      "completion_tokens": 56089,
+      "total_tokens": 1869457,
+      "calls": 693,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1735087,
+          "completion_tokens": 54890,
+          "total_tokens": 1789977,
+          "calls": 502
+        },
+        "None": {
+          "prompt_tokens": 78281,
+          "completion_tokens": 1199,
+          "total_tokens": 79480,
+          "calls": 191
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 191,
+    "correct_count": 135,
+    "accuracy": 0.7033898305084746,
+    "category_stats": {
+      "2": {
+        "total": 42,
+        "correct": 31
+      },
+      "1": {
+        "total": 21,
+        "correct": 14
+      },
+      "3": {
+        "total": 10,
+        "correct": 7
+      },
+      "4": {
+        "total": 118,
+        "correct": 83
+      }
+    }
+  }
+}

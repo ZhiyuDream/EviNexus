@@ -1,0 +1,3331 @@
+{
+  "conversation_idx": 8,
+  "namespace": "locomo_conv_8",
+  "model": "gpt-4.1-mini",
+  "total_questions": 156,
+  "total_time": 1635.2271709442139,
+  "total_wall_time": 99.09722352027893,
+  "results": [
+    {
+      "index": 1,
+      "question": "What kind of car does Evan drive?",
+      "question_tokens": 8,
+      "answer": "Prius",
+      "expected_answer": "Prius",
+      "category": 1,
+      "reason": "ENTITY nodes identify Evan's car as a Prius; multiple EVENT and STATE nodes confirm Evan drives a Prius for family and outdoor activities.",
+      "elapsed_time": 25.426786422729492,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 20,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "What kinds of things did Evan have broken?",
+      "question_tokens": 9,
+      "answer": "Evan broke down his old Prius, messed up his knee playing basketball, and had a minor accident that dampened the mood around his marriage news.",
+      "expected_answer": "His old Prius and his new Prius.",
+      "category": 1,
+      "reason": "Information from multiple event and state nodes describing incidents involving Evan and his possessions or body parts.",
+      "elapsed_time": 11.868361473083496,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "Where has Evan been on roadtrips with his family?",
+      "question_tokens": 12,
+      "answer": "The Rockies, Jasper (Icefields Parkway), Banff, and various locations in Canada.",
+      "expected_answer": "Rockies, Jasper",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing Evan's family road trips, including trips to the Rockies, Jasper via Icefields Parkway, Banff, and general trips in Canada with his family.",
+      "elapsed_time": 12.111354112625122,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "How many Prius has Evan owned?",
+      "question_tokens": 8,
+      "answer": "Two",
+      "expected_answer": "two",
+      "category": 1,
+      "reason": "Events and context show Evan replaced an old Prius with a new one recently, indicating ownership of two Priuses.",
+      "elapsed_time": 21.26227879524231,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 29,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "Which hobby did Sam take up in May 2023?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "painting",
+      "category": 2,
+      "reason": "STATE and EVENT nodes from May 2023 show Sam was motivated to try new hobbies but had not started painting or any other hobby yet.",
+      "elapsed_time": 21.258009433746338,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 50,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "Which country was Evan visiting in May 2023?",
+      "question_tokens": 11,
+      "answer": "Canada",
+      "expected_answer": "Canada",
+      "category": 3,
+      "reason": "Based on event nodes describing Evan's activities in May 2023, he took a family road trip to Jasper and the Rockies, locations in Canada.",
+      "elapsed_time": 25.204643487930298,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 24,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "How many roadtrips did Evan take in May 2023?",
+      "question_tokens": 14,
+      "answer": "Three road trips",
+      "expected_answer": "two",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes dated in May 2023, Evan took three road trips: one on the weekend of 13-14 May to Jasper via Icefields Parkway, one the week before 18 May to the Rockies with family, and a relaxing road trip with family during the same weekend of 13-14 May.",
+      "elapsed_time": 11.850715637207031,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "What new hobbies did Sam consider trying?",
+      "question_tokens": 8,
+      "answer": "Painting, weightlifting, kayaking, running, cooking classes, and hiking.",
+      "expected_answer": "Painting, kayaking, hiking, cooking, running",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes describing Sam's interests and activities, including explicit mentions of painting, weightlifting, kayaking, running, cooking classes, and hiking as new hobbies he is considering or trying.",
+      "elapsed_time": 16.26396918296814,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "What hobby did Evan start practicing a few years ago that he enjoys?",
+      "question_tokens": 14,
+      "answer": "Watercolor painting",
+      "expected_answer": "Watercolor painting",
+      "category": 1,
+      "reason": "Based on multiple states and events since around May 2020, Evan started practicing watercolor painting a few years ago, enjoys it as a relaxing hobby, and recently began painting classes which he enjoys.",
+      "elapsed_time": 10.893854856491089,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "When did Evan go to Jasper with his family?",
+      "question_tokens": 10,
+      "answer": "The weekend of 13-14 May 2023",
+      "expected_answer": "weekend before May 24, 2023",
+      "category": 2,
+      "reason": "Based on the event dated the weekend of 13-14 May 2023, Evan took his family on a road trip to Jasper.",
+      "elapsed_time": 12.191896200180054,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "Which type of vacation would Evan prefer with his family, walking tours in metropolitan cities or camping trip in the outdoors?",
+      "question_tokens": 23,
+      "answer": "Camping trip in the outdoors",
+      "expected_answer": "camping trip in the outdoors",
+      "category": 3,
+      "reason": "Based on multiple events and states showing Evan's preference for outdoor activities with family, including hiking trips in the Rockies, camping trips with peaceful nature experiences, and a strong value placed on nature and outdoor bonding.",
+      "elapsed_time": 14.008386135101318,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "What health issue did Sam face that motivated him to change his lifestyle?",
+      "question_tokens": 14,
+      "answer": "Weight-related health risk",
+      "expected_answer": "Weight problem",
+      "category": 1,
+      "reason": "Based on the event on 2 October 2023 where Sam's doctor informed him that his weight is a serious health risk, which motivated him to make lifestyle changes.",
+      "elapsed_time": 12.478280544281006,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "When did Sam first go to the doctor and find out he had a weight problem?",
+      "question_tokens": 17,
+      "answer": "The Monday before 8 October 2023",
+      "expected_answer": "A few days before May 24, 2023.",
+      "category": 2,
+      "reason": "Based on the event dated Monday prior to 8 October 2023, Sam went for a medical check-up where the doctor informed him about his serious weight health risk.",
+      "elapsed_time": 12.233142375946045,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "When did Evan have his sudden heart palpitation incident that really shocked him up?",
+      "question_tokens": 16,
+      "answer": "The week before 6 June 2023",
+      "expected_answer": "first week of June 2023",
+      "category": 2,
+      "reason": "Based on the event node dated the week before 6 June 2023, Evan experienced a sudden heart palpitation incident then, described as a serious wake-up call about his lifestyle.",
+      "elapsed_time": 12.648122310638428,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "What is Evan's favorite food?",
+      "question_tokens": 7,
+      "answer": "Ginger snaps",
+      "expected_answer": "Ginger snaps",
+      "category": 1,
+      "reason": "Evan is noted to like ginger snaps and is currently limiting himself to two ginger snaps a day as part of a new diet, indicating a preference for them.",
+      "elapsed_time": 11.060559272766113,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "What kind of unhealthy snacks does Sam enjoy eating?",
+      "question_tokens": 10,
+      "answer": "Soda, candy, and occasionally ginger snaps.",
+      "expected_answer": "soda, candy",
+      "category": 1,
+      "reason": "State nodes from June 2023 and ongoing sessions indicate Sam enjoys soda and candy as unhealthy snacks, with occasional treats like ginger snaps mentioned in related patterns.",
+      "elapsed_time": 13.651762962341309,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "What recurring issue frustrates Sam at the grocery store?",
+      "question_tokens": 11,
+      "answer": "Broken or malfunctioning self-checkout machines",
+      "expected_answer": "Malfunctioning self-checkout machines.",
+      "category": 1,
+      "reason": "Events from 6 June 2023 and December 2023 describe Sam's repeated frustration with self-checkout machines at the grocery store.",
+      "elapsed_time": 13.181745529174805,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "When did Sam's friends mock him for being overweight?",
+      "question_tokens": 11,
+      "answer": "Mid-July 2023, specifically the Friday before 21 July 2023",
+      "expected_answer": "Friday before 27 July 2023",
+      "category": 2,
+      "reason": "Based on the event dated 21 July 2023, Sam disclosed that his friends mocked his weight last Friday, which motivated him to make changes.",
+      "elapsed_time": 12.496440887451172,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "What kind of healthy food suggestions has Evan given to Sam?",
+      "question_tokens": 12,
+      "answer": "Evan has suggested healthy snack alternatives such as flavored seltzer water, air-popped popcorn, fruit, and energy balls. He also plans to send Sam recipes for healthy snacks including cookies and energy balls. Additionally, Evan encourages small steps toward healthier habits and shares advice to cut down on sugary snacks and eat more vegetables and fruit.",
+      "expected_answer": "flavored seltzer water, dark chocolate with high cocoa content, air-popped popcorn and fruit, veggies, healthy sandwich snacks, energy balls, grilled chicken salad with avocado",
+      "category": 1,
+      "reason": "Based on multiple event and context nodes describing Evan's advice and actions, including specific healthy snack suggestions and encouragement shared with Sam.",
+      "elapsed_time": 10.727997779846191,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "Considering their conversations and personal growth, what advice might Evan and Sam give to someone facing a major life transition or challenge?",
+      "question_tokens": 24,
+      "answer": "Take small steps without fearing the process, focus on progress over perfection, rely on strength and resilience, seek support from loved ones, and find peace in nature and shared activities.",
+      "expected_answer": "Evan and Sam would likely advise embracing small, consistent changes​​, finding stress-relieving activities like hiking​​, painting, and road trips​​, and the importance of friendship and support in navigating challenges​​.",
+      "category": 3,
+      "reason": "Based on multiple states and contexts describing Evan and Sam's mutual support, motivational quotes they value, and their shared emphasis on small steps, resilience, and family support during health and life challenges.",
+      "elapsed_time": 12.288924217224121,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "In light of the health and dietary changes discussed, what would be an appropriate gift for both Evan and Sam to encourage their healthy lifestyles?",
+      "question_tokens": 27,
+      "answer": "Healthy snack ingredients or recipes, flavored seltzer water, gym membership cards, or gear for hiking and kayaking",
+      "expected_answer": "a cookbook with healthy recipes or a subscription to a healthy meal delivery service.",
+      "category": 3,
+      "reason": "Based on their shared health goals, dietary changes, preference for healthy snacks like flavored seltzer water, and enjoyment of outdoor activities such as hiking and kayaking, gifts that support these habits are appropriate.",
+      "elapsed_time": 10.287675857543945,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "How does Evan describe the woman and his feelings for her that he met in Canada?",
+      "question_tokens": 17,
+      "answer": "Evan describes the woman as awesome, inspiring, and energizing, expressing strong positive feelings including love at first sight and fun, energizing moments with her.",
+      "expected_answer": "He says she's cool, incredible, like something out of a movie, and that he feels alive around her. Every moment with her is fun and energetic, also Evan feels really lucky to have someone who gets him.",
+      "category": 1,
+      "reason": "Based on events and states around August and December 2023 involving Evan and the Canadian woman he met in Canada, including descriptions of his feelings and their relationship progression.",
+      "elapsed_time": 9.486657619476318,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "When Evan did meet his future wife?",
+      "question_tokens": 8,
+      "answer": "The week before 7 August 2023",
+      "expected_answer": "week before August 7, 2023.",
+      "category": 2,
+      "reason": "Based on the event from the week before 7 August 2023, Evan met the Canadian woman who later became his wife.",
+      "elapsed_time": 12.864474296569824,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "When did Sam start working out at the gym?",
+      "question_tokens": 10,
+      "answer": "29 July 2023",
+      "expected_answer": "July 28, 2023",
+      "category": 2,
+      "reason": "Based on event information, Sam planned to start going to the gym and exercising regularly starting 29 July 2023 (the day after 28 July 2023 event).",
+      "elapsed_time": 8.353659868240356,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "What significant event happened in Sam's life towards the end of summer 2023?",
+      "question_tokens": 17,
+      "answer": "Sam experienced significant health concerns and stress that prompted him to start focusing on self-care and adopting healthier habits.",
+      "expected_answer": "He fell in love with a Canadian woman",
+      "category": 2,
+      "reason": "Based on timeline events around late summer 2023, specifically the weeks before and after mid-August 2023, Sam was dealing with health challenges and stress, which motivated him to focus on self-care and healthier lifestyle choices.",
+      "elapsed_time": 12.623801231384277,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "Which year did Evan start taking care of his health seriously?",
+      "question_tokens": 12,
+      "answer": "2021",
+      "expected_answer": "2021",
+      "category": 2,
+      "reason": "Based on the event dated 25 October 2021 and the state since around August 2021, Evan started seriously changing his diet and walking regularly about two years ago.",
+      "elapsed_time": 23.500502586364746,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 49,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "What motivates Evan to take care of his health?",
+      "question_tokens": 11,
+      "answer": "His family, recent health scares, and motivational reminders such as health tracking and encouraging quotes.",
+      "expected_answer": "family, fitness tracker, thirst for adventure on interesting hikes",
+      "category": 1,
+      "reason": "Based on multiple current states and events, Evan is motivated by his family who bring him joy and support, recent health scares that act as wake-up calls, and motivational reminders like health tracking tools and encouraging quotes.",
+      "elapsed_time": 8.044128179550171,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "What electronic device could Evan gift Sam to help him keep up with his fitness goals?",
+      "question_tokens": 17,
+      "answer": "A health tracking device",
+      "expected_answer": "fitness tracker",
+      "category": 3,
+      "reason": "Evan uses a health tracking tool to monitor progress and motivate fitness, and he supports Sam's fitness efforts with advice and motivation; gifting a similar electronic device would help Sam keep up with his goals.",
+      "elapsed_time": 8.458845853805542,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "What kind of writing does Sam do to relax and cope with his health issues?",
+      "question_tokens": 16,
+      "answer": "Journaling and creative writing",
+      "expected_answer": "journalling, creative writing",
+      "category": 1,
+      "reason": "Based on STATE information from 6 October 2023 and ENTITY data about Sam's creative expression, Sam uses writing, including journaling and creative writing, as a therapeutic method to relax and cope with his health issues.",
+      "elapsed_time": 10.399889469146729,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "Who did Evan meet on his trip to Canada, and who did he come back from Canada with?",
+      "question_tokens": 20,
+      "answer": "Evan met an awesome Canadian woman on his trip to Canada and came back from Canada with his new significant other (partner).",
+      "expected_answer": "Evan met the woman he fell in love with and returned with her.",
+      "category": 1,
+      "reason": "Based on event data showing Evan met a Canadian woman on his trip to Canada last week and returned from Canada recently with his new significant other (partner).",
+      "elapsed_time": 10.56283688545227,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "When Evan get back from a vacation with his SO?",
+      "question_tokens": 11,
+      "answer": "Shortly before 13 August 2023",
+      "expected_answer": "August 13, 2023",
+      "category": 2,
+      "reason": "Based on the event dated recently before 13 August 2023, Evan returned from a vacation in Canada with his significant other.",
+      "elapsed_time": 10.80006217956543,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "How might Evan and Sam's experiences with health and lifestyle changes influence their approach to stress and challenges?",
+      "question_tokens": 20,
+      "answer": "They approach stress and challenges with mutual support, motivation, and resilience, using small progressive steps, outdoor activities, and positive mindset to cope and stay encouraged.",
+      "expected_answer": "Their experiences likely lead them to view challenges as opportunities for growth and change. They both have embraced healthier lifestyles, indicating a proactive approach to managing stress and challenges.",
+      "category": 3,
+      "reason": "Based on multiple states and contexts showing Evan and Sam's mutual support in health and lifestyle changes, their use of motivational quotes, outdoor activities like hiking and kayaking for stress relief, and Evan's focus on resilience and progress over perfection.",
+      "elapsed_time": 9.42408275604248,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "What recurring frustration does Evan experience?",
+      "question_tokens": 7,
+      "answer": "Frequently losing his keys",
+      "expected_answer": "Evan consistently misplaces his keys every week.",
+      "category": 1,
+      "reason": "Recurring weekly state notes indicate Evan frequently loses his keys, describing it as a weekly ritual.",
+      "elapsed_time": 9.6109619140625,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "What is the recurring dream that Sam keeps having?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "he's flying over a cityscape.",
+      "category": 1,
+      "reason": "No EVENT or STATE nodes or fragments mention any recurring dream Sam keeps having; only a single dream about soaring over skyscrapers is noted.",
+      "elapsed_time": 16.68122148513794,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 45,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "What accidents has Evan's son faced lately?",
+      "question_tokens": 9,
+      "answer": "Evan's son recently had two accidents: a soccer injury to his ankle in August and a rough bike fall last Tuesday; he is currently recovering and doing better.",
+      "expected_answer": "injured at a soccer game, fell off his bike",
+      "category": 1,
+      "reason": "Based on event nodes describing recent incidents involving Evan's son, specifically the bike accident last Tuesday and the soccer accident in August affecting his ankle, with current recovery status noted.",
+      "elapsed_time": 12.599142789840698,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "When was Evan's son injured at soccer?",
+      "question_tokens": 9,
+      "answer": "12 August 2023",
+      "expected_answer": "Saturday before August 15, 2023.",
+      "category": 2,
+      "reason": "Based on event information specifying the exact incident involving Evan's son at soccer, the injury occurred on 12 August 2023, described as 'last Saturday' relative to the 15 August 2023 session.",
+      "elapsed_time": 7.744578838348389,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "What kind of foods or recipes has Sam recommended to Evan?",
+      "question_tokens": 12,
+      "answer": "Sam has recommended a flavorful grilled chicken and veggie stir-fry with homemade sauce to Evan.",
+      "expected_answer": "grilled vegetables, grilled chicken and veggie stir-fry, poutine",
+      "category": 1,
+      "reason": "Based on multiple event nodes where Sam shared a healthy grilled chicken and veggie stir-fry recipe with Evan, and Evan planned to send Sam recipes for healthy snacks like cookies and energy balls, plus earlier recommendations of healthy snack alternatives.",
+      "elapsed_time": 10.80264687538147,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "What kind of healthy meals did Sam start eating after getting a health scare?",
+      "question_tokens": 15,
+      "answer": "Sam started eating more nutritious meals learned through cooking classes and incorporated healthy snacks such as energy balls and flavored seltzer water after his health scare.",
+      "expected_answer": "salad, grilled salmon and vegetables, grilled chicken and veggie stir-fry, Beef Merlot, fruit bowl, smoothie bowl",
+      "category": 1,
+      "reason": "Based on the event from the weekend of 7-8 October 2023 when Sam had a health scare (gastritis) leading him to adopt a more nutritious diet, plus ongoing states and contexts showing he started cooking classes and incorporated healthy snacks like energy balls and flavored seltzer water.",
+      "elapsed_time": 7.918666362762451,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "What role does nature and the outdoors play in Evan and Sam's mental well-being?",
+      "question_tokens": 17,
+      "answer": "Nature and the outdoors serve as a calming, rejuvenating, and soul-refreshing source that promotes peace, clarity, and healing for Evan and Sam, significantly supporting their mental well-being.",
+      "expected_answer": "Nature and outdoor activities seem to be significant stress relievers and sources of joy for both Evan and Sam. These activities likely contribute positively to their mental well-being.",
+      "category": 3,
+      "reason": "Based on multiple states and contexts describing Evan and Sam's experiences, nature and outdoor activities like hiking, kayaking, and being in peaceful natural environments provide them with calmness, clarity, rejuvenation, and emotional support, helping them cope with stress and health challenges.",
+      "elapsed_time": 12.15690565109253,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "How many months lapsed between Sam's first and second doctor's appointment?",
+      "question_tokens": 15,
+      "answer": "About 1.5 months",
+      "expected_answer": "three months",
+      "category": 2,
+      "reason": "Based on event timestamps, Sam's first doctor's appointment was during the week before 15 August 2023, and the second was on Monday, 2 October 2023. The time between these dates is approximately 1.5 months.",
+      "elapsed_time": 7.07016658782959,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "When did Evan start taking painting classes?",
+      "question_tokens": 8,
+      "answer": "Mid August 2023",
+      "expected_answer": "Few days before 19 August, 2023.",
+      "category": 2,
+      "reason": "Based on the event dated around 15 August 2023, Evan started taking painting classes a few days before 19 August 2023.",
+      "elapsed_time": 8.182640790939331,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "Which classes did Evan join in mid-August 2023?",
+      "question_tokens": 13,
+      "answer": "painting classes",
+      "expected_answer": "painting classes",
+      "category": 2,
+      "reason": "Based on the event dated around 15 August 2023 and session on 19 August 2023, Evan started taking painting classes a few days before 19 August 2023, which corresponds to mid-August 2023.",
+      "elapsed_time": 7.724071979522705,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "How did Evan get into painting?",
+      "question_tokens": 7,
+      "answer": "Evan started painting a few years ago after a friend introduced him to watercolor painting and gave him advice.",
+      "expected_answer": "His friend got him into it by gifting him a painting and giving him some advice. The painting inspired Evan.",
+      "category": 1,
+      "reason": "Based on the state information from May 2020 and related events, Evan got into painting a few years ago after a friend introduced him to watercolor painting and gave him advice.",
+      "elapsed_time": 7.399632215499878,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "How often does Sam get health checkups?",
+      "question_tokens": 9,
+      "answer": "Sam gets health checkups several times a year, roughly every few months.",
+      "expected_answer": "every three months",
+      "category": 3,
+      "reason": "Based on multiple recent events and states, Sam has had several medical check-ups within months, including one on a Monday prior to 8 October 2023 and plans for another soon after January 2024, indicating frequent health monitoring prompted by ongoing concerns.",
+      "elapsed_time": 7.886571407318115,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "What kind of subjects does Evan enjoy painting?",
+      "question_tokens": 9,
+      "answer": "Evan enjoys painting watercolor landscapes, sunsets, natural scenes like cacti, and contemporary figurative paintings that express emotional states.",
+      "expected_answer": "nature landscapes, portraits, abstract minimalism",
+      "category": 1,
+      "reason": "Based on multiple state and event nodes describing Evan's painting activities and preferences, including his enjoyment of watercolor landscapes, sunsets, nature scenes, and contemporary figurative paintings expressing emotions.",
+      "elapsed_time": 7.041449069976807,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "Which places in Canada was Evan visiting in July 2023?",
+      "question_tokens": 13,
+      "answer": "Banff and the Rocky Mountains",
+      "expected_answer": "Banff, Rocky Mountains",
+      "category": 2,
+      "reason": "Based on event nodes from July 2023, Evan visited Banff and the Rocky Mountains in Canada, enjoying skiing, amazing views, and stunning scenery.",
+      "elapsed_time": 6.19245171546936,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "How do Evan and Sam use creative outlets to cope with life's challenges?",
+      "question_tokens": 15,
+      "answer": "Evan uses painting to express and process complex emotions, finding joy and relief, while Sam uses writing, including journaling and creative writing, as therapeutic self-expression; together, they engage in outdoor activities like hiking and kayaking in nature, which provide peace, bonding, and stress relief.",
+      "expected_answer": "Evan and Sam use creative activities, like painting and writing, as therapeutic tools to express themselves and cope with stress.",
+      "category": 3,
+      "reason": "Based on entity nodes describing Evan's painting and Sam's writing, plus multiple context and state nodes about their shared outdoor activities and mutual support for health and emotional challenges.",
+      "elapsed_time": 7.903499364852905,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "When did Evan go skiing in Banff?",
+      "question_tokens": 9,
+      "answer": "July 2023",
+      "expected_answer": "July 2023",
+      "category": 2,
+      "reason": "Based on the EVENT node from July 2023 indicating Evan went skiing in Banff last month relative to the 19 August 2023 session date.",
+      "elapsed_time": 15.434692859649658,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "What new diet and lifestyle change did Sam adopt over time?",
+      "question_tokens": 12,
+      "answer": "Sam adopted a healthier diet by reducing soda and candy intake, swapping soda for flavored seltzer water and candy for dark chocolate, started a meal plan and low-impact exercise routine, and became a Weight Watchers coach to support his lifestyle changes.",
+      "expected_answer": "Healthy eating, exercise routine, running, hiking",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes describing Sam's health journey, including diet changes, reduced soda and candy intake, adoption of a meal plan and workout schedule, and becoming a Weight Watchers coach.",
+      "elapsed_time": 12.458486795425415,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "Sam's generated answer clearly describes healthy eating and an exercise routine, which aligns with the gold answer's mention of healthy eating, exercise, running, and hiking, so it is CORRECT.\n\n```json\n{\"label\": \"CORRECT\"}\n```"
+      }
+    },
+    {
+      "index": 50,
+      "question": "Who was injured in Evan's family?",
+      "question_tokens": 8,
+      "answer": "Evan's son was injured.",
+      "expected_answer": "Evan's son and Evan himself",
+      "category": 1,
+      "reason": "Based on event nodes describing injuries within Evan's family, specifically involving Evan's son who had a soccer accident hurting his ankle and a later bike accident.",
+      "elapsed_time": 7.983701705932617,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "What kind of hobbies does Evan pursue?",
+      "question_tokens": 8,
+      "answer": "Evan pursues watercolor painting, especially landscapes, hiking, biking, swimming, and recently started painting classes.",
+      "expected_answer": "painting, hiking, reading books, biking, skiing, snowboarding, ice skating, swimming, camping, kayaking",
+      "category": 1,
+      "reason": "Based on multiple STATE and EVENT nodes describing Evan's activities and hobbies, including watercolor painting, hiking, biking, swimming, and painting classes.",
+      "elapsed_time": 5.708854675292969,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "What challenges does Sam face in his quest for a healthier lifestyle, and how does he address them?",
+      "question_tokens": 20,
+      "answer": "Sam faces challenges including struggling with weight, occasional cravings for sugary snacks and drinks often triggered by stress or boredom, physical discomfort limiting movement, pressure from family expectations, and difficulty maintaining dietary changes. He addresses these by adopting a structured health routine with meal planning and low-impact exercise, reducing soda and candy intake, staying motivated through becoming a Weight Watchers coach, seeking new hobbies, and taking gradual steps toward healthier habits.",
+      "expected_answer": "Sam faces challenges like maintaining motivation and making dietary changes. He addresses them by enrolling in cooking classes and seeking support from friends like Evan.",
+      "category": 3,
+      "reason": "Used multiple STATE and EVENT nodes describing Sam's health journey, challenges with diet, motivation struggles, physical discomfort, and coping strategies like meal planning, low-impact exercise, and becoming a Weight Watchers coach.",
+      "elapsed_time": 10.963220834732056,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "Which activity do Evan and Sam plan on doing together during September 2023?",
+      "question_tokens": 16,
+      "answer": "Watercolor painting",
+      "expected_answer": "painting",
+      "category": 2,
+      "reason": "Based on event data from September 2023, Evan and Sam planned a painting session for 16 September 2023, preparing supplies and looking forward to painting together.",
+      "elapsed_time": 13.021138191223145,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 36,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "When did Evan and Sam decide to paint together?",
+      "question_tokens": 10,
+      "answer": "16 September 2023",
+      "expected_answer": "Saturday after 11 September, 2023.",
+      "category": 2,
+      "reason": "Based on the event dated 16 September 2023 where Evan and Sam planned a painting session for the following Saturday, preparing supplies and looking forward to painting together.",
+      "elapsed_time": 6.009861469268799,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "What personal health incidents does Evan face in 2023?",
+      "question_tokens": 12,
+      "answer": "In 2023, Evan faced a sudden heart palpitation incident in June, a twisted knee injury in August, a setback from messing up his knee playing basketball in October, and a health scare requiring a hospital visit in November that was later cleared. He also experienced ongoing health issues causing pain and frustration throughout the year.",
+      "expected_answer": "heart palpitations, twisted ankle, twisted ankle",
+      "category": 1,
+      "reason": "Used event and state nodes from 2023 detailing Evan's health incidents including a heart palpitation in June, a knee injury in August and October, a health scare requiring hospital visit in November, and ongoing health struggles.",
+      "elapsed_time": 9.55064606666565,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "What recurring adventure does Evan have with strangers?",
+      "question_tokens": 9,
+      "answer": "Helping lost tourists find their way and sometimes joining them on spontaneous tours.",
+      "expected_answer": "Helping lost tourists and experiencing unexpected adventures in the city.",
+      "category": 1,
+      "reason": "Based on recent event nodes describing Evan's repeated encounters with lost tourists, including a recent one on 17 October 2023 and a similar event two weeks prior, showing a recurring pattern.",
+      "elapsed_time": 8.625352144241333,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "What is Sam's persistent problem with his phone?",
+      "question_tokens": 10,
+      "answer": "His phone's navigation app malfunctions regularly, causing frustration and stress.",
+      "expected_answer": "His new phone malfunctioning, particularly with the navigation app.",
+      "category": 1,
+      "reason": "Recent STATE nodes from October and December 2023 describe Sam's ongoing frustration and stress caused by his phone's malfunctioning navigation app and repeated issues with self-checkout machines, indicating a persistent problem with his phone's functionality.",
+      "elapsed_time": 8.18904161453247,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "Which US state was Sam travelling in during October 2023?",
+      "question_tokens": 13,
+      "answer": "California",
+      "expected_answer": "California",
+      "category": 3,
+      "reason": "Based on the event dated around 14 October 2023, Sam and his group were traveling through Lake Tahoe, which is located in the US state of California, for kayaking.",
+      "elapsed_time": 9.387869119644165,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "When did Evan start lifting weights?",
+      "question_tokens": 7,
+      "answer": "Around October 2022",
+      "expected_answer": "October 2022",
+      "category": 2,
+      "reason": "Based on the event dated around 8 October 2022 to 8 October 2023, Evan started lifting weights one year ago and has been on a strength-building journey since then.",
+      "elapsed_time": 7.485231637954712,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "When did Sam and his friend decide to try kayaking?",
+      "question_tokens": 12,
+      "answer": "Immediately after 4:07 pm on 14 October 2023",
+      "expected_answer": "October 14, 2023",
+      "category": 2,
+      "reason": "Based on event information showing Sam and his friend decided to go kayaking immediately after the conversation at 4:07 pm on 14 October 2023 near a local lake.",
+      "elapsed_time": 9.892480611801147,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "Which new activity does Sam take up in October 2023?",
+      "question_tokens": 13,
+      "answer": "Weightlifting and kayaking",
+      "expected_answer": "kayaking",
+      "category": 2,
+      "reason": "Based on the state from 8 October 2023 and the event immediately after 14 October 2023, Sam is motivated to start weightlifting and shortly after begins kayaking.",
+      "elapsed_time": 6.801779747009277,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What kind of stress was Sam dealing with in October 2023?",
+      "question_tokens": 14,
+      "answer": "Work stress, phone-related stress, and family pressure related to maintaining a health routine",
+      "expected_answer": "work-related stress",
+      "category": 2,
+      "reason": "Based on multiple state entries from October 2023, Sam was dealing with work-related stress, stress from phone issues, and stress related to family pressure while trying to maintain a new health routine.",
+      "elapsed_time": 9.228639364242554,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "What health scares did Sam and Evan experience?",
+      "question_tokens": 9,
+      "answer": "Evan experienced a health scare last week requiring a hospital visit due to a suspicious finding during a check-up, which was later cleared as a misunderstanding. Sam had a health scare last weekend involving a severe stomachache that led to an ER visit and a diagnosis of gastritis.",
+      "expected_answer": "Sam faced a health scare with stomach pains that turned out to be gastritis, prompting him to rethink his health habits. Evan, on the other hand, experienced two separate incidents: a sudden heart palpitation incident and a different event involving a misunderstanding during a medical check-up. These experiences have significantly influenced their perspectives on health and well-being.",
+      "category": 1,
+      "reason": "Used EVENT nodes describing health scares for both Evan and Sam, including hospital and ER visits with diagnoses and outcomes.",
+      "elapsed_time": 9.1923246383667,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "When was Sam in the ER?",
+      "question_tokens": 7,
+      "answer": "The weekend of 7-8 October 2023",
+      "expected_answer": "weekend before 17 October, 2023.",
+      "category": 2,
+      "reason": "Based on the event node describing Sam's ER visit due to a severe stomachache diagnosed as gastritis, which occurred on the weekend of 7-8 October 2023.",
+      "elapsed_time": 13.086368560791016,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "Which ailment does Sam have to face due to his weight?",
+      "question_tokens": 13,
+      "answer": "Gastritis",
+      "expected_answer": "gastritis",
+      "category": 1,
+      "reason": "Based on the event describing Sam's ER visit due to a severe stomachache diagnosed as gastritis, linked to his weight-related health risks.",
+      "elapsed_time": 18.246315240859985,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 41,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "Does Evan live close to a beach or mountains?",
+      "question_tokens": 10,
+      "answer": "Close to a beach",
+      "expected_answer": "beach",
+      "category": 3,
+      "reason": "Evan frequently visits and values a favorite spot by the beach for peace and relaxation, and he also takes trips to the Rocky Mountains and Banff for mountain experiences. His current favorite natural retreat is by the beach.",
+      "elapsed_time": 12.259941816329956,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 33,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "When did Evan lose his job?",
+      "question_tokens": 7,
+      "answer": "October 2023",
+      "expected_answer": "end of October 2023",
+      "category": 2,
+      "reason": "Based on the event recorded in October 2023 stating Evan lost his job last month due to company downsizing.",
+      "elapsed_time": 12.41016674041748,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "When did Evan and Sam planned a trip to the beach together?",
+      "question_tokens": 13,
+      "answer": "December 2023",
+      "expected_answer": "December, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded on 9 November 2023 at 9:13 pm, Evan and Sam planned a trip to Evan's favorite spot by the beach together, with the plan set for the next month (December 2023).",
+      "elapsed_time": 8.366437673568726,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "What was Sam doing on December 4, 2023?",
+      "question_tokens": 13,
+      "answer": "Sam was going through a tough time emotionally and thinking about ways to cope.",
+      "expected_answer": "Attending a Weight Watchers meeting",
+      "category": 2,
+      "reason": "Based on timeline events and states around December 2023, the closest relevant event is on 22 December 2023 when Sam took friends on a hiking trip. There is no specific event or state recorded exactly on 4 December 2023, but the state from 17 December 2023 indicates Sam was going through a tough time and thinking about coping strategies, implying he was dealing with emotional challenges at that time.",
+      "elapsed_time": 8.463395833969116,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "Which two significant life events occur in Evan's life in December 2023 with his partner?",
+      "question_tokens": 19,
+      "answer": "Evan and his partner announce their pregnancy and Evan gets married.",
+      "expected_answer": "his partner gets pregnant and they get married",
+      "category": 1,
+      "reason": "Based on event nodes dated December 2023, Evan and his partner experience two significant life events: the announcement of pregnancy on 9 December 2023 and Evan's marriage to a woman from Canada in the week before 26 December 2023.",
+      "elapsed_time": 7.827151298522949,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "How long did Evan and his partner date before getting married?",
+      "question_tokens": 12,
+      "answer": "About four and a half months",
+      "expected_answer": "four months",
+      "category": 2,
+      "reason": "The knowledge graph shows Evan met the Canadian woman around the week before 7 August 2023 and got married to her the week before 26 December 2023, indicating the dating period between these two events.",
+      "elapsed_time": 8.167850017547607,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "Which major holiday season conincides with Evan's wedding?",
+      "question_tokens": 12,
+      "answer": "Christmas",
+      "expected_answer": "Christmas",
+      "category": 3,
+      "reason": "Event dated the week before 26 December 2023 states Evan got married last week, which coincides with the Christmas holiday season.",
+      "elapsed_time": 19.97219729423523,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 32,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "Which activity did Sam resume in December 2023 after a long time?",
+      "question_tokens": 15,
+      "answer": "running in the mornings",
+      "expected_answer": "hiking",
+      "category": 1,
+      "reason": "Based on the event dated recently before 26 December 2023, Sam started enjoying running in the mornings, indicating he resumed this activity in December 2023 after a long time.",
+      "elapsed_time": 12.45609164237976,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 34,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "When is Evan planning a big family reunion?",
+      "question_tokens": 9,
+      "answer": "Next summer",
+      "expected_answer": "Summer 2024",
+      "category": 2,
+      "reason": "Based on the event recorded at 1:45 pm on 9 December 2023, Evan plans a big family reunion next summer.",
+      "elapsed_time": 9.625566244125366,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "When did Evan's son fall off his bike?",
+      "question_tokens": 10,
+      "answer": "12 December 2023",
+      "expected_answer": "Thursday before December 17, 2023.",
+      "category": 2,
+      "reason": "Based on the event recorded on 12 December 2023, Evan's son fell off his bike last Tuesday, which is the specific incident asked about.",
+      "elapsed_time": 9.192059516906738,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "When did Evan announce his marriage to his extended family?",
+      "question_tokens": 11,
+      "answer": "5 January 2024",
+      "expected_answer": "January 5, 2024",
+      "category": 2,
+      "reason": "Based on the event dated 5 January 2024, Evan and his partner told their extended family about their marriage, described as happening 'yesterday' relative to the 6 January 2024 session.",
+      "elapsed_time": 8.401382207870483,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "When did Evan finish the painting that's hanging in the exhibit?",
+      "question_tokens": 13,
+      "answer": "Around 13 December 2023",
+      "expected_answer": "few days before 17 December, 2023.",
+      "category": 2,
+      "reason": "Based on event information dated 13 December 2023, Evan finished the contemporary figurative painting a few days before 17 December 2023, which was then exhibited with help from a close friend.",
+      "elapsed_time": 8.155904054641724,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "How does Evan spend his time with his bride after the wedding?",
+      "question_tokens": 13,
+      "answer": "Evan spends time with his bride engaging in outdoor activities such as hiking, biking, and exploring nature together, including vacations and planned honeymoon trips in Canada.",
+      "expected_answer": "family get-together, honeymoon in Canada to see snowy landscapes, ski, taste local cuisine and do some snowshoeing",
+      "category": 1,
+      "reason": "Based on events and states involving Evan and his partner after their wedding, including their recent vacation and planned honeymoon in Canada, and their shared activities.",
+      "elapsed_time": 14.253447771072388,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "Who did Evan tell about his marriage?",
+      "question_tokens": 8,
+      "answer": "Evan told his work friends and his extended family about his marriage.",
+      "expected_answer": "To Sam, to his friends from work, and to his and his wife's families.",
+      "category": 1,
+      "reason": "Based on event information, Evan told his work friends about his marriage shortly after the accident in late December 2023, and he and his partner told their extended family about their marriage on 5 January 2024.",
+      "elapsed_time": 7.545302629470825,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "When will Evan and his partner have their honeymoon in Canada?",
+      "question_tokens": 12,
+      "answer": "February 2024",
+      "expected_answer": "February 2024",
+      "category": 2,
+      "reason": "Based on the event dated 6 January 2024, Evan and his partner are planning their honeymoon trip to Canada next month, with activities like skiing and enjoying local cuisine.",
+      "elapsed_time": 6.941285610198975,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "When did Evan have a drunken night with his friends?",
+      "question_tokens": 11,
+      "answer": "9 January 2024",
+      "expected_answer": "January 9, 2023",
+      "category": 2,
+      "reason": "Based on event nodes describing Evan's drunken night with friends on 9 January 2024 and the related apology the next day.",
+      "elapsed_time": 7.647878408432007,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "What is a stress reliever for Evan?",
+      "question_tokens": 9,
+      "answer": "Nature, watercolor painting, kayaking, and spending time at peaceful outdoor places like his favorite beach spot and the little island",
+      "expected_answer": "Drawing, traveling, places with a beautiful view, yoga, sunsets or something comfortable for Evan",
+      "category": 1,
+      "reason": "Based on multiple recent states and contexts describing Evan's activities and preferences, nature, painting (especially watercolor landscapes), kayaking, and peaceful outdoor places like his favorite beach spot and the little island are identified as his stress relievers.",
+      "elapsed_time": 8.107844352722168,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "What is a stress reliever for Sam?",
+      "question_tokens": 9,
+      "answer": "Yoga, nature, watercolor painting, writing, kayaking, and hiking",
+      "expected_answer": "Unhealthy snacks, sweets, yoga, places with beautiful views",
+      "category": 1,
+      "reason": "Based on multiple recent states and contexts, Sam finds stress relief through activities like yoga, being in nature, watercolor painting, writing, kayaking, hiking, and visiting peaceful natural spots.",
+      "elapsed_time": 6.155442476272583,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What type of car did Evan get after his old Prius broke down?",
+      "question_tokens": 15,
+      "answer": "A new Prius",
+      "expected_answer": "new Prius",
+      "category": 4,
+      "reason": "Based on the event at 1:47 pm on 18 May 2023, Evan repaired and sold his old Prius after it broke down and acquired a new Prius.",
+      "elapsed_time": 11.708262920379639,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "How did Evan get into watercolor painting?",
+      "question_tokens": 9,
+      "answer": "Evan got into watercolor painting a few years ago when a friend introduced him to it and gave him advice.",
+      "expected_answer": "friend's advice",
+      "category": 4,
+      "reason": "Based on timeline states and events, Evan started watercolor painting a few years ago after a friend introduced him to it and gave advice.",
+      "elapsed_time": 8.635046243667603,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What did Evan start doing a few years back as a stress-buster?",
+      "question_tokens": 15,
+      "answer": "Watercolor painting",
+      "expected_answer": "watercolor painting",
+      "category": 4,
+      "reason": "Based on multiple states and events indicating Evan started watercolor painting a few years ago as a relaxing, stress-relieving hobby introduced by a friend.",
+      "elapsed_time": 8.564194440841675,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What advice did Evan give Sam about finding a passion?",
+      "question_tokens": 11,
+      "answer": "Evan advised Sam to not fear starting, to take the first step, focus on progress rather than perfection, start small and increase gradually, stay consistent, and find activities that excite him to discover his passion.",
+      "expected_answer": "keep trying new things until something sparks excitement",
+      "category": 4,
+      "reason": "Based on multiple states and events describing Evan's advice and encouragement to Sam, including specific guidance on starting small, taking first steps, focusing on progress over perfection, and finding activities that motivate him.",
+      "elapsed_time": 9.74556016921997,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "Where did Evan take his family for a road trip on 24 May, 2023?",
+      "question_tokens": 19,
+      "answer": "Jasper, driving through the Icefields Parkway",
+      "expected_answer": "Jasper",
+      "category": 4,
+      "reason": "Based on the event dated the weekend of 13-14 May 2023 (session on 24 May 2023), Evan took his family on a road trip to Jasper, driving through the Icefields Parkway and enjoying glaciers and lakes.",
+      "elapsed_time": 8.555265188217163,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What did Evan find relaxing about his road trip to Jasper?",
+      "question_tokens": 12,
+      "answer": "Evan found the peaceful retreat in a cozy cabin surrounded by mountains and forests relaxing during his road trip to Jasper.",
+      "expected_answer": "fresh air, peacefulness, cozy cabin surrounded by mountains and forests",
+      "category": 4,
+      "reason": "Based on the event and state information about Evan's road trip to Jasper and the Icefields Parkway, he experienced a relaxing and peaceful retreat staying in a cozy cabin surrounded by mountains and forests, enjoying the natural beauty of glaciers, lakes, and mountains.",
+      "elapsed_time": 8.886189699172974,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What habit is Sam trying to change in terms of diet?",
+      "question_tokens": 12,
+      "answer": "Reducing soda and candy consumption",
+      "expected_answer": "consuming soda and candy",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes describing Sam's ongoing diet efforts, he is trying to reduce his intake of soda and candy, which he finds difficult but is determined to change.",
+      "elapsed_time": 9.672430038452148,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What new suggestion did Evan give to Sam regarding his soda and candy consumption?",
+      "question_tokens": 15,
+      "answer": "Evan suggested Sam replace soda with flavored seltzer water and candy with dark chocolate containing high cocoa content.",
+      "expected_answer": "try flavored seltzer water and dark chocolate with high cocoa content",
+      "category": 4,
+      "reason": "Based on multiple STATE and CONTEXT nodes from July 2023 and later, Evan suggested healthier alternatives to Sam for soda and candy consumption, specifically swapping soda for flavored seltzer water and candy for dark chocolate with high cocoa content.",
+      "elapsed_time": 8.031553745269775,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What did Sam agree to try instead of soda and candy?",
+      "question_tokens": 12,
+      "answer": "Flavored seltzer water and dark chocolate with high cocoa content",
+      "expected_answer": "flavored seltzer water and dark chocolate with high cocoa content",
+      "category": 4,
+      "reason": "Based on the state at 3:55 pm on 6 June 2023 and related context, Sam agreed to try flavored seltzer water instead of soda and dark chocolate instead of candy.",
+      "elapsed_time": 12.684335947036743,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "What frustrating issue did Sam face at the supermarket?",
+      "question_tokens": 10,
+      "answer": "All the self-checkout machines were broken, causing frustration.",
+      "expected_answer": "broken self-checkout machines",
+      "category": 4,
+      "reason": "Based on the event information from 6 June 2023 and related context describing Sam's experience at the supermarket.",
+      "elapsed_time": 9.177332162857056,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "What novel is Evan reading that he finds gripping?",
+      "question_tokens": 10,
+      "answer": "The Great Gatsby",
+      "expected_answer": "The Great Gatsby",
+      "category": 4,
+      "reason": "Context from 27 July 2023 states Evan is reading 'The Great Gatsby' and finds it gripping.",
+      "elapsed_time": 6.1045310497283936,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "What kind of water does Evan suggest Sam try as an alternative to soda?",
+      "question_tokens": 15,
+      "answer": "Flavored seltzer water",
+      "expected_answer": "Flavored seltzer water",
+      "category": 4,
+      "reason": "States and context from multiple dates consistently show Evan recommending flavored seltzer water as a healthier alternative to soda for Sam.",
+      "elapsed_time": 7.296933889389038,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "What does the smartwatch help Evan with?",
+      "question_tokens": 9,
+      "answer": "It helps Evan track his health progress and motivates him to keep going.",
+      "expected_answer": "tracks progress and serves as a constant reminder to keep going",
+      "category": 4,
+      "reason": "Based on the state information from 7 August 2023, Evan uses a health tracking tool (smartwatch) that tracks his progress and serves as a constant motivational reminder.",
+      "elapsed_time": 6.830325365066528,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "What does the bonsai tree symbolize for Evan?",
+      "question_tokens": 11,
+      "answer": "strength and resilience symbol",
+      "expected_answer": "strength and resilience",
+      "category": 4,
+      "reason": "entity_53 directly states the bonsai tree symbolizes strength and resilience for Evan, serving as a motivational reminder during difficult times.",
+      "elapsed_time": 8.801369190216064,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "Why did Evan decide to get the bonsai tree?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "motivates him to keep going through tough times",
+      "category": 4,
+      "reason": "No direct event or state mentions Evan's motivation for getting a bonsai tree in the knowledge graph or conversation fragments.",
+      "elapsed_time": 19.020821809768677,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "According to Sam, what is more important than perfection?",
+      "question_tokens": 11,
+      "answer": "progress",
+      "expected_answer": "progress",
+      "category": 4,
+      "reason": "Based on the motivational quote personally significant to Sam and Evan emphasizing progress over perfection and Sam's acknowledgment of focusing on progress and small steps rather than perfection.",
+      "elapsed_time": 15.386288404464722,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 17,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What did Evan suggest Sam to check out for insights into his dream?",
+      "question_tokens": 14,
+      "answer": "Evan suggested Sam check out a book for insights into his dream.",
+      "expected_answer": "dream interpretation book",
+      "category": 4,
+      "reason": "Based on the timeline and event details, Evan suggested Sam check out a book for insights related to his dream.",
+      "elapsed_time": 8.757068395614624,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "What did Evan mention he had been searching for fruitlessly for half an hour?",
+      "question_tokens": 16,
+      "answer": "His lost keys",
+      "expected_answer": "his keys",
+      "category": 4,
+      "reason": "Based on the state recorded at 4:09 pm on 13 August 2023, Evan was frustrated after searching for his lost keys for half an hour.",
+      "elapsed_time": 7.375407934188843,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "What class is Sam taking to learn how to make healthier meals?",
+      "question_tokens": 13,
+      "answer": "Cooking class",
+      "expected_answer": "cooking class",
+      "category": 4,
+      "reason": "Based on the EVENT node at 4:20 pm on 15 August 2023, Sam is currently taking a cooking class specifically to learn how to make healthier meals.",
+      "elapsed_time": 10.063148975372314,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What dish did Sam make on 18 August, 2023 that turned out flavorful?",
+      "question_tokens": 18,
+      "answer": "A flavorful grilled chicken and veggie stir-fry with homemade sauce",
+      "expected_answer": "grilled dish with salmon and vegetables",
+      "category": 4,
+      "reason": "Based on the event on 19 August 2023 where Sam shared a favorite healthy recipe described as a flavorful grilled chicken and veggie stir-fry with homemade sauce, which is the closest and relevant dish around the date 18 August 2023.",
+      "elapsed_time": 7.834003686904907,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What kind of recipe did Evan request from Sam on 19 August, 2023?",
+      "question_tokens": 18,
+      "answer": "A healthy grilled chicken and veggie stir-fry with homemade sauce",
+      "expected_answer": "recipes with more vegetables",
+      "category": 4,
+      "reason": "Based on the event at 6:17 pm on 19 August 2023 where Sam shared a healthy recipe with Evan and offered to share the recipe.",
+      "elapsed_time": 9.846693277359009,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "What food did Sam share a photo of on 19 August, 2023?",
+      "question_tokens": 17,
+      "answer": "grilled chicken and veggie stir-fry with homemade sauce",
+      "expected_answer": "bowl of spinach, avocado, and strawberries",
+      "category": 4,
+      "reason": "Based on the event at 6:17 pm on 19 August 2023, Sam shared a photo of a healthy recipe featuring grilled chicken and veggie stir-fry with homemade sauce.",
+      "elapsed_time": 8.026135921478271,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "What type of painting classes did Evan start taking in 2023?",
+      "question_tokens": 14,
+      "answer": "Watercolor painting classes emphasizing observing nature and painting what is seen",
+      "expected_answer": "watercolor painting classes",
+      "category": 4,
+      "reason": "Based on the event around mid-August 2023 and related context, Evan started taking watercolor painting classes in 2023, focusing on observing nature and painting what is seen.",
+      "elapsed_time": 8.217367172241211,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What did Evan start painting years ago due to being inspired by a friend's gift?",
+      "question_tokens": 17,
+      "answer": "Watercolor painting",
+      "expected_answer": "forest scene",
+      "category": 4,
+      "reason": "Based on the state information since around May 2020, Evan started watercolor painting a few years ago after a friend introduced him to it and gave advice.",
+      "elapsed_time": 8.91803765296936,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What nature concept do watercolor painting classes emphasize according to Evan?",
+      "question_tokens": 13,
+      "answer": "Observing nature and painting what is seen to capture its peacefulness.",
+      "expected_answer": "observing nature and painting what is seen",
+      "category": 4,
+      "reason": "Based on the ongoing context and state information about Evan's watercolor painting classes, which emphasize observing nature and painting what is seen to capture peacefulness and provide relaxation.",
+      "elapsed_time": 7.060210704803467,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "What type of landscapes does Evan love painting the most?",
+      "question_tokens": 11,
+      "answer": "watercolor landscapes of peaceful natural scenes, especially sunsets and nature",
+      "expected_answer": "sunsets over the ocean",
+      "category": 4,
+      "reason": "Multiple states and contexts describe Evan's enjoyment of watercolor painting focused on peaceful, natural scenes such as sunsets, nature, and landscapes from places like the Rocky Mountains and beach settings.",
+      "elapsed_time": 12.467748403549194,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What fun activity did Evan mention doing in July 2023?",
+      "question_tokens": 13,
+      "answer": "Skiing and a road trip to the Rocky Mountains",
+      "expected_answer": "skiing",
+      "category": 4,
+      "reason": "Based on events dated July 2023, Evan mentioned enjoying skiing in Banff and taking a road trip to the Rocky Mountains with stunning scenery and relaxation.",
+      "elapsed_time": 8.69635272026062,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What injury did Evan suffer from in August 2023?",
+      "question_tokens": 12,
+      "answer": "Evan twisted his knee.",
+      "expected_answer": "Twisted knee",
+      "category": 4,
+      "reason": "Based on event and state information from August 2023, Evan's son suffered an ankle injury from a soccer accident on 12 August 2023, and Evan himself twisted his knee on 25 August 2023.",
+      "elapsed_time": 10.376715421676636,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "What sports activity has Evan been doing to stay active while dealing with the knee injury?",
+      "question_tokens": 17,
+      "answer": "Swimming",
+      "expected_answer": "Swimming",
+      "category": 4,
+      "reason": "Based on event and state nodes from late August to early October 2023 describing Evan's knee injury and recovery, Evan has been swimming as a low-impact exercise to stay active while dealing with the knee injury.",
+      "elapsed_time": 15.980523586273193,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 37,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What suggestion did Sam give to Evan to help with his knee issue?",
+      "question_tokens": 14,
+      "answer": "Evan suggested Sam start weightlifting with good form and technique, find a trainer to avoid injuries, begin with small weights, increase intensity gradually, and stay consistent.",
+      "expected_answer": "Consider low-impact exercises or physical therapy",
+      "category": 4,
+      "reason": "Based on the event on 8 October 2023 where Sam asked Evan for advice about starting weightlifting, Evan suggested starting with good form and technique, finding a trainer to avoid injuries, starting small, increasing intensity gradually, and staying consistent.",
+      "elapsed_time": 8.76602029800415,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "What did Evan suggest Sam try as a calming hobby?",
+      "question_tokens": 11,
+      "answer": "Painting, specifically watercolor painting.",
+      "expected_answer": "Painting",
+      "category": 4,
+      "reason": "Based on states and events showing Evan encouraging Sam to try painting as a calming hobby, including planning painting sessions and Sam seeking advice on painting supplies.",
+      "elapsed_time": 9.054571866989136,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "What did Evan recommend Sam acquire to get started with painting?",
+      "question_tokens": 12,
+      "answer": "Basic painting supplies",
+      "expected_answer": "Acrylic paints, brushes, canvas/paper, palette",
+      "category": 4,
+      "reason": "Based on the event where Evan and Sam planned a painting session and prepared supplies together, and Sam seeking advice on basic painting supplies, it is clear Evan recommended Sam acquire basic painting supplies to get started.",
+      "elapsed_time": 6.725038766860962,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "What activity does Evan do to keep himself busy while healing his knee?",
+      "question_tokens": 14,
+      "answer": "Swimming and easy exercises",
+      "expected_answer": "Watercolor painting",
+      "category": 4,
+      "reason": "Based on recent event and state nodes, Evan is swimming as a low-impact exercise to stay active while healing his knee and doing easy exercises during physical therapy.",
+      "elapsed_time": 6.2477405071258545,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "What painting did Evan share with Sam in October?",
+      "question_tokens": 10,
+      "answer": "a sunset painting",
+      "expected_answer": "a cactus in the desert",
+      "category": 4,
+      "reason": "Based on the state recorded just before 14 October 2023, Evan had just finished painting a sunset, which is noted as a calming creative outlet. This is the only painting explicitly linked to the October timeframe and shared context with Sam.",
+      "elapsed_time": 10.320102214813232,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What kind of writing does Sam enjoy as a form of expression?",
+      "question_tokens": 13,
+      "answer": "journaling and creative writing",
+      "expected_answer": "creative writing",
+      "category": 4,
+      "reason": "Based on entity_8 and states describing Sam's activities, Sam practices writing as a form of creative expression, specifically journaling and creative writing, which he finds therapeutic.",
+      "elapsed_time": 5.667604923248291,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What electronics issue has been frustrating Sam lately?",
+      "question_tokens": 9,
+      "answer": "Malfunctioning navigation app on his new phone and frequent problems with supermarket self-checkout machines",
+      "expected_answer": "malfunctioning navigation app on the new phone",
+      "category": 4,
+      "reason": "Recent state and event nodes from October to December 2023 describe Sam's frustration with his new phone's navigation app malfunctioning and recurring issues with supermarket self-checkout machines.",
+      "elapsed_time": 5.308106899261475,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "What activity did Evan start one year ago?",
+      "question_tokens": 9,
+      "answer": "lifting weights",
+      "expected_answer": "lifting weights",
+      "category": 4,
+      "reason": "Based on the event dated since around 8 October 2022 to 8 October 2023, Evan started lifting weights one year ago and has been progressing in strength building.",
+      "elapsed_time": 6.230525016784668,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "What advice did Evan give to Sam to avoid injuries while starting weightlifting?",
+      "question_tokens": 15,
+      "answer": "Evan advised Sam to start weightlifting with good form and technique, find a trainer to avoid injuries, start small, increase intensity gradually, and stay consistent with the workout routine.",
+      "expected_answer": "Find a trainer",
+      "category": 4,
+      "reason": "Based on the event on 8 October 2023 where Evan advised Sam during their conversation about starting weightlifting, providing specific guidance on form, technique, gradual progression, and trainer involvement to avoid injuries.",
+      "elapsed_time": 7.641221046447754,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "Where did Sam and his mate plan to try kayaking?",
+      "question_tokens": 12,
+      "answer": "a lake near their location",
+      "expected_answer": "Lake Tahoe",
+      "category": 4,
+      "reason": "Based on event information showing Sam and his group planned to kayak at Lake Tahoe, and a separate event where Sam and his mate planned to kayak on a lake near their location, the specific planned kayaking destination involving Sam and his mate is the lake near their location.",
+      "elapsed_time": 6.173388242721558,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "What digestive issue did Sam experience lately?",
+      "question_tokens": 8,
+      "answer": "Gastritis",
+      "expected_answer": "Gastritis",
+      "category": 4,
+      "reason": "Based on the event from the weekend of 7-8 October 2023 describing Sam's ER visit for a severe stomachache diagnosed as gastritis.",
+      "elapsed_time": 21.5071439743042,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 39,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What adventurous theme is emerging in Evan's life as mentioned by Sam?",
+      "question_tokens": 14,
+      "answer": "Outdoor adventure involving hiking and kayaking",
+      "expected_answer": "helping lost tourists",
+      "category": 4,
+      "reason": "Based on the timeline and events involving Evan and Sam, Sam mentioned a planned kayaking trip and hiking activities with Evan, highlighting Evan's motivation by a thirst for adventure, especially on interesting hikes.",
+      "elapsed_time": 7.461588621139526,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "What does Evan mention about his progress at the gym to Sam?",
+      "question_tokens": 13,
+      "answer": "Evan told Sam that he recently went to the gym and is gaining strength as part of his fitness progress.",
+      "expected_answer": "gaining strength",
+      "category": 4,
+      "reason": "Based on the event information from 16 October 2023, Evan recently went to the gym and mentioned to Sam that he is gaining strength as part of his fitness progress.",
+      "elapsed_time": 8.611956119537354,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "How did Evan start his transformation journey two years ago?",
+      "question_tokens": 11,
+      "answer": "He started by changing his diet and beginning to walk regularly.",
+      "expected_answer": "Changed his diet and started walking regularly",
+      "category": 4,
+      "reason": "Based on the event dated 25 October 2021, two years ago, Evan started his transformation journey by changing his diet and beginning to walk regularly. Supporting context includes dietary changes such as cutting down on sugary snacks and eating more fruits and vegetables, which had a significant impact on his health.",
+      "elapsed_time": 6.176347494125366,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What gift did Evan receive from a close friend?",
+      "question_tokens": 10,
+      "answer": "a 1968 Kustom K-200A vintage guitar",
+      "expected_answer": "1968 Kustom K-200A vintage guitar",
+      "category": 4,
+      "reason": "Based on the event information dated prior to 9 November 2023, Evan received a 1968 Kustom K-200A vintage guitar as a gift from a close friend.",
+      "elapsed_time": 10.002077341079712,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "Why had Evan been going through a tough time lately?",
+      "question_tokens": 11,
+      "answer": "Because of health issues, his son's injury, and job loss.",
+      "expected_answer": "Lost their job due to downsizing",
+      "category": 4,
+      "reason": "Based on multiple recent states and events, Evan has been going through a tough time due to health challenges, including a twisted knee injury, a recent health scare requiring a hospital visit, emotional difficulty related to his son's injury and recovery, and job loss with ongoing job search.",
+      "elapsed_time": 19.168936014175415,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "How does Evan describe the island he grew up on?",
+      "question_tokens": 11,
+      "answer": "Evan describes the island he grew up on as a peaceful, serene, and soul-calming retreat that shaped his identity and holds a special place in his heart.",
+      "expected_answer": "A happy place",
+      "category": 4,
+      "reason": "Based on the entity description of 'The little island' and related context nodes describing Evan's childhood place.",
+      "elapsed_time": 7.503499746322632,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "What was the main reason for Evan's frustration with his new Prius breaking down?",
+      "question_tokens": 17,
+      "answer": "The breakdown disrupted his active lifestyle and travel plans, causing stress.",
+      "expected_answer": "He relied on it for his active lifestyle and road trips",
+      "category": 4,
+      "reason": "Based on the state and context information from 5 December 2023, Evan's frustration with his new Prius breaking down was mainly because he relies on it for his active lifestyle and road trips, so the breakdown caused stress and disrupted his plans.",
+      "elapsed_time": 7.205980539321899,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "How did Sam suggest Evan view the setback with his broken Prius?",
+      "question_tokens": 14,
+      "answer": "Sam suggested Evan view the setback with his broken Prius as an opportunity to explore other ways of staying active and traveling.",
+      "expected_answer": "As a chance to explore other ways of staying active and traveling",
+      "category": 4,
+      "reason": "Based on the state information from 5 December 2023, Sam suggested Evan see the Prius breakdown as an opportunity to explore other ways of staying active and traveling.",
+      "elapsed_time": 8.309762954711914,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "What did Sam suggest Evan try for stress relief and flexibility?",
+      "question_tokens": 12,
+      "answer": "Sam suggested Evan try yoga for stress relief and flexibility.",
+      "expected_answer": "Yoga",
+      "category": 4,
+      "reason": "Based on the context from 5 December 2023 and related events, Sam recommended yoga to Evan for stress relief and flexibility, as it is described as a gentle yet effective practice valued by Sam.",
+      "elapsed_time": 7.146915912628174,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "What did Sam offer Evan regarding yoga?",
+      "question_tokens": 8,
+      "answer": "Sam recommended yoga to Evan as a gentle and effective practice for stress relief and flexibility.",
+      "expected_answer": "Support and tips",
+      "category": 4,
+      "reason": "Based on CONTEXT from 5 December 2023 and related STATE and EVENT information involving Sam and Evan, Sam recommended yoga to Evan as a gentle, effective practice for stress relief and flexibility, reflecting Sam's positive personal experience.",
+      "elapsed_time": 15.235733985900879,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "What news did Evan share with Sam on 9th December 2023?",
+      "question_tokens": 16,
+      "answer": "Evan shared the news that his partner is pregnant.",
+      "expected_answer": "partner is pregnant",
+      "category": 4,
+      "reason": "Based on the event recorded on 9 December 2023 where Evan shared news with Sam during their conversation.",
+      "elapsed_time": 6.803744316101074,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "What family event is Evan planning for next summer?",
+      "question_tokens": 10,
+      "answer": "A big family reunion",
+      "expected_answer": "big family reunion",
+      "category": 4,
+      "reason": "Based on the event dated summer 2024 involving Evan and Sam, Evan is planning a big family reunion next summer as a joyful gathering to create new family memories.",
+      "elapsed_time": 5.600498199462891,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "What is the motto of Evan's family?",
+      "question_tokens": 9,
+      "answer": "Bring it on Home",
+      "expected_answer": "'Bring it on Home'",
+      "category": 4,
+      "reason": "The family motto is mentioned in the context related to Evan's family and their trip to Banff, emphasizing family unity.",
+      "elapsed_time": 5.817543268203735,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "According to Evan, what is important for Sam to believe in concerning his weight?",
+      "question_tokens": 16,
+      "answer": "That it is important to believe in taking the first step and making progress over perfection.",
+      "expected_answer": "Your worth is not defined by your weight",
+      "category": 4,
+      "reason": "Based on Evan's advice and encouragement to Sam in multiple conversations, especially the motivational quote emphasizing progress over perfection and taking small steps, Evan stresses the importance of Sam believing in making gradual progress and taking the first step without fear.",
+      "elapsed_time": 12.712592124938965,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "Who helped Evan get the painting published in the exhibition?",
+      "question_tokens": 11,
+      "answer": "A close friend of Evan",
+      "expected_answer": "a close friend",
+      "category": 4,
+      "reason": "The context from 17 December 2023 states that a close friend of Evan helped him get the contemporary figurative painting published in an exhibition.",
+      "elapsed_time": 12.134966373443604,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "What did Sam recently start enjoying to clear his head?",
+      "question_tokens": 11,
+      "answer": "running in the mornings",
+      "expected_answer": "running in the mornings",
+      "category": 4,
+      "reason": "A recent state from 26 December 2023 explicitly states Sam has started enjoying running in the mornings to clear his head.",
+      "elapsed_time": 5.636953115463257,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "What did Sam suggest Evan should do with his keys?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "put a GPS sensor on them",
+      "category": 4,
+      "reason": "No event or fragment in the knowledge graph mentions Sam suggesting what Evan should do with his keys.",
+      "elapsed_time": 22.764708995819092,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 36,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "How did Evan feel when he painted the piece with the bird flying over it?",
+      "question_tokens": 16,
+      "answer": "Evan felt joy and freedom, experiencing a playful and liberated mood when he painted the piece with the bird flying over it.",
+      "expected_answer": "a sense of joy and freedom",
+      "category": 4,
+      "reason": "Based on states describing Evan's painting with the bird flying over it, which expresses complex emotions including joy, freedom, sadness, anger, and hope, and specifically noting that Evan experienced joy and freedom through this painting, reflecting a playful and liberated mood.",
+      "elapsed_time": 13.539237022399902,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "What did Evan suggest Sam should keep doing to find his own version of love?",
+      "question_tokens": 16,
+      "answer": "Evan suggested Sam should keep taking small steps, stay consistent, focus on progress over perfection, and continue working on his health and fitness efforts.",
+      "expected_answer": "Keep trying new things",
+      "category": 4,
+      "reason": "Based on Evan's consistent encouragement and advice to Sam in multiple events and states, including motivational support to take small steps and stay consistent, as well as the motivational quote emphasizing progress over perfection.",
+      "elapsed_time": 7.9506614208221436,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "How did Evan describe the process of creating the painting with the bird flying over it?",
+      "question_tokens": 17,
+      "answer": "Evan described creating the painting with the bird flying over it as expressing a mix of emotions—sadness, anger, hope, joy, and freedom—using spontaneous strokes and bold colors to reflect a playful and liberated mood.",
+      "expected_answer": "embracing the creative process without restraint",
+      "category": 4,
+      "reason": "Used the state and event information from 26 December 2023 describing Evan's painting process and emotional expression.",
+      "elapsed_time": 6.425140619277954,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "What did Evan want to share with his work friends?",
+      "question_tokens": 11,
+      "answer": "He wanted to share the news of getting married.",
+      "expected_answer": "getting married",
+      "category": 4,
+      "reason": "Based on the event shortly after 23-24 December 2023 where Evan shared with his work friends the news of getting married.",
+      "elapsed_time": 9.043821334838867,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "What did Evan share with Sam after their hiking trip?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "a photo of a man standing on a rock looking out over a valley",
+      "category": 4,
+      "reason": "No event or fragment explicitly describes what Evan shared with Sam after their hiking trip; available information only shows plans for hiking and mutual support but no post-hike sharing details.",
+      "elapsed_time": 16.908371210098267,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 41,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "What did Evan offer to share with Sam after talking about healthy snacks?",
+      "question_tokens": 14,
+      "answer": "Evan offered to share recipes for healthy snacks, including cookies and energy balls.",
+      "expected_answer": "the recipes for cookies",
+      "category": 4,
+      "reason": "Based on the event on 31 December 2023 where Evan plans to send Sam recipes for healthy snacks including cookies and energy balls, which directly follows their discussion about healthy snacks.",
+      "elapsed_time": 8.05666995048523,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "What did Evan and his partner share with their extended family on January 5, 2024?",
+      "question_tokens": 20,
+      "answer": "They shared the news of their marriage.",
+      "expected_answer": "their marriage",
+      "category": 4,
+      "reason": "Based on the event dated 5 January 2024 involving Evan, his partner, and their extended family, they shared the news of their marriage, which was a special and emotional moment.",
+      "elapsed_time": 7.285327911376953,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "What was Evan limiting himself to on his new diet?",
+      "question_tokens": 11,
+      "answer": "Two ginger snaps a day",
+      "expected_answer": "just two ginger snaps a day",
+      "category": 4,
+      "reason": "Based on the current ongoing state and event information from 6 January 2024, Evan is following a new diet limiting himself to two ginger snaps a day.",
+      "elapsed_time": 14.66976284980774,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "What sports activity did Evan and his partner try in a recent weekend?",
+      "question_tokens": 14,
+      "answer": "snowshoeing",
+      "expected_answer": "Snowshoeing",
+      "category": 4,
+      "reason": "Based on the event dated 6-7 January 2024, Evan and his partner tried snowshoeing over the recent weekend as a new adventure.",
+      "elapsed_time": 6.384042501449585,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What advice did Evan suggest Sam seek from a doctor?",
+      "question_tokens": 11,
+      "answer": "Evan suggested Sam seek a doctor's advice on a balanced diet plan and low-impact exercises.",
+      "expected_answer": "diet plan and low-impact exercises",
+      "category": 4,
+      "reason": "Based on the event on 8 October 2023 where Evan advised Sam on starting weightlifting safely, including finding a trainer to avoid injuries, and the event on 10 January 2024 where Sam plans to see a doctor for advice on a balanced diet and low-impact exercises.",
+      "elapsed_time": 10.06364393234253,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 151,
+      "question": "What suggestions did Evan give for low-impact exercises?",
+      "question_tokens": 11,
+      "answer": "Evan suggested low-impact exercises such as swimming, yoga, walking, and beach walks.",
+      "expected_answer": "swimming, yoga, walking",
+      "category": 4,
+      "reason": "Based on EVENT and CONTEXT nodes describing Evan's advice and suggestions for low-impact exercises, including specific mentions of swimming, yoga, walking, and beach walks.",
+      "elapsed_time": 9.964563131332397,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 152,
+      "question": "What movie did Sam watch that motivated him to keep up with his routine?",
+      "question_tokens": 15,
+      "answer": "The Godfather",
+      "expected_answer": "The Godfather",
+      "category": 4,
+      "reason": "Based on the event dated 9 January 2024 and related context, Sam watched 'The Godfather' last night, which motivated him to keep up with his routine.",
+      "elapsed_time": 9.618443250656128,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 153,
+      "question": "What activity helped Evan with stress and flexibility?",
+      "question_tokens": 9,
+      "answer": "Yoga",
+      "expected_answer": "Yoga",
+      "category": 4,
+      "reason": "Entity description of Yoga as a practice valued for stress relief and flexibility, supported by context recommending yoga for stress relief and flexibility.",
+      "elapsed_time": 17.518592596054077,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 154,
+      "question": "What did Evan share a photo of that was taken on a camping trip?",
+      "question_tokens": 15,
+      "answer": "An amazing sunset on a lake",
+      "expected_answer": "a kayak",
+      "category": 4,
+      "reason": "Based on the event from summer 2023 where Evan took a photo during a camping trip featuring an amazing sunset and recalling peaceful moments kayaking and watching the sunset on a lake.",
+      "elapsed_time": 12.084561347961426,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 155,
+      "question": "Why did Evan apologize to his partner?",
+      "question_tokens": 8,
+      "answer": "Evan apologized because he was drunk one night, which embarrassed him, and because he accidentally urinated near his partner's rose bushes.",
+      "expected_answer": "for a drunken night",
+      "category": 4,
+      "reason": "Based on events from early January 2024, Evan apologized to his partner for a drunken night that embarrassed him and for an incident involving rose bushes caused by a pee accident while he was intoxicated.",
+      "elapsed_time": 8.323242902755737,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 156,
+      "question": "How does Evan describe being out on the water while kayaking and watching the sunset?",
+      "question_tokens": 17,
+      "answer": "Peaceful and calming, evoking a sense of tranquility and refreshment.",
+      "expected_answer": "peaceful",
+      "category": 4,
+      "reason": "Based on the event from last summer where Evan recalled peaceful moments kayaking and watching the sunset on a lake.",
+      "elapsed_time": 10.692159652709961,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1268983,
+      "completion_tokens": 38671,
+      "total_tokens": 1307654,
+      "calls": 518,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1204600,
+          "completion_tokens": 37692,
+          "total_tokens": 1242292,
+          "calls": 362
+        },
+        "None": {
+          "prompt_tokens": 64383,
+          "completion_tokens": 979,
+          "total_tokens": 65362,
+          "calls": 156
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 156,
+    "correct_count": 127,
+    "accuracy": 0.8082191780821918,
+    "category_stats": {
+      "1": {
+        "total": 37,
+        "correct": 31
+      },
+      "2": {
+        "total": 33,
+        "correct": 24
+      },
+      "3": {
+        "total": 13,
+        "correct": 13
+      },
+      "4": {
+        "total": 73,
+        "correct": 59
+      }
+    }
+  }
+}

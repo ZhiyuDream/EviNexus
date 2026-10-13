@@ -1,0 +1,3793 @@
+{
+  "conversation_idx": 4,
+  "namespace": "locomo_conv_4",
+  "model": "gpt-4.1-mini",
+  "total_questions": 178,
+  "total_time": 2674.2802352905273,
+  "total_wall_time": 160.5380642414093,
+  "results": [
+    {
+      "index": 1,
+      "question": "what are John's goals with regards to his basketball career?",
+      "question_tokens": 12,
+      "answer": "John aims to continuously improve his basketball skills, be a consistent performer to help his team, secure endorsement deals, build his personal brand, and prepare for life after basketball by using his platform for positive impact.",
+      "expected_answer": "improve shooting percentage, win a championship",
+      "category": 1,
+      "reason": "Used multiple recent STATE and CONTEXT nodes describing John's focus on skill improvement, teamwork, brand building, endorsements, and plans for life after basketball.",
+      "elapsed_time": 13.729913711547852,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "What are John's goals for his career that are not related to his basketball skills?",
+      "question_tokens": 17,
+      "answer": "Building his brand and endorsements, supporting youth sports and underserved communities, starting a foundation, doing charity work, and making a positive difference after his basketball career.",
+      "expected_answer": "get endorsements, build his brand, do charity work",
+      "category": 1,
+      "reason": "Based on multiple STATE and CONTEXT nodes describing John's focus beyond basketball skills, including brand building, endorsements, community involvement, charity work, and plans for life after basketball.",
+      "elapsed_time": 20.217610120773315,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "What items does John collect?",
+      "question_tokens": 6,
+      "answer": "Insufficient information",
+      "expected_answer": "sneakers, fantasy movie DVDs, jerseys",
+      "category": 1,
+      "reason": "No direct information about items John collects is present in the knowledge graph or event fragments.",
+      "elapsed_time": 27.307835578918457,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 54,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "Would Tim enjoy reading books by C. S. Lewis or John Greene?",
+      "question_tokens": 15,
+      "answer": "Yes; Tim would likely enjoy books by C. S. Lewis but there is no information about John Greene's books to confirm.",
+      "expected_answer": "C. S.Lewis",
+      "category": 3,
+      "reason": "Tim's strong preference for fantasy novels like Harry Potter, Game of Thrones, and The Name of the Wind by Patrick Rothfuss, combined with no mention of interest in John Greene's works, indicates his enjoyment aligns with fantasy authors similar to C. S. Lewis.",
+      "elapsed_time": 24.59405207633972,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 39,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "What books has Tim read?",
+      "question_tokens": 6,
+      "answer": "Tim has read the Harry Potter series, including being inspired by J.K. Rowling's works; 'A Dance with Dragons' from the Game of Thrones series; 'The Hobbit'; and is currently reading 'The Name of the Wind' by Patrick Rothfuss.",
+      "expected_answer": "Harry Potter, Game of Thrones, the Name of the Wind, The Alchemist, The Hobbit, A Dance with Dragons, and the Wheel of Time.",
+      "category": 1,
+      "reason": "Used multiple event and state nodes describing Tim's reading activities and favorite books.",
+      "elapsed_time": 14.530142068862915,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "Based on Tim's collections, what is a shop that he would enjoy visiting in New York city?",
+      "question_tokens": 20,
+      "answer": "A Harry Potter-themed shop in New York City",
+      "expected_answer": "House of MinaLima",
+      "category": 3,
+      "reason": "Tim's strong interest in the Harry Potter universe and fandom, combined with his past visit to a Harry Potter-related place in London and ongoing Harry Potter fan project, indicates he would enjoy shops related to Harry Potter in New York City.",
+      "elapsed_time": 20.733367919921875,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 39,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "In which month's game did John achieve a career-high score in points?",
+      "question_tokens": 15,
+      "answer": "Insufficient information",
+      "expected_answer": "June 2023",
+      "category": 2,
+      "reason": "No event or detail in the timeline or events mentions John achieving a career-high score in points or specifies the month of such a game.",
+      "elapsed_time": 24.23076581954956,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 46,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "Which geographical locations has Tim been to?",
+      "question_tokens": 8,
+      "answer": "London, Smoky Mountains, UK (castle visit), Ireland (planned study abroad), Universal Studios (planned visit)",
+      "expected_answer": "California, London, the Smoky Mountains",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes specifying Tim's travel locations with timestamps and descriptions.",
+      "elapsed_time": 16.12761688232422,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "Which outdoor gear company likely signed up John for an endorsement deal?",
+      "question_tokens": 13,
+      "answer": "a renowned outdoor gear company",
+      "expected_answer": "Under Armour",
+      "category": 3,
+      "reason": "Based on the event dated last week before 19 December 2023, John secured a deal with a renowned outdoor gear company, confirmed by his participation in a related photoshoot and use of new hiking gear.",
+      "elapsed_time": 12.302193403244019,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "Which endorsement deals has John been offered?",
+      "question_tokens": 8,
+      "answer": "John has been offered endorsement deals with Nike, a renowned outdoor gear company, and a popular beverage company.",
+      "expected_answer": "basketball shoes and gear deal with Nike, potential sponsorship with Gatorade, Moxie a popular beverage company, outdoor gear company",
+      "category": 1,
+      "reason": "Based on multiple event nodes detailing endorsement deals John secured, including deals with Nike, a renowned outdoor gear company, and a popular beverage company, all directly related to John.",
+      "elapsed_time": 16.51182532310486,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When was John in Seattle for a game?",
+      "question_tokens": 9,
+      "answer": "John is scheduled to be in Seattle for a game next month from 16 July 2023.",
+      "expected_answer": "early August, 2023",
+      "category": 2,
+      "reason": "The only event involving John and Seattle is a planned basketball game next month in Seattle mentioned at 16 July 2023, with no past event recorded for John being in Seattle for a game.",
+      "elapsed_time": 17.621108770370483,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "What sports does John like besides basketball?",
+      "question_tokens": 8,
+      "answer": "Travel and fantasy literature (no other sports besides basketball)",
+      "expected_answer": "surfing",
+      "category": 1,
+      "reason": "Entity_68 states John has a passion for basketball, travel, and fantasy literature; no other sports besides basketball are mentioned in relation to John's interests.",
+      "elapsed_time": 19.800636529922485,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 41,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "What year did John start surfing?",
+      "question_tokens": 7,
+      "answer": "2018",
+      "expected_answer": "2018",
+      "category": 2,
+      "reason": "Event from 16 July 2023 states John started surfing five years ago.",
+      "elapsed_time": 25.906720876693726,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 19,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "What does Tim do to escape reality?",
+      "question_tokens": 8,
+      "answer": "Tim escapes reality by reading and engaging deeply with fantasy novels and shows, such as Harry Potter and Game of Thrones, using them as immersive mental breaks to recharge and inspire him.",
+      "expected_answer": "Read fantasy books.",
+      "category": 1,
+      "reason": "Multiple STATE and CONTEXT nodes describe Tim's use of fantasy novels and shows as a form of escapism and mental refreshment, supported by EVENT nodes about his reading and writing activities related to fantasy literature.",
+      "elapsed_time": 16.09829068183899,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "What kind of writing does Tim do?",
+      "question_tokens": 8,
+      "answer": "Fantasy novel articles and fantasy novel writing",
+      "expected_answer": "comments on favorite books in a fantasy literature forum, articles on fantasy novels, studying characters, themes, and making book recommendations, writing a fantasy novel",
+      "category": 1,
+      "reason": "Based on recent EVENT and STATE nodes describing Tim's activities, he writes articles about fantasy novels analyzing characters, themes, and making recommendations, and he is also currently writing a fantasy novel.",
+      "elapsed_time": 15.792983293533325,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "Who is Anthony?",
+      "question_tokens": 4,
+      "answer": "Anthony is a person connected to John who is involved in social and charity events related to fandom interests.",
+      "expected_answer": "likely John's friend, colleague or family",
+      "category": 3,
+      "reason": "Based on entity_95 and the event involving John and Anthony, Anthony is identified as a person connected to John who participates in social and charity events related to fandom interests.",
+      "elapsed_time": 15.24846863746643,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "After how many weeks did Tim reconnect with the fellow Harry Potter fan from California?",
+      "question_tokens": 16,
+      "answer": "About 20 weeks",
+      "expected_answer": "three weeks",
+      "category": 2,
+      "reason": "The knowledge graph shows Tim had a chat with a Harry Potter fan in California last week (relative to 16 July 2023) and then reconnected at a Harry Potter party on 8 December 2023. The time between these events is about 20 weeks.",
+      "elapsed_time": 15.388250350952148,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "How many games has John mentioned winning?",
+      "question_tokens": 8,
+      "answer": "At least five games.",
+      "expected_answer": "6",
+      "category": 1,
+      "reason": "Counted all distinct events where John or his team won games as described in event nodes and their fragments.",
+      "elapsed_time": 9.889538288116455,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "What authors has Tim read books from?",
+      "question_tokens": 8,
+      "answer": "J.K. Rowling and Patrick Rothfuss.",
+      "expected_answer": "J.K. Rowling, R.R. Martin, Patrick Rothfuss, Paulo Coelho, and J. R. R. Tolkien.",
+      "category": 1,
+      "reason": "Based on multiple states and events describing Tim's reading habits and favorite authors, including direct mentions of J.K. Rowling and Patrick Rothfuss, as well as his engagement with fantasy series like Harry Potter and Game of Thrones.",
+      "elapsed_time": 17.622101545333862,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "What is a prominent charity organization that John might want to work with and why?",
+      "question_tokens": 16,
+      "answer": "A local organization helping disadvantaged kids with sports and education",
+      "expected_answer": "Good Sports, because they work with Nike, Gatorade, and Under Armour and they aim toprovide youth sports opportunities for kids ages 3-18 in high-need communities.",
+      "category": 3,
+      "reason": "John is focused on charity work supporting disadvantaged youth through sports and education, actively involved in youth sports advocacy and community development, and plans to team up with a local organization helping disadvantaged kids with sports and school.",
+      "elapsed_time": 17.19470453262329,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "Which city was John in before traveling to Chicago?",
+      "question_tokens": 10,
+      "answer": "New York City",
+      "expected_answer": "Seattle",
+      "category": 2,
+      "reason": "Based on the timeline events, John was in New York City before traveling to Chicago, as his trips to New York City occurred in late August 2023, and his trip to Chicago was on 11 August 2023, which is earlier. The closest city before Chicago in the timeline is New York City.",
+      "elapsed_time": 13.439264297485352,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "Which US cities does John mention visiting to Tim?",
+      "question_tokens": 10,
+      "answer": "Chicago and New York City",
+      "expected_answer": "Seattle, Chicago, New York",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing John's trips and conversations with Tim, John mentioned visiting Chicago and New York City, both major U.S. cities.",
+      "elapsed_time": 10.494694709777832,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "When did John meet with his teammates after returning from Chicago?",
+      "question_tokens": 12,
+      "answer": "15 August 2023",
+      "expected_answer": "August 15, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 15 August 2023, John met back up with his basketball teammates after his trip, which is the relevant reunion after returning from Chicago.",
+      "elapsed_time": 11.210247278213501,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "When is Tim attending a book conference?",
+      "question_tokens": 8,
+      "answer": "September 2023",
+      "expected_answer": "September 2023",
+      "category": 2,
+      "reason": "Based on the event at 7:54 pm on 17 August 2023, Tim planned to attend a book conference next month, which places the attendance in September 2023.",
+      "elapsed_time": 14.901141881942749,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "Where was John between August 11 and August 15 2023?",
+      "question_tokens": 15,
+      "answer": "Insufficient information",
+      "expected_answer": "Chicago",
+      "category": 2,
+      "reason": "Based on the event on 17 August 2023, John reunited with his basketball teammates after a trip, implying he was away before that date. The closest prior event with location is on 26 August 2023 (after the asked period), when John was in New York City and at home. No direct event or state specifies John's location between August 11 and August 15, 2023.",
+      "elapsed_time": 38.814348220825195,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 43,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "What similar sports collectible do Tim and John own?",
+      "question_tokens": 11,
+      "answer": "Signed basketballs",
+      "expected_answer": "signed basketball",
+      "category": 1,
+      "reason": "Context from 6 November 2023 states Tim owns a prized basketball signed by LeBron, and John has a signed basketball from his teammates, indicating both own signed basketballs as similar sports collectibles.",
+      "elapsed_time": 13.176392316818237,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "Which TV series does Tim mention watching?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "That, Wheel of Time",
+      "category": 1,
+      "reason": "Based on the event at 5:26 pm on 2 January 2024, Tim discussed favorite fantasy films and mentioned Star Wars; no TV series explicitly mentioned by Tim in the data.",
+      "elapsed_time": 22.519062519073486,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 25,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "Which popular time management technique does Tim use to prepare for exams?",
+      "question_tokens": 13,
+      "answer": "Pomodoro Technique",
+      "expected_answer": "Pomodoro technique",
+      "category": 3,
+      "reason": "Based on the CONTEXT and PATTERN nodes describing Tim's study habits during exam preparation, specifically the use of structured intervals of 25 minutes study followed by 5 minutes break.",
+      "elapsed_time": 20.49459981918335,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "Which popular music composer's tunes does Tim enjoy playing on the piano?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "John Williams",
+      "category": 3,
+      "reason": "No direct information in the knowledge graph about which popular music composer's tunes Tim enjoys playing on the piano.",
+      "elapsed_time": 22.8068904876709,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "What schools did John play basketball in and how many years was he with his team during high school?",
+      "question_tokens": 20,
+      "answer": "John played basketball in high school with his teammates for four years.",
+      "expected_answer": "Middle school, high school, and college and he was with his high school team for 4 years.",
+      "category": 1,
+      "reason": "Based on the event at 6:59 pm on 26 August 2023, John shared a picture of his high school basketball teammates, indicating he played basketball in high school with them for four years.",
+      "elapsed_time": 10.059057235717773,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "Which cities has John been to?",
+      "question_tokens": 7,
+      "answer": "New York City, Paris, Italy, Rocky Mountains, European coastline",
+      "expected_answer": "Seattle, Chicago, New York, and Paris.",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes specifying John's trips and travels with exact locations mentioned.",
+      "elapsed_time": 9.984436750411987,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "What month did Tim plan on going to Universal Studios?",
+      "question_tokens": 11,
+      "answer": "September 2023",
+      "expected_answer": "September, 2023",
+      "category": 2,
+      "reason": "Based on the event at 2:52 pm on 31 August 2023 stating Tim planned a trip to Universal Studios next month.",
+      "elapsed_time": 20.703276872634888,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 37,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "Which US states might Tim be in during September 2023 based on his plans of visiting Universal Studios?",
+      "question_tokens": 21,
+      "answer": "California or Florida",
+      "expected_answer": "California or Florida",
+      "category": 3,
+      "reason": "Tim's planned trip to Universal Studios next month from 31 August 2023 implies a visit in September 2023. Universal Studios locations in the US are in California and Florida.",
+      "elapsed_time": 9.992587327957153,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "When does John plan on traveling with his team on a team trip?",
+      "question_tokens": 14,
+      "answer": "Next month after 21 September 2023",
+      "expected_answer": "October, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 21 September 2023, John and his teammates are planning a team trip next month.",
+      "elapsed_time": 14.968052387237549,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "What could John do after his basketball career?",
+      "question_tokens": 9,
+      "answer": "Start a foundation and engage in charity work",
+      "expected_answer": "become a basketball coach since he likes giving back and leadership",
+      "category": 3,
+      "reason": "Based on John's current states and plans from 21 September 2023, he intends to use his platform post-basketball for charity work and possibly starting a foundation to make a positive impact.",
+      "elapsed_time": 8.724755764007568,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "What outdoor activities does John enjoy?",
+      "question_tokens": 7,
+      "answer": "Basketball, hiking, camping",
+      "expected_answer": "Hiking, surfing",
+      "category": 1,
+      "reason": "Based on events and states describing John's activities and interests, including camping in the Rocky Mountains, joining a hiking club, using new hiking gear, and his enjoyment of nature, along with his ongoing basketball involvement outdoors.",
+      "elapsed_time": 13.698364496231079,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "Who is Tim and John's favorite basketball player?",
+      "question_tokens": 10,
+      "answer": "LeBron",
+      "expected_answer": "LeBron James",
+      "category": 1,
+      "reason": "Tim owns a basketball signed by LeBron, indicating admiration; John admires LeBron's skills, leadership, and work ethic and has met him several times.",
+      "elapsed_time": 21.045350313186646,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 50,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "Which week did Tim visit the UK for the Harry Potter Conference?",
+      "question_tokens": 13,
+      "answer": "The week before 13 October 2023",
+      "expected_answer": "The week before October 13th, 2023.",
+      "category": 2,
+      "reason": "Based on the event dated 13 October 2023 stating Tim attended a Harry Potter conference in the UK last week, the timing is directly linked to the Harry Potter conference visit.",
+      "elapsed_time": 7.151021718978882,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "which country has Tim visited most frequently in his travels?",
+      "question_tokens": 11,
+      "answer": "The United Kingdom",
+      "expected_answer": "UK",
+      "category": 1,
+      "reason": "Events show Tim visited the UK multiple times (London Harry Potter tour, castle visit) and is planning a semester in Ireland, but no indication of more frequent visits to Ireland than the UK.",
+      "elapsed_time": 7.084803581237793,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "What year did Tim go to the Smoky Mountains?",
+      "question_tokens": 11,
+      "answer": "2023",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on the event dated 17 October 2023, Tim took a photo during his trip to the Smoky Mountains last summer, indicating the year of the visit.",
+      "elapsed_time": 28.778095245361328,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 23,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "Has Tim been to North Carolina and/or Tennesee states in the US?",
+      "question_tokens": 16,
+      "answer": "Yes; Tim has been to both North Carolina and Tennessee (Smoky Mountains trip).",
+      "expected_answer": "Yes",
+      "category": 2,
+      "reason": "Based on event records, Tim took a photo last summer during a trip to the Smoky Mountains, which are located in Tennessee and North Carolina.",
+      "elapsed_time": 9.233883380889893,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "What kind of fiction stories does Tim write?",
+      "question_tokens": 9,
+      "answer": "Fantasy fiction",
+      "expected_answer": "Fantasy stories with plot twists",
+      "category": 1,
+      "reason": "Based on multiple recent states and events, Tim is currently writing fantasy fiction inspired by authors like J.K. Rowling and Patrick Rothfuss, focusing on immersive fantasy worlds with themes of friendship, loyalty, and escapism.",
+      "elapsed_time": 9.112460851669312,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "What has John cooked?",
+      "question_tokens": 5,
+      "answer": "John has cooked a tasty soup improvising the recipe and often makes honey garlic chicken with roasted vegetables.",
+      "expected_answer": "Soup, a slow cooker meal, and honey garlic chicken with roasted veg.",
+      "category": 1,
+      "reason": "Based on recent event nodes describing John's cooking activities and shared meals.",
+      "elapsed_time": 8.67830514907837,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "What does John like about Lebron James?",
+      "question_tokens": 9,
+      "answer": "John likes LeBron James's skills, leadership, work ethic, and dedication to basketball.",
+      "expected_answer": "His heart, determination, skills, and leadership.",
+      "category": 1,
+      "reason": "Based on states and events describing John's admiration and inspiration from LeBron's skills, leadership, work ethic, and dedication to basketball.",
+      "elapsed_time": 10.305525064468384,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "When did John and his wife go on a European vacation?",
+      "question_tokens": 12,
+      "answer": "Early November 2023",
+      "expected_answer": "November, 2023.",
+      "category": 2,
+      "reason": "Based on event nodes describing John and his wife leaving for a European vacation at 11:41 am on 6 November 2023 and their road trip along the European coastline recently before the conversation on 11 November 2023.",
+      "elapsed_time": 11.468928337097168,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "Which country was Tim visiting in the second week of November?",
+      "question_tokens": 12,
+      "answer": "United Kingdom",
+      "expected_answer": "UK",
+      "category": 2,
+      "reason": "Based on the event dated 16 November 2023, Tim was visiting the UK during that week, which includes the second week of November.",
+      "elapsed_time": 11.068007230758667,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "Where was Tim in the week before 16 November 2023?",
+      "question_tokens": 14,
+      "answer": "At home, focused on studying and writing",
+      "expected_answer": "UK",
+      "category": 2,
+      "reason": "Based on events and states around November 2023, Tim was engaged in academic work, writing, and studying at home during the week before 16 November 2023, with no location change or travel events recorded for that period.",
+      "elapsed_time": 14.226003885269165,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "When did John get married at a greenhouse?",
+      "question_tokens": 9,
+      "answer": "2 October 2023",
+      "expected_answer": "last week of September 2023",
+      "category": 2,
+      "reason": "Based on the event dated 2 October 2023, John and his girlfriend had their wedding ceremony at a greenhouse venue.",
+      "elapsed_time": 6.281548023223877,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "When did John get an ankle injury in 2023?",
+      "question_tokens": 12,
+      "answer": "During the 2023 basketball season before November 21",
+      "expected_answer": "around November 16, 2023",
+      "category": 1,
+      "reason": "Based on event nodes specifying John's ankle injury timing in 2023, the earliest mention is 'last season' at 21 November 2023, indicating the injury occurred during the basketball season prior to that date.",
+      "elapsed_time": 10.834604263305664,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "How many times has John injured his ankle?",
+      "question_tokens": 9,
+      "answer": "John has injured his ankle twice.",
+      "expected_answer": "two times",
+      "category": 1,
+      "reason": "Two distinct injury events involving John's ankle are recorded: one last season requiring time off and physical therapy, and another not too long ago causing missed games and ongoing rehabilitation.",
+      "elapsed_time": 17.601285696029663,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "Which book was John reading during his recovery from an ankle injury?",
+      "question_tokens": 13,
+      "answer": "'Dune' by Frank Herbert",
+      "expected_answer": "The Alchemist",
+      "category": 1,
+      "reason": "Based on event nodes indicating John's reading activities during his injury recovery period, including finishing 'The Alchemist' recently and currently reading 'Dune'.",
+      "elapsed_time": 14.305532693862915,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "What kind of yoga for building core strength might John benefit from?",
+      "question_tokens": 13,
+      "answer": "Yoga poses such as Warrior II",
+      "expected_answer": "Hatha Yoga",
+      "category": 3,
+      "reason": "Based on recent events, John practices yoga poses like Warrior II, which is specifically associated with building strength and stability, indicating its benefit for core strength.",
+      "elapsed_time": 9.712548732757568,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "What does John do to supplement his basketball training?",
+      "question_tokens": 10,
+      "answer": "John supplements his basketball training with strength training at a gym to build muscle, increase power, prevent injuries, and enhance overall athleticism.",
+      "expected_answer": "Yoga, strength training",
+      "category": 1,
+      "reason": "Used event and state nodes describing John's training routines and recent activities, including his balance of basketball practice and strength training, and his use of a gym for conditioning.",
+      "elapsed_time": 11.044800519943237,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "What other exercises can help John with his basketball performance?",
+      "question_tokens": 11,
+      "answer": "Strength training exercises can help John improve his basketball performance by building muscle, increasing power, preventing injuries, and enhancing overall athleticism.",
+      "expected_answer": "Sprinting, long-distance running, and boxing.",
+      "category": 3,
+      "reason": "Information from contexts and states about John's training routines and the importance of strength training for basketball performance.",
+      "elapsed_time": 11.823036909103394,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "When did John take a trip to the Rocky Mountains?",
+      "question_tokens": 11,
+      "answer": "Last year",
+      "expected_answer": "2022",
+      "category": 2,
+      "reason": "Based on the EVENT node dated 1 December 2023, John took a trip to the Rocky Mountains last year.",
+      "elapsed_time": 24.51703906059265,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 19,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "When did John start playing professionally?",
+      "question_tokens": 7,
+      "answer": "Around May 2023",
+      "expected_answer": "May, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 21 May 2023, John signed with the Minnesota Wolves professional basketball team and was preparing for the upcoming season, and by December 2023 he had been playing professionally for just under a year.",
+      "elapsed_time": 7.0343544483184814,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "When did Tim start playing the violin?",
+      "question_tokens": 8,
+      "answer": "Around early December 2023",
+      "expected_answer": "August 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 6 December 2023, Tim recently started learning to play the violin.",
+      "elapsed_time": 8.405247926712036,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "What instruments does Tim play?",
+      "question_tokens": 6,
+      "answer": "Violin and piano",
+      "expected_answer": "piano, violin",
+      "category": 1,
+      "reason": "Based on recent event information, Tim has been learning to play the violin and has been playing the piano for about four months.",
+      "elapsed_time": 6.838865280151367,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "When did John attend the Harry Potter trivia?",
+      "question_tokens": 9,
+      "answer": "2 August 2023",
+      "expected_answer": "August 2023.",
+      "category": 2,
+      "reason": "Based on the event dated 2 August 2023 where John and Anthony attended a charity event including a Harry Potter trivia contest.",
+      "elapsed_time": 8.63505506515503,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "Which career-high performances did John achieve in 2023?",
+      "question_tokens": 12,
+      "answer": "John's career-high performances in 2023 include a career-high in assists in December and winning a basketball trophy.",
+      "expected_answer": "highest point score, highest assist",
+      "category": 1,
+      "reason": "Based on event nodes from December 2023, John achieved a career-high in assists during a big basketball game last Friday (8 December 2023) and recently won a basketball trophy marking a significant achievement.",
+      "elapsed_time": 10.745206832885742,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "When did John achieve a career-high assist performance?",
+      "question_tokens": 10,
+      "answer": "11 December 2023",
+      "expected_answer": "December 11, 2023",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:28 pm on 11 December 2023, John achieved a career-high in assists during a basketball game last Friday.",
+      "elapsed_time": 13.159828186035156,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What books has John read?",
+      "question_tokens": 6,
+      "answer": "John has read an amazing fantasy series with many twists, 'The Alchemist' which he recently reread, and is currently reading 'Dune' by Frank Herbert.",
+      "expected_answer": "inpsiring book on dreaming big, The Alchemist, fantasy series, non-fiction books on personal development, Dune",
+      "category": 1,
+      "reason": "Used EVENT nodes describing John's recent and past reading activities.",
+      "elapsed_time": 13.287723064422607,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "What does John do to share his knowledge?",
+      "question_tokens": 9,
+      "answer": "John shares his knowledge by conducting seminars on sports and marketing and mentoring younger basketball players.",
+      "expected_answer": "gives seminars, mentors younger players.",
+      "category": 1,
+      "reason": "Based on event information from 26 December 2023 and 17 October 2023, John shares his knowledge by conducting seminars to help people with sports and marketing and by mentoring younger players on his basketball team.",
+      "elapsed_time": 13.743350267410278,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "When did John organize a basketball camp for kids?",
+      "question_tokens": 10,
+      "answer": "last summer",
+      "expected_answer": "summer 2023",
+      "category": 2,
+      "reason": "Based on the event dated 26 December 2023, John organized a basketball camp for kids in his hometown last summer.",
+      "elapsed_time": 7.4032769203186035,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "Which month was John in Italy?",
+      "question_tokens": 7,
+      "answer": "December 2023",
+      "expected_answer": "December, 2023",
+      "category": 2,
+      "reason": "Based on the event dated 2 January 2024 stating John traveled to Italy last month, the month of John's Italy trip is identified as December 2023.",
+      "elapsed_time": 10.034135580062866,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "What fantasy movies does Tim like?",
+      "question_tokens": 7,
+      "answer": "Star Wars and Harry Potter and the Philosopher's Stone",
+      "expected_answer": "Lord of the Rings, Harry Potter, and Star Wars.",
+      "category": 1,
+      "reason": "Based on the event at 5:26 pm on 2 January 2024 where Tim and John discussed favorite fantasy films, Tim favors Star Wars. Additionally, Tim has a special nostalgic connection to 'Harry Potter and the Philosopher's Stone' movie.",
+      "elapsed_time": 8.992395401000977,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "What is a Star Wars book that Tim might enjoy?",
+      "question_tokens": 11,
+      "answer": "'Star Wars: Thrawn' by Timothy Zahn",
+      "expected_answer": "Star Wars: Jedi Apprentice by Judy Blundell and David Farland. It is a highly rated and immersive series about his favorite movies.",
+      "category": 3,
+      "reason": "Tim enjoys immersive fantasy novels like 'The Name of the Wind' by Patrick Rothfuss and has a strong passion for Star Wars as discussed with John.",
+      "elapsed_time": 8.44915223121643,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "What would be a good hobby related to his travel dreams for Tim to pick up?",
+      "question_tokens": 17,
+      "answer": "Joining a travel club or learning musical instruments like piano or violin",
+      "expected_answer": "Writing a travel blog.",
+      "category": 3,
+      "reason": "Tim's travel dreams are inspired by fantasy literature and cultural exploration; he joined a travel club and is learning musical instruments as creative outlets. His interest in castles and Harry Potter fandom suggests hobbies linked to travel and fantasy.",
+      "elapsed_time": 11.218120336532593,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "What day did Tim get into his study abroad program?",
+      "question_tokens": 11,
+      "answer": "Friday, 5 January 2024",
+      "expected_answer": "Januarty 5, 2024",
+      "category": 2,
+      "reason": "Based on the event recorded at 5:24 pm on 7 January 2024, Tim got accepted into the study abroad program on that Friday.",
+      "elapsed_time": 11.111984014511108,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "When will Tim leave for Ireland?",
+      "question_tokens": 7,
+      "answer": "Next month after January 2024",
+      "expected_answer": "February, 2024",
+      "category": 2,
+      "reason": "Based on the event dated 7 January 2024, Tim was accepted into a study abroad program and plans to go to Ireland next month for a semester.",
+      "elapsed_time": 11.56432056427002,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "Which Star Wars-related locations would Tim enjoy during his visit to Ireland?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "Skellig Michael, Malin Head, Loop Head, Ceann Sibéal, and Brow Head because they are Star Wars filming locations.",
+      "category": 3,
+      "reason": "No Star Wars-related locations in Ireland are mentioned or linked to Tim's interests in the knowledge graph; only general Irish landmarks and other fandom-related places are noted.",
+      "elapsed_time": 28.24073076248169,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 53,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "Which team did John sign with on 21 May, 2023?",
+      "question_tokens": 15,
+      "answer": "Minnesota Wolves",
+      "expected_answer": "The Minnesota Wolves",
+      "category": 4,
+      "reason": "Based on the event at 7:48 pm on 21 May, 2023, John signed with the Minnesota Wolves basketball team.",
+      "elapsed_time": 9.316384315490723,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "What is John's position on the team he signed with?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "shooting guard",
+      "category": 4,
+      "reason": "Based on the event and state nodes related to John and the Minnesota Wolves, no specific position on the team is mentioned.",
+      "elapsed_time": 19.293823719024658,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 54,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "What challenge did John encounter during pre-season training?",
+      "question_tokens": 10,
+      "answer": "John struggled to fit into the new team's style of play during pre-season training.",
+      "expected_answer": "fitting into the new team's style of play",
+      "category": 4,
+      "reason": "Used the state information from 7:48 pm on 21 May 2023 during pre-season indicating John's challenge.",
+      "elapsed_time": 9.39891004562378,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "What aspects of the Harry Potter universe will be discussed in John's fan project collaborations?",
+      "question_tokens": 17,
+      "answer": "Characters, spells, and magical creatures from the Harry Potter universe.",
+      "expected_answer": "characters, spells, magical creatures",
+      "category": 4,
+      "reason": "Based on event and state information about Tim's Harry Potter fan project collaborations involving John, which specify the focus on characters, spells, and magical creatures within the Harry Potter universe.",
+      "elapsed_time": 14.87998628616333,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What forum did Tim join recently?",
+      "question_tokens": 7,
+      "answer": "Fantasy literature forum",
+      "expected_answer": "fantasy literature forum",
+      "category": 4,
+      "reason": "Based on the event at 4:17 pm on 2 August 2023, Tim joined a fantasy literature forum recently and engaged in discussions about his favorite books.",
+      "elapsed_time": 9.756745338439941,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "What kind of picture did Tim share as part of their Harry Potter book collection?",
+      "question_tokens": 16,
+      "answer": "A picture from MinaLima, creators of Harry Potter film props.",
+      "expected_answer": "MinaLima's creation from the Harry Potter films",
+      "category": 4,
+      "reason": "Based on the event at 5:08 pm on 15 June 2023, Tim shared a picture of his book collection that included a picture from MinaLima, creators of Harry Potter film props, expressing his love for their work and connection to the wizarding world.",
+      "elapsed_time": 9.573711395263672,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "What was the highest number of points John scored in a game recently?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "40 points",
+      "category": 4,
+      "reason": "No specific point totals for John's recent games are mentioned in the event nodes; only assists, buzzer-beaters, and game outcomes are described without scoring details.",
+      "elapsed_time": 20.853607654571533,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 39,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "What did John celebrate at a restaurant with teammates?",
+      "question_tokens": 10,
+      "answer": "John celebrated getting to know his new teammates.",
+      "expected_answer": "a tough win",
+      "category": 4,
+      "reason": "Based on the event at 8:17 pm on 21 September 2023, John attended a local restaurant with new teammates to get to know them better, indicating a social/team bonding occasion rather than a celebration of a specific achievement.",
+      "elapsed_time": 9.602895498275757,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "What kind of deals did John sign with Nike and Gatorade?",
+      "question_tokens": 14,
+      "answer": "John signed a deal with Nike for basketball shoes and gear and was negotiating a sponsorship deal with Gatorade.",
+      "expected_answer": "basketball shoe and gear deal with Nike, potential sponsorship deal with Gatorade",
+      "category": 4,
+      "reason": "Based on the event at 4:21 pm on 16 July 2023, John signed a deal with Nike for basketball shoes and gear, and was in talks with Gatorade for potential sponsorship. Later events confirm endorsement deals but do not specify additional details about Gatorade.",
+      "elapsed_time": 9.312280654907227,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "Which city is John excited to have a game at?",
+      "question_tokens": 11,
+      "answer": "Seattle",
+      "expected_answer": "Seattle",
+      "category": 4,
+      "reason": "John is planning to play a basketball game next month in Seattle and enjoys the city for its energy, diversity, and passionate sports fans, as indicated by multiple event and state nodes.",
+      "elapsed_time": 19.77662467956543,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 39,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "How long has John been surfing?",
+      "question_tokens": 7,
+      "answer": "Five years",
+      "expected_answer": "five years",
+      "category": 4,
+      "reason": "Based on the event at 16 July 2023 stating John started surfing five years ago and the ongoing context confirming this duration.",
+      "elapsed_time": 8.692273378372192,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "How does John feel while surfing?",
+      "question_tokens": 7,
+      "answer": "excited and free-feeling",
+      "expected_answer": "super exciting and free-feeling",
+      "category": 4,
+      "reason": "State node at 4:21 pm on 16 July 2023 describes John enjoying surfing as exciting and free-feeling, directly addressing his feelings while surfing.",
+      "elapsed_time": 13.948237419128418,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What kind of articles has Tim been writing about for the online magazine?",
+      "question_tokens": 14,
+      "answer": "Articles about fantasy novels, studying characters, themes, and making book recommendations.",
+      "expected_answer": "different fantasy novels, characters, themes, and book recommendations",
+      "category": 4,
+      "reason": "Based on event and state information from August 2023 and ongoing updates, Tim writes articles for an online magazine about fantasy novels, focusing on character studies, themes, and book recommendations.",
+      "elapsed_time": 8.22778034210205,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "Which two fantasy novels does Tim particularly enjoy writing about?",
+      "question_tokens": 11,
+      "answer": "Harry Potter and Game of Thrones",
+      "expected_answer": "Harry Potter and Game of Thrones",
+      "category": 4,
+      "reason": "Based on multiple state and context nodes showing Tim's engagement and inspiration from specific fantasy novels, particularly Harry Potter and Game of Thrones, as well as his current reading and writing focus on 'The Name of the Wind' by Patrick Rothfuss.",
+      "elapsed_time": 7.878463506698608,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What did Anthony and John end up playing during the charity event?",
+      "question_tokens": 13,
+      "answer": "Harry Potter trivia contest",
+      "expected_answer": "an intense Harry Potter trivia contest",
+      "category": 4,
+      "reason": "Based on the event at 4:17 pm on 2 August 2023 involving John and Anthony at a charity event, they participated in a Harry Potter trivia contest together.",
+      "elapsed_time": 12.670289516448975,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What did John share with the person he skyped about?",
+      "question_tokens": 12,
+      "answer": "Insufficient information",
+      "expected_answer": "Characters from Harry Potter",
+      "category": 4,
+      "reason": "No event or fragment explicitly describes what John shared during a Skype call with a person; available events about John involve trips, cooking, basketball, and discussions with Tim, but none specify Skype sharing content.",
+      "elapsed_time": 22.93676519393921,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "How did John describe the team bond?",
+      "question_tokens": 8,
+      "answer": "John described the team bond as strong, like a family away from home, emphasizing support, motivation, camaraderie, unity, and close friendships built through shared activities on and off the court.",
+      "expected_answer": "Awesome",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes describing John's statements about his basketball team bond, including references from 9 August, 21 September, 8 December, and 19 December 2023.",
+      "elapsed_time": 9.80789852142334,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "How did John get introduced to basketball?",
+      "question_tokens": 8,
+      "answer": "John was introduced to basketball at age 10 after watching NBA games with his dad.",
+      "expected_answer": "Dad signed him up for a local league",
+      "category": 4,
+      "reason": "Based on the event at 1:08 pm on 11 August 2023, which describes John's basketball journey starting at age 10 after watching NBA games with his dad.",
+      "elapsed_time": 13.537172794342041,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 36,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What is John's number one goal in his basketball career?",
+      "question_tokens": 12,
+      "answer": "To improve his basketball skills to be a consistent performer who helps his team while building his brand for life after basketball.",
+      "expected_answer": "Winning a championship",
+      "category": 4,
+      "reason": "Based on multiple recent STATE and CONTEXT nodes describing John's focus on continuous improvement, teamwork, consistent performance, and brand building in his basketball career.",
+      "elapsed_time": 10.171998023986816,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What organization is John teaming up with for his charity work?",
+      "question_tokens": 13,
+      "answer": "a local organization helping disadvantaged kids with sports and school",
+      "expected_answer": "A local organization helping disadvantaged kids with sports and school",
+      "category": 4,
+      "reason": "Based on the event at 1:08 pm on 11 August 2023, John plans to start charity work by teaming up with a local organization helping disadvantaged kids with sports and school.",
+      "elapsed_time": 9.044363021850586,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "When did John meet back up with his teammates after his trip in August 2023?",
+      "question_tokens": 18,
+      "answer": "15 August 2023",
+      "expected_answer": "Aug 15th",
+      "category": 4,
+      "reason": "Based on the event dated 17 August 2023, John met back up with his basketball teammates on the 15th after his trip, described as an amazing reunion.",
+      "elapsed_time": 8.613728523254395,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "What did John's teammates give him when they met on Aug 15th?",
+      "question_tokens": 16,
+      "answer": "A signed basketball",
+      "expected_answer": "a basketball with autographs on it",
+      "category": 4,
+      "reason": "Based on the event and state information from 15 August 2023, John met with his basketball teammates and they gave him a signed basketball as a symbol of their friendship and support.",
+      "elapsed_time": 9.338338136672974,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "Why did John's teammates sign the basketball they gave him?",
+      "question_tokens": 12,
+      "answer": "As a reminder of their friendship and support",
+      "expected_answer": "to show their friendship and appreciation",
+      "category": 4,
+      "reason": "State at 7:54 pm on 17 August 2023 indicates the signed basketball was given as a reminder of friendship and support from John's teammates.",
+      "elapsed_time": 8.740718364715576,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "What is the main intention behind Tim wanting to attend the book conference?",
+      "question_tokens": 14,
+      "answer": "To connect with fellow book lovers and authors, discuss favorite novels and new releases, and deepen his passion for literature.",
+      "expected_answer": "to learn more about literature and create a stronger bond to it",
+      "category": 4,
+      "reason": "Based on the event information about Tim hoping to attend the book conference next month, which is described as a gathering of authors, publishers, and book lovers to discuss favorite novels and new releases, and Tim's expressed feelings of connection and inspiration from similar events, the main intention is related to literature appreciation and community engagement.",
+      "elapsed_time": 11.573280572891235,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "What new activity has Tim started learning in August 2023?",
+      "question_tokens": 13,
+      "answer": "playing the piano",
+      "expected_answer": "play the piano",
+      "category": 4,
+      "reason": "Based on event information from August 2023, Tim started learning to play the piano then, with progress noted by December 2023.",
+      "elapsed_time": 9.235307693481445,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "Which movie's theme is Tim's favorite to play on the piano?",
+      "question_tokens": 14,
+      "answer": "Insufficient information",
+      "expected_answer": "\"Harry Potter and the Philosopher's Stone\"",
+      "category": 4,
+      "reason": "No direct information in the knowledge graph or event fragments links Tim's favorite piano theme to any specific movie.",
+      "elapsed_time": 23.3125741481781,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 36,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "What special memory does \"Harry Potter and the Philosopher's Stone\" bring to Tim?",
+      "question_tokens": 18,
+      "answer": "Special nostalgic and magical family memories involving warm bonding moments",
+      "expected_answer": "Watching it with his family",
+      "category": 4,
+      "reason": "Based on entity_106 and related context nodes describing Tim's experience with 'Harry Potter and the Philosopher's Stone', it holds special nostalgic and magical family significance, evoking warm memories and bonding moments.",
+      "elapsed_time": 9.380236864089966,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "Which movie does Tim mention they enjoy watching during Thanksgiving?",
+      "question_tokens": 11,
+      "answer": "Home Alone",
+      "expected_answer": "\"Home Alone\"",
+      "category": 4,
+      "reason": "Based on the event and context nodes describing Tim's family Thanksgiving traditions, the movies they watch during Thanksgiving are explicitly listed as Home Alone, Elf, and The Santa Clause.",
+      "elapsed_time": 11.516290664672852,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What tradition does Tim mention they love during Thanksgiving?",
+      "question_tokens": 10,
+      "answer": "Watching classic holiday movies such as Home Alone, Elf, and The Santa Clause.",
+      "expected_answer": "Prepping the feast and talking about what they're thankful for",
+      "category": 4,
+      "reason": "Based on the event information from 21 August 2023, Tim's family Thanksgiving traditions include prepping the feast, sharing what they're thankful for, and watching classic holiday movies like Home Alone, Elf, and The Santa Clause.",
+      "elapsed_time": 8.990190029144287,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "How long did John and his high school basketball teammates play together?",
+      "question_tokens": 13,
+      "answer": "Four years",
+      "expected_answer": "Four years",
+      "category": 4,
+      "reason": "Based on the event and context nodes dated 26 August 2023, John and his high school basketball teammates played together for four years.",
+      "elapsed_time": 7.411084890365601,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "How was John's experience in New York City?",
+      "question_tokens": 10,
+      "answer": "Mixed; John initially struggled with the subway but ultimately enjoyed exploring New York City's vibrant culture and restaurants.",
+      "expected_answer": "Amazing",
+      "category": 4,
+      "reason": "Based on event and state nodes describing John's trip to New York City, including his initial subway troubles and eventual enjoyment of the city's vibrant culture.",
+      "elapsed_time": 8.626101016998291,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What did John say about NYC, enticing Tim to visit?",
+      "question_tokens": 12,
+      "answer": "John said New York City has a vibrant culture, diverse food, and iconic attractions, making it a highly recommended and exciting place to visit.",
+      "expected_answer": "It's got so much to check out - the culture, food - you won't regret it.",
+      "category": 4,
+      "reason": "Based on event and entity information about John's trip to New York City and his supportive friendship with Tim, the data shows John enjoyed exploring the city's vibrant culture and culinary scene, which is highlighted as a popular and rich cultural destination. This positive experience likely enticed Tim.",
+      "elapsed_time": 11.098759651184082,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What kind of soup did John make recently?",
+      "question_tokens": 9,
+      "answer": "A tasty soup made by improvising the recipe",
+      "expected_answer": "tasty soup with sage",
+      "category": 4,
+      "reason": "Based on the event at 2:52 pm on 31 August 2023, John recently made a tasty soup by improvising a recipe.",
+      "elapsed_time": 8.257551670074463,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "What spice did John add to the soup for flavor?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "sage",
+      "category": 4,
+      "reason": "No specific spice mentioned in the events or details about John's cooking activities in the knowledge graph.",
+      "elapsed_time": 25.452187538146973,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 53,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "What is Tim excited to see at Universal Studios?",
+      "question_tokens": 10,
+      "answer": "Harry Potter-themed attractions",
+      "expected_answer": "The Harry Potter stuff",
+      "category": 4,
+      "reason": "Based on the event and state information, Tim is excited about his upcoming trip to Universal Studios, which is known for its Harry Potter attractions. Tim's strong passion for Harry Potter and related fandom activities indicates he is excited to see the Harry Potter-themed experiences at Universal Studios.",
+      "elapsed_time": 9.688420057296753,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "Where are John and his teammates planning to explore on a team trip?",
+      "question_tokens": 14,
+      "answer": "A new city",
+      "expected_answer": "a new city",
+      "category": 4,
+      "reason": "Based on the event at 8:17 pm on 21 September 2023, John and his teammates are planning a team trip next month to explore a new city and have fun. No specific city name is given.",
+      "elapsed_time": 11.703164339065552,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What city did Tim suggest to John for the team trip next month?",
+      "question_tokens": 14,
+      "answer": "Seattle",
+      "expected_answer": "Edinburgh, Scotland",
+      "category": 4,
+      "reason": "The event at 4:21 pm on 16 July 2023 mentions John planning a basketball game next month in Seattle, a city he enjoys exploring, indicating Tim suggested Seattle for the team trip.",
+      "elapsed_time": 35.09875702857971,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 46,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "What does John want to do after his basketball career?",
+      "question_tokens": 11,
+      "answer": "Start a foundation and do charity work to make a positive difference",
+      "expected_answer": "positively influence and inspire others, potentially start a foundation and engage in charity work",
+      "category": 4,
+      "reason": "Based on John's current states and plans from 21 September 2023, he wants to use his platform for positive impact after basketball, including starting a foundation and charity work.",
+      "elapsed_time": 7.35603666305542,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What advice did Tim give John about picking endorsements?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "Ensure they align with values and brand, look for companies that share the desire to make a change and help others, make sure the endorsement feels authentic",
+      "category": 4,
+      "reason": "No direct event or fragment contains advice from Tim to John about picking endorsements; only general information about John's endorsements and brand building is available.",
+      "elapsed_time": 33.607603549957275,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 61,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What book recommendation did Tim give to John for the trip?",
+      "question_tokens": 12,
+      "answer": "The Name of the Wind by Patrick Rothfuss",
+      "expected_answer": "A fantasy novel by Patrick Rothfuss",
+      "category": 4,
+      "reason": "Based on the knowledge graph, Tim is currently reading and recommends the fantasy novel 'The Name of the Wind' by Patrick Rothfuss, noted as suitable for travel reading and immersive storytelling.",
+      "elapsed_time": 14.551578521728516,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "What type of venue did John and his girlfriend choose for their wedding ceremony?",
+      "question_tokens": 15,
+      "answer": "greenhouse venue",
+      "expected_answer": "Greenhouse",
+      "category": 4,
+      "reason": "Based on event details from the wedding day last week, John and his girlfriend held their ceremony at a greenhouse venue described as intimate and aesthetically pleasing, chosen due to pandemic safety considerations.",
+      "elapsed_time": 7.800329923629761,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What was the setting for John and his wife's first dance?",
+      "question_tokens": 13,
+      "answer": "A cozy restaurant with music and candlelight.",
+      "expected_answer": "Cozy restaurant",
+      "category": 4,
+      "reason": "Based on the event at 3:00 pm on 2 October 2023 describing John and his new wife's first dance location and atmosphere.",
+      "elapsed_time": 12.200626134872437,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "Which basketball team does Tim support?",
+      "question_tokens": 7,
+      "answer": "Insufficient information",
+      "expected_answer": "The Wolves",
+      "category": 4,
+      "reason": "No direct information links Tim to supporting any specific basketball team; mentions relate to John's basketball career and Tim's interests in fantasy and personal growth.",
+      "elapsed_time": 80.42285704612732,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 26,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "What passion does Tim mention connects him with people from all over the world?",
+      "question_tokens": 15,
+      "answer": "Fantasy literature, particularly the Harry Potter fandom",
+      "expected_answer": "passion for fantasy stuff",
+      "category": 4,
+      "reason": "Tim's passion for fantasy literature, especially the Harry Potter fandom, is repeatedly mentioned as connecting him with people worldwide, supported by his attendance at a Harry Potter conference and engagement in related fan projects.",
+      "elapsed_time": 10.218987941741943,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "How does John describe the game season for his team?",
+      "question_tokens": 11,
+      "answer": "John describes the game season as intense and challenging with tough losses and great wins, culminating in winning a trophy; he feels positive momentum, strong team camaraderie, unity, and personal fulfillment.",
+      "expected_answer": "intense with tough losses and great wins",
+      "category": 4,
+      "reason": "Based on recent events and states describing John's basketball season with his team, including intense games, tough losses and great wins, culminating in winning a trophy, and his expressed feelings of positive momentum, motivation, camaraderie, unity, and fulfillment.",
+      "elapsed_time": 10.453439474105835,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "How does John say his team handles tough opponents?",
+      "question_tokens": 10,
+      "answer": "John says his team handles tough opponents by maintaining strong teamwork and mutual support, using challenges as motivation to improve and never quit.",
+      "expected_answer": "by backing each other up and not quitting",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes describing John's team dynamics and his statements about handling challenges, particularly the 13 October 2023 and 21 October 2023 states and recent game events.",
+      "elapsed_time": 11.810739755630493,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What motivates John's team to get better, according to John?",
+      "question_tokens": 14,
+      "answer": "The belief and support of his teammates, love for improving his skills, and using challenges and tough competition as motivation.",
+      "expected_answer": "facing tough opponents",
+      "category": 4,
+      "reason": "Based on multiple recent states describing John's motivation, including his statements about being driven by the belief and support of his teammates, love for improving skills, using challenges and tough opponents as motivation, and the strong bonds and mutual encouragement within the team.",
+      "elapsed_time": 8.031689405441284,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What did John's team win at the end of the season?",
+      "question_tokens": 13,
+      "answer": "A basketball trophy",
+      "expected_answer": "a trophy",
+      "category": 4,
+      "reason": "Based on multiple event nodes from October to December 2023, John's basketball team completed the season by winning a trophy, marking a significant achievement.",
+      "elapsed_time": 12.387531518936157,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 34,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "Where did Tim capture the photography of the sunset over the mountain range?",
+      "question_tokens": 14,
+      "answer": "Smoky Mountains",
+      "expected_answer": "Smoky Mountains",
+      "category": 4,
+      "reason": "Based on the event at 1:50 pm on 17 October 2023, Tim took a photo last summer during his trip to the Smoky Mountains, capturing nature's beauty, which matches the sunset over the mountain range photography.",
+      "elapsed_time": 11.268373966217041,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "How does John feel about being seen as a mentor by some of the younger players?",
+      "question_tokens": 17,
+      "answer": "Positive and rewarding",
+      "expected_answer": "It feels great",
+      "category": 4,
+      "reason": "Based on ongoing states and events describing John's mentoring role during the off-season, he finds mentoring rewarding, adapts to younger players' differences, motivates and encourages them, and enjoys seeing their growth and confidence.",
+      "elapsed_time": 11.546152114868164,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "What does John find rewarding about mentoring the younger players?",
+      "question_tokens": 11,
+      "answer": "Seeing the younger players' growth and increased confidence, adapting to their differences, and motivating and encouraging them.",
+      "expected_answer": "Seeing their growth, improvement, and confidence",
+      "category": 4,
+      "reason": "Based on the state at 1:50 pm on 17 October 2023 describing John's ongoing mentoring activities and experiences.",
+      "elapsed_time": 21.853795528411865,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "What has John been able to help the younger players achieve?",
+      "question_tokens": 12,
+      "answer": "John has helped the younger players achieve growth in their confidence, communication, bonding, and overall basketball skills.",
+      "expected_answer": "reach their goals",
+      "category": 4,
+      "reason": "Based on multiple STATE and EVENT nodes describing John's mentoring activities during the off-season and ongoing support for younger players, he has helped them grow in confidence, communication, bonding, and overall development.",
+      "elapsed_time": 72.08940958976746,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What genre is the novel that Tim is writing?",
+      "question_tokens": 10,
+      "answer": "Fantasy",
+      "expected_answer": "Fantasy",
+      "category": 4,
+      "reason": "Based on the event at 5:51 pm on 21 October 2023, Tim is currently writing a fantasy novel, supported by his ongoing engagement with fantasy literature and fandom.",
+      "elapsed_time": 25.045364141464233,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 34,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "Who is one of Tim's sources of inspiration for writing?",
+      "question_tokens": 12,
+      "answer": "J.K. Rowling",
+      "expected_answer": "J.K. Rowling",
+      "category": 4,
+      "reason": "Multiple states and contexts indicate Tim admires and draws inspiration from fantasy authors and series, specifically mentioning J.K. Rowling and Patrick Rothfuss, as well as fantasy novels like Harry Potter and Game of Thrones.",
+      "elapsed_time": 20.50141429901123,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "What J.K. Rowling quote does Tim resonate with?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "\"Turn on the light - happiness hides in the darkest of times.\"",
+      "category": 4,
+      "reason": "No specific J.K. Rowling quote that Tim resonates with is mentioned in the knowledge graph or event fragments.",
+      "elapsed_time": 30.57911443710327,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What does John write on the whiteboard to help him stay motivated?",
+      "question_tokens": 14,
+      "answer": "Motivational quotes and strategies",
+      "expected_answer": "motivational quotes and strategies",
+      "category": 4,
+      "reason": "Based on the event at 5:51 pm on 21 October 2023, John wrote motivational quotes and strategies on a whiteboard to help stay focused and motivated during tough workouts.",
+      "elapsed_time": 19.745755672454834,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "What hobby is a therapy for John when away from the court?",
+      "question_tokens": 13,
+      "answer": "Cooking",
+      "expected_answer": "Cooking",
+      "category": 4,
+      "reason": "Context node at 5:51 pm on 21 October 2023 states cooking serves as a therapeutic and creative outlet for John when away from basketball.",
+      "elapsed_time": 43.66585564613342,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 30,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "What type of meal does John often cook using a slow cooker?",
+      "question_tokens": 13,
+      "answer": "Honey garlic chicken with roasted vegetables",
+      "expected_answer": "honey garlic chicken with roasted veg",
+      "category": 4,
+      "reason": "Based on the event at 5:51 pm on 21 October 2023, John often cooks honey garlic chicken with roasted vegetables, which he shared a photo of and enjoys making. This meal is consistent with his cooking activities and preferences.",
+      "elapsed_time": 9.123112916946411,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "How will John share the honey garlic chicken recipe with the other person?",
+      "question_tokens": 14,
+      "answer": "By sharing a photo of himself cooking the honey garlic chicken.",
+      "expected_answer": "write it down and mail it",
+      "category": 4,
+      "reason": "Based on the event at 5:51 pm on 21 October 2023, John shared a photo of himself cooking honey garlic chicken, indicating he shares the recipe visually through photos.",
+      "elapsed_time": 27.090221166610718,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "What was Tim's huge writing issue last week,as mentioned on November 6, 2023?",
+      "question_tokens": 21,
+      "answer": "Tim got stuck on a plot twist and struggled to find a solution.",
+      "expected_answer": "He got stuck on a plot twist",
+      "category": 4,
+      "reason": "Based on the event recorded at 11:41 am on 6 November 2023, Tim's huge writing issue last week was getting stuck on a plot twist and struggling to find a solution before eventually overcoming it.",
+      "elapsed_time": 14.193806886672974,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\": \"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "What does Tim have that serves as a reminder of hard work and is his prized possession?",
+      "question_tokens": 18,
+      "answer": "A prized basketball signed by LeBron",
+      "expected_answer": "a basketball signed by his favorite player",
+      "category": 4,
+      "reason": "The context node at 11:41 am on 6 November 2023 states Tim owns a prized basketball signed by LeBron that serves as a reminder of hard work and inspiration.",
+      "elapsed_time": 13.41499638557434,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "Why do Tim and John find LeBron inspiring?",
+      "question_tokens": 9,
+      "answer": "Because of LeBron's leadership, work ethic, skill, and iconic moments demonstrating determination and heart.",
+      "expected_answer": "LeBron's determination and the epic block in Game 7 of the '16 Finals",
+      "category": 4,
+      "reason": "Based on states and contexts describing John and Tim's admiration for LeBron's skills, leadership, work ethic, and iconic moments like the 2016 NBA Finals block, which inspire their motivation and positivity.",
+      "elapsed_time": 12.905814409255981,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "How did John describe the views during their road trip out on the European coastline?",
+      "question_tokens": 16,
+      "answer": "John described the views during their road trip on the European coastline as spectacular, inspiring, and a refreshing change from his regular life.",
+      "expected_answer": "Spectacular",
+      "category": 4,
+      "reason": "Based on the event at 3:36 pm on 11 November 2023 involving John and his wife on a road trip along the European coastline, the description of the views was noted as spectacular and refreshing, highlighting nature's beauty and inspiring reflection.",
+      "elapsed_time": 10.23778247833252,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "What is one of Tim's favorite fantasy TV shows, as mentioned on November 11, 2023?",
+      "question_tokens": 22,
+      "answer": "Game of Thrones",
+      "expected_answer": "\"That\"",
+      "category": 4,
+      "reason": "Based on the context from November 11, 2023, Tim values fantasy novels and shows as escapism and mental refreshment. The knowledge graph identifies 'Game of Thrones' as a fantasy series with significant personal meaning to Tim, symbolizing immersive fantasy storytelling and fandom enthusiasm.",
+      "elapsed_time": 67.18953585624695,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "How does Tim stay motivated during difficult study sessions?",
+      "question_tokens": 10,
+      "answer": "By breaking study sessions into focused intervals (25 minutes study, 5 minutes break), reframing difficulties as growth opportunities, and drawing motivation from personal achievements and supportive peers.",
+      "expected_answer": "Visualizing goals and success",
+      "category": 4,
+      "reason": "Derived from Tim's study habits, mindset states, and behavior rules indicating his use of structured study intervals, reframing challenges as growth opportunities, and drawing motivation from support and personal achievements.",
+      "elapsed_time": 19.200647115707397,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "What did Tim say about his injury on 16 November, 2023?",
+      "question_tokens": 16,
+      "answer": "Tim said he was feeling optimistic and working diligently despite being swamped with exams.",
+      "expected_answer": "The doctor said it's not too serious",
+      "category": 4,
+      "reason": "Used the event and state information timestamped 16 November 2023 directly involving Tim, which describe his feelings and activities on that date.",
+      "elapsed_time": 12.445907831192017,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "What was the setback Tim faced in his writing project on 21 November, 2023?",
+      "question_tokens": 19,
+      "answer": "His story based on UK experiences did not go as he wanted.",
+      "expected_answer": "Story based on experiences in the UK didn't go as planned",
+      "category": 4,
+      "reason": "Based on the event recorded at 10:22 am on 21 November 2023, Tim faced a setback when his attempt to write a story based on his UK experiences did not go as he wanted.",
+      "elapsed_time": 16.202648639678955,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "How did John overcome his ankle injury from last season?",
+      "question_tokens": 11,
+      "answer": "John overcame his ankle injury by staying positive, taking it slow, and doing daily physical therapy exercises. He reached a milestone by jogging without pain, showing significant progress in his rehabilitation.",
+      "expected_answer": "stayed focused on recovery and worked hard to strengthen his body",
+      "category": 4,
+      "reason": "Used event and state nodes describing John's injury, recovery process, and rehabilitation milestones.",
+      "elapsed_time": 8.972114324569702,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "What motivated Tim to keep pushing himself to get better in writing and reading?",
+      "question_tokens": 15,
+      "answer": "His passion for fantasy literature, the satisfaction of overcoming creative and academic challenges, and encouragement from supportive friends like John.",
+      "expected_answer": "Love for writing and reading",
+      "category": 4,
+      "reason": "Based on Tim's ongoing engagement with fantasy literature, personal development books, his perseverance in English literature class, overcoming creative challenges, and support from his friend John, Tim is motivated by his passion for fantasy novels, the satisfaction of overcoming difficulties, and encouragement from peers.",
+      "elapsed_time": 9.27182126045227,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "How did John overcome a mistake he made during a big game in basketball?",
+      "question_tokens": 15,
+      "answer": "John overcame his mistake by demonstrating resilience and determination, focusing on continuous improvement, teamwork, and perseverance, which helped him recover mentally and perform better in subsequent games.",
+      "expected_answer": "Worked hard to get better and focused on growth",
+      "category": 4,
+      "reason": "Based on the event and state information about John, he overcame his mistake during a big basketball game by relying on his values of resilience, determination, and perseverance, continuously improving through practice and teamwork, and maintaining motivation from memorable basketball moments.",
+      "elapsed_time": 7.8766419887542725,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "What book did John recently finish rereading that left him feeling inspired and hopeful about following dreams?",
+      "question_tokens": 20,
+      "answer": "The Alchemist",
+      "expected_answer": "The Alchemist",
+      "category": 4,
+      "reason": "Based on the event at 10:22 am on 21 November 2023, John recently finished rereading 'The Alchemist', which inspired him and motivated him to keep chasing his dreams.",
+      "elapsed_time": 8.341551780700684,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "How did \"The Alchemist\" impact John's perspective on following dreams?",
+      "question_tokens": 15,
+      "answer": "It inspired and motivated him to keep chasing his dreams.",
+      "expected_answer": "made him think again about following dreams and searching for personal legends",
+      "category": 4,
+      "reason": "Based on the event at 10:22 am on 21 November 2023, John recently finished rereading 'The Alchemist', which inspired and motivated him to keep chasing his dreams.",
+      "elapsed_time": 9.368016004562378,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "What is John trying out to improve his strength and flexibility after recovery from ankle injury?",
+      "question_tokens": 17,
+      "answer": "Yoga",
+      "expected_answer": "yoga",
+      "category": 4,
+      "reason": "Based on recent event and state nodes from December 2023, John has been practicing yoga, including the Warrior II pose, to improve strength and flexibility after his ankle injury.",
+      "elapsed_time": 20.49764609336853,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 30,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "How long does John usually hold the yoga pose he shared with Tim?",
+      "question_tokens": 14,
+      "answer": "30-60 seconds",
+      "expected_answer": "30-60 seconds",
+      "category": 4,
+      "reason": "Based on the event at 9:52 am on 1 December 2023, John shared a photo of himself performing the Warrior II yoga pose, which he typically holds for 30-60 seconds.",
+      "elapsed_time": 19.827173948287964,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "Where was the forest picture shared by John on December 1,2023 taken?",
+      "question_tokens": 17,
+      "answer": "Rocky Mountains",
+      "expected_answer": "near his hometown",
+      "category": 4,
+      "reason": "The event at 9:52 am on 1 December 2023 states John went camping in the Rocky Mountains, and this is the only location linked to John on that date. No other forest location is mentioned for that day.",
+      "elapsed_time": 19.833898305892944,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "What did Tim recently start learning in addition to being part of a travel club and working on studies?",
+      "question_tokens": 20,
+      "answer": "Tim recently started learning to play the violin and is also learning German.",
+      "expected_answer": "an instrument",
+      "category": 4,
+      "reason": "Based on recent event and state nodes from December 2023 and January 2024, Tim is part of a travel club, working on studies, and recently started learning to play the violin and also learning German.",
+      "elapsed_time": 8.934290647506714,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "What instrument is Tim learning to play in December 2023?",
+      "question_tokens": 13,
+      "answer": "Violin",
+      "expected_answer": "violin",
+      "category": 4,
+      "reason": "Based on events dated 6 December 2023, Tim recently started learning violin and has been playing piano for about four months.",
+      "elapsed_time": 19.870643377304077,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "How long has Tim been playing the piano for, as of December 2023?",
+      "question_tokens": 17,
+      "answer": "About four months",
+      "expected_answer": "about four months",
+      "category": 4,
+      "reason": "Based on the event at 6 December 2023 stating Tim has been playing piano for about four months.",
+      "elapsed_time": 7.428881883621216,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What book did Tim just finish reading on 8th December, 2023?",
+      "question_tokens": 17,
+      "answer": "A Dance with Dragons",
+      "expected_answer": "\"A Dance with Dragons\"",
+      "category": 4,
+      "reason": "Based on the event at 7:42 pm on 8 December 2023, Tim just finished reading 'A Dance with Dragons' from the Game of Thrones series.",
+      "elapsed_time": 12.764081478118896,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 151,
+      "question": "Which book did Tim recommend to John as a good story on 8th December, 2023?",
+      "question_tokens": 21,
+      "answer": "A Dance with Dragons",
+      "expected_answer": "\"A Dance with Dragons\"",
+      "category": 4,
+      "reason": "Based on the event at 7:42 pm on 8 December 2023, Tim had just finished reading 'A Dance with Dragons' from the Game of Thrones series and was inspired by its themes. The context also shows that fantasy literature like Game of Thrones is a shared interest and source of inspiration for both Tim and John, indicating Tim likely recommended this book as a good story on that date.",
+      "elapsed_time": 10.834259271621704,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 152,
+      "question": "What is the topic of discussion between John and Tim on 11 December, 2023?",
+      "question_tokens": 19,
+      "answer": "Their motivation and positivity derived from Tim's academic and creative pursuits and John's basketball passion.",
+      "expected_answer": "Academic achievements and sports successes",
+      "category": 4,
+      "reason": "Based on the state recorded at 8:28 pm on 11 December 2023 involving Tim and John, they were discussing how they find motivation and positivity through their respective passions—Tim through academic and creative pursuits, John through basketball.",
+      "elapsed_time": 9.798144578933716,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 153,
+      "question": "What kind of game did John have a career-high in assists in?",
+      "question_tokens": 14,
+      "answer": "basketball",
+      "expected_answer": "basketball",
+      "category": 4,
+      "reason": "Event information from 11 December 2023 and related basketball entities confirm John's career-high in assists occurred during a basketball game.",
+      "elapsed_time": 9.365246295928955,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 154,
+      "question": "What was John's way of dealing with doubts and stress when he was younger?",
+      "question_tokens": 16,
+      "answer": "He dealt with doubts and stress by practicing basketball outside for hours.",
+      "expected_answer": "practicing basketball outside for hours",
+      "category": 4,
+      "reason": "Based on the state recorded at 8:28 pm on 11 December 2023, John coped with doubts and stress in his younger years by practicing basketball outside for hours, demonstrating his passion and resilience.",
+      "elapsed_time": 8.558330059051514,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 155,
+      "question": "How did John feel about the atmosphere during the big game against the rival team?",
+      "question_tokens": 16,
+      "answer": "excited and motivated",
+      "expected_answer": "electric and intense",
+      "category": 4,
+      "reason": "Based on events and states describing John's feelings during and after intense basketball games against rival teams, including his career-high assists and the excitement from close, competitive matches with enthusiastic crowds.",
+      "elapsed_time": 9.443044662475586,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 156,
+      "question": "How did John feel after being able to jog without pain?",
+      "question_tokens": 12,
+      "answer": "motivated and positive",
+      "expected_answer": "It was a huge success.",
+      "category": 4,
+      "reason": "Based on the event and state information from 16 December 2023, John reached a milestone by jogging without pain and subsequently felt motivated and positive about his recovery progress.",
+      "elapsed_time": 8.902154445648193,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 157,
+      "question": "What kind of deal did John get in December?",
+      "question_tokens": 10,
+      "answer": "an amazing deal with a renowned outdoor gear company",
+      "expected_answer": "Deal with a renowned outdoor gear company",
+      "category": 4,
+      "reason": "Based on the event at 10:04 am on 19 December 2023, John secured an amazing deal with a renowned outdoor gear company last week (mid-December).",
+      "elapsed_time": 10.781518459320068,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 158,
+      "question": "Where was the photoshoot done for John's gear deal?",
+      "question_tokens": 12,
+      "answer": "a gorgeous forest",
+      "expected_answer": "In a gorgeous forest",
+      "category": 4,
+      "reason": "Based on the event dated 19 December 2023, John participated in a photoshoot for the outdoor gear promotion at a gorgeous forest.",
+      "elapsed_time": 14.129670858383179,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 159,
+      "question": "In which area has John's team seen the most growth during training?",
+      "question_tokens": 14,
+      "answer": "communication and bonding",
+      "expected_answer": "Communication and bonding",
+      "category": 4,
+      "reason": "Recent state from 19 December 2023 explicitly states the team's most growth area as communication and bonding.",
+      "elapsed_time": 7.110499382019043,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 160,
+      "question": "What type of seminars is John conducting?",
+      "question_tokens": 8,
+      "answer": "Seminars on sports and marketing.",
+      "expected_answer": "Sports and marketing seminars",
+      "category": 4,
+      "reason": "Based on the event at 3:35 pm on 26 December 2023, John started conducting seminars this week focused on helping people with their sports and marketing.",
+      "elapsed_time": 8.289379835128784,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 161,
+      "question": "What activity did Tim do after reading the stories about the Himalayan trek?",
+      "question_tokens": 15,
+      "answer": "Tim joined a group of globetrotters who share his travel interests and enjoyed getting to know them and hearing about their trips.",
+      "expected_answer": "visited a travel agency",
+      "category": 4,
+      "reason": "Based on the event at 3:35 pm on 26 December 2023, Tim read travel stories including the Himalayan trek, and the related states and events show that after reading such stories, Tim joined a group of globetrotters sharing travel interests and enjoyed learning about their trips.",
+      "elapsed_time": 11.984800100326538,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 162,
+      "question": "What is one cause that John supports with his influence and resources?",
+      "question_tokens": 13,
+      "answer": "Youth sports advocacy for underserved communities",
+      "expected_answer": "youth sports and fair chances in sports",
+      "category": 4,
+      "reason": "Based on recent ongoing states and events, John is actively supporting youth sports and advocating for fair chances in sports for underserved communities.",
+      "elapsed_time": 7.130949020385742,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 163,
+      "question": "What new fantasy TV series is Tim excited about?",
+      "question_tokens": 10,
+      "answer": "The Wheel of Time",
+      "expected_answer": "\"The Wheel of Time\"",
+      "category": 4,
+      "reason": "Based on the event at 3:35 pm on 26 December 2023, Tim is excited about the new fantasy TV series 'The Wheel of Time' coming out next month.",
+      "elapsed_time": 8.09622597694397,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 164,
+      "question": "Which language is Tim learning?",
+      "question_tokens": 6,
+      "answer": "German",
+      "expected_answer": "German",
+      "category": 4,
+      "reason": "Based on recent event and state nodes from 2 January 2024, Tim is currently learning German.",
+      "elapsed_time": 18.232748985290527,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 22,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 165,
+      "question": "What language does Tim know besides German?",
+      "question_tokens": 8,
+      "answer": "Spanish",
+      "expected_answer": "Spanish",
+      "category": 4,
+      "reason": "EVENT nodes show Tim and John use the same app to practice Spanish and German; Tim is learning German currently and has prior French experience; ENTITY nodes identify Spanish as a language Tim practices alongside German.",
+      "elapsed_time": 20.5719211101532,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 28,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 166,
+      "question": "What book did Tim get in Italy that inspired him to cook?",
+      "question_tokens": 13,
+      "answer": "Insufficient information",
+      "expected_answer": "a cooking book",
+      "category": 4,
+      "reason": "Event at 5:26 pm on 2 January 2024 states John traveled to Italy and acquired a book that inspired his cooking; no mention of Tim getting a book in Italy.",
+      "elapsed_time": 18.230384588241577,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 54,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 167,
+      "question": "What is John's favorite book series?",
+      "question_tokens": 8,
+      "answer": "Lord of the Rings",
+      "expected_answer": "Harry Potter",
+      "category": 4,
+      "reason": "Based on the event and state nodes showing John's preferences and discussions with Tim, John favors the Lord of the Rings series and has watched it many times.",
+      "elapsed_time": 6.852072238922119,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 168,
+      "question": "According to John, who is his favorite character from Lord of the Rings?",
+      "question_tokens": 15,
+      "answer": "Aragorn",
+      "expected_answer": "Aragorn",
+      "category": 4,
+      "reason": "Based on John's stated inspiration and possession of a painting, he favors Aragorn from Lord of the Rings.",
+      "elapsed_time": 19.803480625152588,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 19,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 169,
+      "question": "Why does John like Aragorn from Lord of the Rings?",
+      "question_tokens": 13,
+      "answer": "John likes Aragorn because he exemplifies leadership, bravery, and selflessness, qualities that inspire John personally.",
+      "expected_answer": "brave, selfless, down-to-earth attitude",
+      "category": 4,
+      "reason": "Based on states and events involving John at 2 January 2024, John values Aragorn for his leadership, bravery, and selflessness, and uses Aragorn as a personal inspiration.",
+      "elapsed_time": 10.061368227005005,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 170,
+      "question": "What kind of painting does John have in his room as a reminder?",
+      "question_tokens": 14,
+      "answer": "A painting of Aragorn",
+      "expected_answer": "a painting of Aragorn",
+      "category": 4,
+      "reason": "Based on the event at 5:26 pm on 2 January 2024, John has a painting of Aragorn in his room as a personal inspiration.",
+      "elapsed_time": 21.60743236541748,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 171,
+      "question": "What is the painting of Aragorn a reminder for John to be in everything he does?",
+      "question_tokens": 19,
+      "answer": "The painting of Aragorn reminds John to stay true and be a leader in everything he does, embodying Aragorn's bravery, selflessness, and leadership.",
+      "expected_answer": "be a leader",
+      "category": 4,
+      "reason": "Based on the event at 5:26 pm on 2 January 2024, John has a painting of Aragorn in his room as a personal inspiration to stay true and be a leader, reflecting Aragorn's bravery, selflessness, and leadership qualities.",
+      "elapsed_time": 10.197082281112671,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 172,
+      "question": "What map does Tim show to his friend John?",
+      "question_tokens": 10,
+      "answer": "a map of Middle-earth from Lord of the Rings",
+      "expected_answer": "a map of Middle-earth from LOTR",
+      "category": 4,
+      "reason": "Based on the event at 5:26 pm on 2 January 2024, Tim owns and uses a map of Middle-earth from Lord of the Rings, and this is the only map explicitly mentioned in relation to Tim and John.",
+      "elapsed_time": 13.559808492660522,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 173,
+      "question": "Where will Tim be going for a semester abroad?",
+      "question_tokens": 10,
+      "answer": "Ireland",
+      "expected_answer": "Ireland",
+      "category": 4,
+      "reason": "Based on the event at 7 January 2024 stating Tim was accepted into a study abroad program and is planning to go to Ireland next month for a semester, supported by the state describing his excitement about Galway, Ireland.",
+      "elapsed_time": 16.907777070999146,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 22,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 174,
+      "question": "Which city in Ireland will Tim be staying in during his semester abroad?",
+      "question_tokens": 14,
+      "answer": "Galway",
+      "expected_answer": "Galway",
+      "category": 4,
+      "reason": "STATE and CONTEXT nodes specify Tim's study abroad semester location in Ireland as Galway, highlighting its vibrant arts and music scene which Tim looks forward to.",
+      "elapsed_time": 18.10691475868225,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 23,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 175,
+      "question": "What charity event did John organize recently in 2024?",
+      "question_tokens": 12,
+      "answer": "A benefit basketball game",
+      "expected_answer": "benefit basketball game",
+      "category": 4,
+      "reason": "Based on the event dated 7 January 2024, John organized a benefit basketball game last week that successfully raised money for charity.",
+      "elapsed_time": 10.746736288070679,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 176,
+      "question": "What achievement did John share with Tim in January 2024?",
+      "question_tokens": 13,
+      "answer": "John shared with Tim that they have been using the same language learning app to practice Spanish and German.",
+      "expected_answer": "endorsement with a popular beverage company",
+      "category": 4,
+      "reason": "Based on the event on 2 January 2024 involving both John and Tim, they shared using the same language learning app to practice Spanish and German.",
+      "elapsed_time": 8.664187669754028,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 177,
+      "question": "What was Johns's reaction to sealing the deal with the beverage company?",
+      "question_tokens": 14,
+      "answer": "Strong sense of accomplishment and reward",
+      "expected_answer": "crazy feeling, sense of accomplishment",
+      "category": 4,
+      "reason": "Based on the state recorded at 1:41 pm on 12 January 2024, shortly after John secured the endorsement deal with the popular beverage company, he felt a strong sense of accomplishment and reward, indicating his reaction.",
+      "elapsed_time": 9.065069437026978,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 178,
+      "question": "Which city did John recommend to Tim in January 2024?",
+      "question_tokens": 13,
+      "answer": "Galway",
+      "expected_answer": "Barcelona",
+      "category": 4,
+      "reason": "State and event nodes from early January 2024 show Tim planning study abroad in Galway, Ireland, and John having visited Paris earlier; no mention of John recommending a city to Tim in January 2024 except Galway related to Tim's plans.",
+      "elapsed_time": 20.432409286499023,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 25,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1637716,
+      "completion_tokens": 50858,
+      "total_tokens": 1688574,
+      "calls": 641,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1565056,
+          "completion_tokens": 49787,
+          "total_tokens": 1614843,
+          "calls": 463
+        },
+        "None": {
+          "prompt_tokens": 72660,
+          "completion_tokens": 1071,
+          "total_tokens": 73731,
+          "calls": 178
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 178,
+    "correct_count": 130,
+    "accuracy": 0.794392523364486,
+    "category_stats": {
+      "1": {
+        "total": 31,
+        "correct": 22
+      },
+      "3": {
+        "total": 14,
+        "correct": 6
+      },
+      "2": {
+        "total": 26,
+        "correct": 17
+      },
+      "4": {
+        "total": 107,
+        "correct": 85
+      }
+    }
+  }
+}

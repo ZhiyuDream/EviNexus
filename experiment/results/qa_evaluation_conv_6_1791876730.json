@@ -1,0 +1,3205 @@
+{
+  "conversation_idx": 6,
+  "namespace": "locomo_conv_6",
+  "model": "gpt-4.1-mini",
+  "total_questions": 150,
+  "total_time": 2120.132970571518,
+  "total_wall_time": 132.55212593078613,
+  "results": [
+    {
+      "index": 1,
+      "question": "What are John's suspected health problems?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "Obesity",
+      "category": 3,
+      "reason": "No direct or indirect information about John's health problems is present in the knowledge graph or event/state nodes.",
+      "elapsed_time": 20.692928791046143,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 66,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 2,
+      "question": "Which recreational activity was James pursuing on March 16, 2022?",
+      "question_tokens": 15,
+      "answer": "Bowling",
+      "expected_answer": "bowling",
+      "category": 2,
+      "reason": "Event on 17 March 2022 shows James went bowling and got 2 strikes that day.",
+      "elapsed_time": 28.700541496276855,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 41,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 3,
+      "question": "Which places or events have John and James planned to meet at?",
+      "question_tokens": 13,
+      "answer": "They planned to meet at McGee's Pub for drinks, to try VR gaming together next Saturday, to attend a baseball game next Sunday, and John planned to visit the volunteering organization James is involved with this weekend.",
+      "expected_answer": "VR Club, McGee's, baseball game",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes detailing plans involving John and James, including specific locations and activities.",
+      "elapsed_time": 27.941093683242798,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 4,
+      "question": "Do both James and John have pets?",
+      "question_tokens": 8,
+      "answer": "No; James has pets, John does not.",
+      "expected_answer": "No",
+      "category": 1,
+      "reason": "Recent state nodes from July and November 2022 show James currently has multiple pet dogs, while John currently does not have any pets but desires to get one.",
+      "elapsed_time": 13.286118507385254,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 5,
+      "question": "When did John resume playing drums in his adulthood?",
+      "question_tokens": 10,
+      "answer": "Around late February 2022",
+      "expected_answer": "February 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 12:40 am on 27 March 2022, John had been playing drums for a month, indicating he resumed in his adulthood around late February 2022.",
+      "elapsed_time": 13.87602162361145,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 6,
+      "question": "What are John and James' favorite games?",
+      "question_tokens": 9,
+      "answer": "John's favorite game is Dungeons of the Dragon (a fantasy board game), and both John and James highly value VR gaming; James' favorite games include Overwatch, Fortnite, and Apex Legends.",
+      "expected_answer": "John's favorite game is CS:GO, and James's is Apex Legends.",
+      "category": 1,
+      "reason": "Based on entities and states describing John and James' gaming preferences and activities, including direct mentions of games they value and enjoy.",
+      "elapsed_time": 15.739055633544922,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 7,
+      "question": "Does James live in Connecticut?",
+      "question_tokens": 6,
+      "answer": "Insufficient information",
+      "expected_answer": "Likely yes",
+      "category": 3,
+      "reason": "James and Samantha live together in an apartment near McGee's bar; no location indicating Connecticut is mentioned.",
+      "elapsed_time": 23.54759383201599,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 44,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 8,
+      "question": "In which state is the shelter from which James adopted the puppy?",
+      "question_tokens": 13,
+      "answer": "Connecticut",
+      "expected_answer": "Connecticut.",
+      "category": 3,
+      "reason": "Based on the event at 9:52 am on 12 April 2022, James adopted Ned from a shelter in Stamford.",
+      "elapsed_time": 12.14147424697876,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 9,
+      "question": "How many pets does James have?",
+      "question_tokens": 7,
+      "answer": "3",
+      "expected_answer": "Three dogs.",
+      "category": 1,
+      "reason": "Multiple STATE and CONTEXT nodes consistently mention James owning three pet dogs named Max, Daisy, and Ned, with the latest status from November 2022 confirming three dogs.",
+      "elapsed_time": 24.75047755241394,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 10,
+      "question": "What are the names of James's dogs?",
+      "question_tokens": 9,
+      "answer": "Max, Daisy, and Ned",
+      "expected_answer": "Ned, Daisy, Max",
+      "category": 1,
+      "reason": "Multiple STATE and CONTEXT nodes consistently list James's dogs as Max, Daisy, and Ned, confirming these are his pet dogs.",
+      "elapsed_time": 9.405595541000366,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 11,
+      "question": "When did James adopt Ned?",
+      "question_tokens": 6,
+      "answer": "Around early April 2022, specifically the week before 12 April 2022.",
+      "expected_answer": "first week of April 2022",
+      "category": 2,
+      "reason": "Multiple event nodes specify James adopted Ned last week relative to 12 April 2022, and a specific event states James adopted Ned on 26 August 2022, but the earliest adoption event is dated last week before 12 April 2022, indicating the adoption happened around early April 2022.",
+      "elapsed_time": 16.463656425476074,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 12,
+      "question": "How was John feeling on April 10, 2022?",
+      "question_tokens": 13,
+      "answer": "very busy and stressed",
+      "expected_answer": "seeking solitude",
+      "category": 2,
+      "reason": "State recorded on 23 April 2022, shortly after April 10, indicates John was feeling very busy and stressed due to work deadlines and a challenging coding project, with no other closer data points available for April 10.",
+      "elapsed_time": 22.169690132141113,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 39,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 13,
+      "question": "Did James have a girlfriend during April 2022?",
+      "question_tokens": 11,
+      "answer": "No, James did not have a girlfriend during April 2022.",
+      "expected_answer": "Presumably not",
+      "category": 3,
+      "reason": "The event on 4 September 2022 states James asked Samantha to be his girlfriend and she agreed, indicating their relationship started then. Prior to that, in April 2022, there is no mention of James having a girlfriend or being in a romantic relationship.",
+      "elapsed_time": 20.669637441635132,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 37,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 14,
+      "question": "When did James visit Italy?",
+      "question_tokens": 6,
+      "answer": "In 2021",
+      "expected_answer": "In 2021",
+      "category": 2,
+      "reason": "Based on the event node timestamped 20 April 2022 stating James visited Italy last year.",
+      "elapsed_time": 22.8820858001709,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 41,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 15,
+      "question": "When did James buy himself a new adventure book?",
+      "question_tokens": 10,
+      "answer": "26 April 2022",
+      "expected_answer": "April 26, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:36 pm on 29 April 2022, James bought an adventure book containing fantasy novels and cool arts three days prior to that timestamp.",
+      "elapsed_time": 9.973744869232178,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 16,
+      "question": "When did James start playing Civilization VI?",
+      "question_tokens": 8,
+      "answer": "Around late March 2022",
+      "expected_answer": "March 2022",
+      "category": 2,
+      "reason": "Based on the event at 2:36 pm on 29 April 2022, James has been playing strategy games similar to Civilization VI for about a month, indicating he started around late March 2022.",
+      "elapsed_time": 9.241175413131714,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 17,
+      "question": "What is the game with different colored cards that was John talking about with James?",
+      "question_tokens": 16,
+      "answer": "A card game with multi-colored cards where players match colors or numbers, trade cards, draw extra cards, or skip turns (likely Uno, though John forgot the name).",
+      "expected_answer": "UNO",
+      "category": 3,
+      "reason": "Based on the event at 2:36 pm on 29 April 2022 where John and friends played a card game with multi-colored cards involving matching colors or numbers, trading cards, drawing extra cards, or skipping turns, which John mentioned but forgot the name of.",
+      "elapsed_time": 11.36119532585144,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 18,
+      "question": "What is the board game where you have to find the imposter that John mentions to James?",
+      "question_tokens": 19,
+      "answer": "Among Us",
+      "expected_answer": "Mafia",
+      "category": 3,
+      "reason": "Entity_131 'Among Us' is described as a multiplayer social deduction game centered on identifying impostors, matching the concept John mentioned to James about finding the imposter.",
+      "elapsed_time": 37.56143569946289,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 19,
+      "question": "Which books has John recommended to James?",
+      "question_tokens": 8,
+      "answer": "The Stormlight Archive, Kingkiller Chronicle, and The Expanse",
+      "expected_answer": "The Name of the Wind, Stormlight Archive, Kingkiller Chronicles, Expanse",
+      "category": 1,
+      "reason": "Entities entity_22 (The Stormlight Archive), entity_23 (Kingkiller Chronicle), and entity_24 (The Expanse) are explicitly noted as books recommended by John, supported by context from 16 June 2022 indicating these are known recommendations from John to James.",
+      "elapsed_time": 13.601247072219849,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 20,
+      "question": "Was James feeling lonely before meeting Samantha?",
+      "question_tokens": 8,
+      "answer": "Insufficient information",
+      "expected_answer": "Most likely yes, because he mentioned that the only creatures that gave him joy are dogs and he was actively trying to date.",
+      "category": 3,
+      "reason": "No event or state information indicates James felt lonely before meeting Samantha; available data shows James engaged in social activities, family time, gaming, and pet companionship prior to meeting her.",
+      "elapsed_time": 29.77121639251709,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 52,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 21,
+      "question": "How many charity tournaments has John organized till date?",
+      "question_tokens": 10,
+      "answer": "At least two charity tournaments",
+      "expected_answer": "two",
+      "category": 1,
+      "reason": "Based on multiple EVENT nodes describing John organizing charity-related gaming tournaments, specifically a CS:GO charity tournament yesterday and a recent charity tournament raising money for a local dog shelter, there is evidence of at least two charity tournaments organized by John. No additional charity tournaments are explicitly mentioned.",
+      "elapsed_time": 14.51793885231018,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 22,
+      "question": "When did John first organize a charity tournament with his friends?",
+      "question_tokens": 12,
+      "answer": "7 May 2022",
+      "expected_answer": "May 7, 2022",
+      "category": 2,
+      "reason": "Based on the event dated 'yesterday' relative to 8 May 2022, John organized a CS:GO charity tournament with his friends, which is the earliest recorded charity tournament event involving John and his friends.",
+      "elapsed_time": 11.838366746902466,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 23,
+      "question": "Who or which organizations have been the beneficiaries of John's charity tournaments?",
+      "question_tokens": 14,
+      "answer": "A local dog shelter near John's residence and the homeless community.",
+      "expected_answer": "animal shelter, homeless, children's hospital",
+      "category": 1,
+      "reason": "Based on event nodes describing John's charity tournaments and their beneficiaries, including the local dog shelter and the homeless community.",
+      "elapsed_time": 12.337404727935791,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 24,
+      "question": "When will John start his new job?",
+      "question_tokens": 8,
+      "answer": "July 2022",
+      "expected_answer": "In July, 2022",
+      "category": 2,
+      "reason": "Based on the event dated 13 June 2022 stating John is starting his dream job next month from that date.",
+      "elapsed_time": 22.53540277481079,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 21,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 25,
+      "question": "What kind of games has James tried to develop?",
+      "question_tokens": 10,
+      "answer": "Strategy games and RPGs, including a Unity strategy game and a computer game inspired by his childhood sketches.",
+      "expected_answer": "football simulator, virtual world inspired by Witcher 3",
+      "category": 1,
+      "reason": "Based on multiple event nodes and fragments describing James's activities, he has tried developing strategy games, including a Unity strategy game, and is motivated to create games like Civilization. He has also explored RPGs and worked on a computer game based on his childhood sketches and comics.",
+      "elapsed_time": 11.648497581481934,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 26,
+      "question": "Are John and James fans of the same football team?",
+      "question_tokens": 11,
+      "answer": "No; James is a Liverpool fan and John is a Manchester City fan.",
+      "expected_answer": "No, James is a Liverpool fan and John is a Manchester City fan.",
+      "category": 3,
+      "reason": "State nodes from 13 June 2022 show James is a Liverpool fan and John is a Manchester City fan.",
+      "elapsed_time": 26.015194177627563,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 63,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 27,
+      "question": "Which countries has James visited?",
+      "question_tokens": 6,
+      "answer": "Italy, Turkey, Mexico, Greenland",
+      "expected_answer": "Italy, Mexico, Turkey, Canada, Greenland",
+      "category": 1,
+      "reason": "Based on event and entity nodes describing James's travels, including specific mentions of countries he visited.",
+      "elapsed_time": 9.89543604850769,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 28,
+      "question": "What kind of classes has James joined?",
+      "question_tokens": 8,
+      "answer": "James has joined a course combining gaming and programming and a cooking class.",
+      "expected_answer": "game design course, cooking classes",
+      "category": 1,
+      "reason": "Based on event nodes describing James's recent activities, including a course combining gaming and programming and a cooking class he signed up for and attended.",
+      "elapsed_time": 14.633055448532104,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 29,
+      "question": "When did James volunteer at an organization?",
+      "question_tokens": 8,
+      "answer": "Last month (May 2022)",
+      "expected_answer": "May 2022",
+      "category": 2,
+      "reason": "Based on the EVENT node stating James volunteered last month with an organization providing necessary items to less fortunate people, dated 19 June 2022.",
+      "elapsed_time": 15.947387218475342,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 19,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 30,
+      "question": "When did James depart for his trip to Canada?",
+      "question_tokens": 10,
+      "answer": "11 July 2022 in the evening",
+      "expected_answer": "July 11, 2022",
+      "category": 2,
+      "reason": "Based on the event at 5:13 pm on 9 July 2022, James bought air tickets to Toronto and was leaving the day after tomorrow evening.",
+      "elapsed_time": 7.44352388381958,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 31,
+      "question": "Which country did James book tickets for in July 2022?",
+      "question_tokens": 13,
+      "answer": "Canada",
+      "expected_answer": "Canada",
+      "category": 3,
+      "reason": "Based on the event at 5:13 pm on 9 July 2022, James bought air tickets to Toronto and planned to leave shortly after.",
+      "elapsed_time": 21.89997696876526,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 34,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 32,
+      "question": "How many days did James plan to spend on his trip in Canada?",
+      "question_tokens": 14,
+      "answer": "Approximately 7 days",
+      "expected_answer": "19 days",
+      "category": 2,
+      "reason": "Based on events from 9 July 2022, James planned to leave the day after tomorrow evening and return on July 20, indicating the trip duration.",
+      "elapsed_time": 7.712974548339844,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 33,
+      "question": "Where was James at on July 12, 2022?",
+      "question_tokens": 13,
+      "answer": "On a trip, likely visiting Vancouver or nearby locations.",
+      "expected_answer": "Toronto, Canada",
+      "category": 2,
+      "reason": "Based on the event at 5:13 pm on 9 July 2022, James planned to return from a trip on July 20 and planned to visit Vancouver during this trip, indicating he was traveling around that time.",
+      "elapsed_time": 11.3976469039917,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 34,
+      "question": "Did John and James study together?",
+      "question_tokens": 7,
+      "answer": "Yes; John and James studied and collaborated together, especially in gaming and programming.",
+      "expected_answer": "Yes",
+      "category": 3,
+      "reason": "Based on multiple event nodes and fragments, John and James engaged in collaborative activities such as exchanging advice on chess, sharing game design resources, planning VR gaming sessions, and supporting each other in programming and gaming projects, indicating they studied and worked together in these areas.",
+      "elapsed_time": 15.1995210647583,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 35,
+      "question": "Which countries did James visit in July 2022?",
+      "question_tokens": 11,
+      "answer": "Greenland",
+      "expected_answer": "Canada, Greenland",
+      "category": 1,
+      "reason": "Based on events and timeline nodes, James visited Italy, Turkey, Mexico on other occasions before 2022, and specifically visited Nuuk, Greenland during July 2022 trip ending July 20.",
+      "elapsed_time": 19.45325469970703,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 42,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 36,
+      "question": "What additional country did James visit during his trip to Canada?",
+      "question_tokens": 12,
+      "answer": "Mexico",
+      "expected_answer": "Greenland",
+      "category": 3,
+      "reason": "Entities show James visited Mexico, Turkey, and Italy besides Canada; timeline and events confirm these countries were visited on other occasions during his travels.",
+      "elapsed_time": 25.988308429718018,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\": \"WRONG\"}"
+      }
+    },
+    {
+      "index": 37,
+      "question": "Who is Jill?",
+      "question_tokens": 4,
+      "answer": "A person closely connected to James and John, likely a mutual acquaintance or family member.",
+      "expected_answer": "Most likely John's partner.",
+      "category": 3,
+      "reason": "Based on the entity node for Jill (entity_35) and the event involving James, John, and Jill, Jill is identified as a person closely connected to James and John, likely a mutual acquaintance or family member valued by both.",
+      "elapsed_time": 7.818557500839233,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 38,
+      "question": "When did John spend time with his sister and dogs?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "July 21, 2022",
+      "category": 2,
+      "reason": "Based on the event at 9:49 am on 22 July 2022, James spent time chilling with his sister and dogs, but no event shows John spending time with his sister and dogs.",
+      "elapsed_time": 26.132118225097656,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 46,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 39,
+      "question": "What happened to John's job situation in 2022?",
+      "question_tokens": 12,
+      "answer": "In 2022, John left his IT job and started a new job in the gaming industry organizing gaming tournaments, marking a career shift aligned with his passions.",
+      "expected_answer": "quit his IT Job, secured his dream job, aspires to become an eSports competition organizer",
+      "category": 1,
+      "reason": "Based on multiple event and state nodes from 2022, John left his IT job after 3 years and started a new job in the gaming industry organizing tournaments. Earlier in 2022, he was stressed with his IT job and coding projects, then received and accepted an offer for his dream job mid-year, and by August he was happy with his career change.",
+      "elapsed_time": 8.95041036605835,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 40,
+      "question": "When did John start his job in IT?",
+      "question_tokens": 9,
+      "answer": "Around August 2019",
+      "expected_answer": "2019",
+      "category": 2,
+      "reason": "Based on the event dated 6 August 2022 stating John recently left his IT job after 3 years, the start date can be inferred as 3 years before August 2022.",
+      "elapsed_time": 7.398768186569214,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 41,
+      "question": "What kind of tricks do James's pets know?",
+      "question_tokens": 10,
+      "answer": "Sit, stay, paw, rollover, and balancing on a skateboard.",
+      "expected_answer": "swimming, catching frisbees, balancing on a skateboard, sit, stay, paw, and rollover",
+      "category": 1,
+      "reason": "Based on event information from 20 March 2022 and 22 July 2022, James's dogs Max and Daisy know tricks like sit, stay, paw, rollover, and can balance on a skateboard while chasing and running with it.",
+      "elapsed_time": 9.990063905715942,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 42,
+      "question": "When did James meet Samantha?",
+      "question_tokens": 6,
+      "answer": "10 August 2022",
+      "expected_answer": "August 9, 2022",
+      "category": 2,
+      "reason": "Based on the event at 9:16 am on 10 August 2022, James met Samantha during a beach outing and received her phone number.",
+      "elapsed_time": 7.162153005599976,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 43,
+      "question": "When did James take his 3 dogs to the beach?",
+      "question_tokens": 12,
+      "answer": "10 August 2022",
+      "expected_answer": "August 9, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:16 am on 10 August 2022, James took his three dogs Max, Daisy, and Ned to the beach for an outing.",
+      "elapsed_time": 12.004424810409546,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 44,
+      "question": "When did John plan his next meeting with his siblings?",
+      "question_tokens": 11,
+      "answer": "21 August 2022",
+      "expected_answer": "In September, 2022",
+      "category": 2,
+      "reason": "Based on the event at 3:57 pm on 21 August 2022, John planned a family gaming night with his siblings for next month.",
+      "elapsed_time": 11.663865804672241,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 45,
+      "question": "Why didn't John want to go to Starbucks?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "Possibly because he likes to drink beer on his days off.",
+      "category": 3,
+      "reason": "No information in the knowledge graph or event fragments explains why John did not want to go to Starbucks.",
+      "elapsed_time": 17.896221160888672,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 41,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 46,
+      "question": "What kind of beer does McGee's bar serve?",
+      "question_tokens": 11,
+      "answer": "Stouts and light beers",
+      "expected_answer": "Stout, lager",
+      "category": 1,
+      "reason": "Based on entity_51 and related context nodes, McGee's Pub serves a variety of beers including stouts and light beers.",
+      "elapsed_time": 9.82842206954956,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 47,
+      "question": "When did John and James meet at McGee's bar?",
+      "question_tokens": 12,
+      "answer": "27 August 2022",
+      "expected_answer": "August 27, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:18 pm on 26 August 2022, James and John planned to meet tomorrow at McGee's Pub for drinks, indicating their meeting was scheduled for 27 August 2022.",
+      "elapsed_time": 9.412238597869873,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 48,
+      "question": "When did James ask Samantha to be his girlfriend?",
+      "question_tokens": 10,
+      "answer": "4 September 2022",
+      "expected_answer": "September 3, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 9:23 pm on 4 September 2022, James asked Samantha to be his girlfriend at the theater.",
+      "elapsed_time": 6.022978067398071,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 49,
+      "question": "When did James, Samantha and John go to the baseball game together?",
+      "question_tokens": 14,
+      "answer": "11 September 2022",
+      "expected_answer": "September 11, 2022",
+      "category": 2,
+      "reason": "Based on the event at 9:23 pm on 4 September 2022, James, Samantha, and John planned to attend a baseball game together next Sunday, indicating the date of their joint attendance.",
+      "elapsed_time": 9.11472201347351,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 50,
+      "question": "What gaming equipments did John buy or refurbish?",
+      "question_tokens": 10,
+      "answer": "John bought Sennheiser headphones and a Logitech mouse, and he has a gaming PC with a powerful graphics card, a gaming chair, keyboard, and headset.",
+      "expected_answer": "Sennheiser headphones, Logitech mouse, gaming desk",
+      "category": 1,
+      "reason": "Based on event data from 4 September 2022 and the state on 21 August 2022 describing John's gaming setup and recent purchases.",
+      "elapsed_time": 10.402865409851074,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 51,
+      "question": "When did James start taking cooking classes?",
+      "question_tokens": 8,
+      "answer": "2 September 2022",
+      "expected_answer": "September 2, 2022",
+      "category": 2,
+      "reason": "Based on event information dated 4 September 2022, James signed up for and attended his first cooking class two days prior to that date.",
+      "elapsed_time": 15.627674579620361,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 52,
+      "question": "Which new games did John start play during the course of the conversation with James?",
+      "question_tokens": 16,
+      "answer": "Dungeons of the Dragon and a new RPG game",
+      "expected_answer": "AC Valhalla, Witcher 3, FIFA 23, Dungeons of the Dragons, futuristic dystopian game",
+      "category": 1,
+      "reason": "Based on event information, John started playing the board game 'Dungeons of the Dragon' recently and offered James a link to a new RPG game to try during their conversation.",
+      "elapsed_time": 11.796228885650635,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 53,
+      "question": "When did John start working on his 2D Adventure mobile game?",
+      "question_tokens": 14,
+      "answer": "Since mid-2022",
+      "expected_answer": "approximately summer of 2022",
+      "category": 2,
+      "reason": "Based on event information dated 20 September 2022, John had been secretly working on his 2D adventure mobile game for the past few months at that time.",
+      "elapsed_time": 8.94941258430481,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 54,
+      "question": "How long did it take for James to complete his Witcher-inspired game?",
+      "question_tokens": 15,
+      "answer": "It took James a long period of time and effort to complete his Witcher-inspired game.",
+      "expected_answer": "six months",
+      "category": 2,
+      "reason": "Based on the event at 6:53 pm on 1 September 2022, James completed his Unity strategy game after a long period of time and effort, indicating the development took a significant and extended duration.",
+      "elapsed_time": 9.04388952255249,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 55,
+      "question": "What kind of programming-related events has John hosted?",
+      "question_tokens": 10,
+      "answer": "John has hosted an online programming competition and a programming seminar.",
+      "expected_answer": "online programming competition, programming seminar",
+      "category": 1,
+      "reason": "Used event nodes describing John's activities related to programming events, including organizing an online programming competition and a programming seminar.",
+      "elapsed_time": 13.395007133483887,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 56,
+      "question": "When did John and his programming friends host an online programming competition?",
+      "question_tokens": 13,
+      "answer": "The week before 13 October 2022",
+      "expected_answer": "Last week before 13 October 2022.",
+      "category": 2,
+      "reason": "Based on the event recorded at 2:14 pm on 13 October 2022, John and his programmer friends hosted an online programming competition last week, which directly answers the question.",
+      "elapsed_time": 8.502608299255371,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 57,
+      "question": "Which of James's family members have visited him in the last year?",
+      "question_tokens": 14,
+      "answer": "James's sister and his mother have visited him in the last year.",
+      "expected_answer": "mother, sister",
+      "category": 1,
+      "reason": "Based on multiple event records from July to November 2022, James's family members who visited him include his sister and his mother. His mother visited him with her army friend in October 2022, and James spent time with his sister in July 2022 and during the November 2022 road trip with family.",
+      "elapsed_time": 9.754807710647583,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 58,
+      "question": "When did James' mother and her friend visit him?",
+      "question_tokens": 11,
+      "answer": "21 October 2022",
+      "expected_answer": "October 19, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 7:36 pm on 21 October 2022, James's mother and her army friend visited him then and shared military stories.",
+      "elapsed_time": 9.054344177246094,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 59,
+      "question": "When did James try Cyberpunk 2077 game?",
+      "question_tokens": 11,
+      "answer": "21 October 2022",
+      "expected_answer": "October 20, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 7:36 pm on 21 October 2022, James played Cyberpunk 2077 for the first time.",
+      "elapsed_time": 10.660964727401733,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 60,
+      "question": "When did John and his gaming friends organize the charity tournament?",
+      "question_tokens": 12,
+      "answer": "7 May 2022",
+      "expected_answer": "On the night of October 30 to 31, 2022",
+      "category": 2,
+      "reason": "Based on the event node dated 8 May 2022, John and his gaming friends organized a CS:GO charity tournament the day before (yesterday), which was aimed at raising money for a local dog shelter.",
+      "elapsed_time": 7.61667013168335,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 61,
+      "question": "What games has John played with his friends at charity tournaments?",
+      "question_tokens": 12,
+      "answer": "John has played CS:GO, a card game involving multi-colored cards with numbers (name forgotten), and a social deduction game with his friends at charity tournaments.",
+      "expected_answer": "CS:GO, Fortnite, Overwatch and Apex Legends",
+      "category": 1,
+      "reason": "Based on multiple event nodes involving John and his friends at charity tournaments, specifically the CS:GO tournament organized by John and a card game played with friends, as well as a social deduction game played recently with friends.",
+      "elapsed_time": 10.955402851104736,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 62,
+      "question": "What was James' big moment with Samantha in October 2023?",
+      "question_tokens": 14,
+      "answer": "James and Samantha decided to move in together and rented an apartment near McGee's bar.",
+      "expected_answer": "They decided to live together and rented an apartment not far from McGee's bar.",
+      "category": 2,
+      "reason": "Based on the event at 12:37 am on 31 October 2022, James and Samantha decided to move in together and rented an apartment near McGee's bar, marking a significant commitment milestone.",
+      "elapsed_time": 6.922712087631226,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 63,
+      "question": "How long did James and Samantha date for before deciding to move in together?",
+      "question_tokens": 15,
+      "answer": "About three months",
+      "expected_answer": "nearly three months",
+      "category": 2,
+      "reason": "Based on the timeline, James met Samantha on 9 August 2022, asked her to be his girlfriend on 3 September 2022, and they decided to move in together by 31 October 2022.",
+      "elapsed_time": 10.407248497009277,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 64,
+      "question": "When did James, his family and his dogs start on a road trip together?",
+      "question_tokens": 16,
+      "answer": "5 November 2022",
+      "expected_answer": "November 4, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 5:20 pm on 5 November 2022, James started a road trip with his family and dogs (Max and Daisy) together.",
+      "elapsed_time": 8.052916288375854,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 65,
+      "question": "How long did John practice chess for before winning the chess tournament?",
+      "question_tokens": 13,
+      "answer": "About three and a half months",
+      "expected_answer": "nearly four months",
+      "category": 2,
+      "reason": "Based on event timestamps, John started practicing chess around late July 2022 and won the regional chess tournament in early November 2022, indicating the duration of his practice before winning.",
+      "elapsed_time": 9.557371854782104,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 66,
+      "question": "When did James and his family visit Mark and Josh?",
+      "question_tokens": 11,
+      "answer": "During their road trip on 7 November 2022",
+      "expected_answer": "November 7, 2022",
+      "category": 2,
+      "reason": "Based on the event at 8:57 pm on 7 November 2022, James and his family were on a road trip and had already visited their friends Mark and Josh during that trip.",
+      "elapsed_time": 7.524658441543579,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 67,
+      "question": "When did John work with a game developer on a project?",
+      "question_tokens": 12,
+      "answer": "The past weekend before 7 November 2022",
+      "expected_answer": "November 5-6, 2022",
+      "category": 2,
+      "reason": "Based on the event recorded at 8:57 pm on 7 November 2022, John worked with a game developer on a project over the past weekend to create an online board game.",
+      "elapsed_time": 10.311790227890015,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 68,
+      "question": "What programming languages has James worked with?",
+      "question_tokens": 8,
+      "answer": "Python, C++, HTML, and CSS",
+      "expected_answer": "Python and C++",
+      "category": 4,
+      "reason": "Based on multiple STATE and CONTEXT nodes from March to June 2022, James has programming experience specifically with Python and C++, and programming languages like HTML and CSS are also mentioned in the coding skills discussed by James and John.",
+      "elapsed_time": 7.717813491821289,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 69,
+      "question": "What type of mobile application does James plan to build with John?",
+      "question_tokens": 13,
+      "answer": "A 2D adventure mobile game with puzzles and exploration.",
+      "expected_answer": "An app for dog walking and pet care",
+      "category": 4,
+      "reason": "Based on the event information from 20 September 2022, John has been secretly working on a 2D adventure mobile game with puzzles and exploration, and James offered to help test it, showing enthusiasm for the 2D adventure genre. No other mobile app project involving both was mentioned.",
+      "elapsed_time": 8.798783779144287,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 70,
+      "question": "How does James plan to make his dog-sitting app unique?",
+      "question_tokens": 13,
+      "answer": "James plans to make his dog-sitting app unique by offering personalized connections between pet owners and reliable dog walkers along with personalized pet care information.",
+      "expected_answer": "By allowing users to customize their pup's preferences/needs",
+      "category": 4,
+      "reason": "The dog walking and pet care app concept is described as a personalized mobile application aimed at connecting pet owners with reliable dog walkers and providing personalized pet care information, directly related to James's plan.",
+      "elapsed_time": 16.580613613128662,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 71,
+      "question": "What has John mostly found with the metal detector so far?",
+      "question_tokens": 12,
+      "answer": "Mostly coins, and once a gold ring",
+      "expected_answer": "bottle caps",
+      "category": 4,
+      "reason": "Based on the event from 20 March 2022 where John used a metal detector on beaches and occasionally found coins and once a gold ring.",
+      "elapsed_time": 11.94209361076355,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 24,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 72,
+      "question": "What did James offer to do for John regarding pets?",
+      "question_tokens": 11,
+      "answer": "Insufficient information",
+      "expected_answer": "help find the perfect pet",
+      "category": 4,
+      "reason": "No event or fragment explicitly states James offering to do something for John regarding pets.",
+      "elapsed_time": 16.142112731933594,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 53,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 73,
+      "question": "What instrument is John learning to play as of 27 March, 2022?",
+      "question_tokens": 17,
+      "answer": "drums",
+      "expected_answer": "Drums",
+      "category": 4,
+      "reason": "Event at 12:40 am on 27 March 2022 states John has been playing drums for a month.",
+      "elapsed_time": 26.03586220741272,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 20,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 74,
+      "question": "How long has John been playing the drums as of 27 March, 2022?",
+      "question_tokens": 18,
+      "answer": "One month",
+      "expected_answer": "One month",
+      "category": 4,
+      "reason": "Based on the event at 12:40 am on 27 March 2022 stating John has been playing drums for a month.",
+      "elapsed_time": 18.91399598121643,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 36,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 75,
+      "question": "What game did John play in an intense tournament at the gaming convention in March 2022?",
+      "question_tokens": 19,
+      "answer": "CS:GO",
+      "expected_answer": "CS:GO",
+      "category": 4,
+      "reason": "Event at 27 March 2022 states John participated in a CS:GO tournament at the gaming convention.",
+      "elapsed_time": 23.003387928009033,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 76,
+      "question": "What game was James playing in the online gaming tournament in April 2022?",
+      "question_tokens": 16,
+      "answer": "Apex Legends",
+      "expected_answer": "Apex Legends",
+      "category": 4,
+      "reason": "Based on the event and state information from 4 April 2022, James was participating in an online gaming tournament and was currently playing Apex Legends with his team at that time.",
+      "elapsed_time": 9.455608367919922,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 77,
+      "question": "How does James communicate with his gaming team?",
+      "question_tokens": 9,
+      "answer": "James communicates with his gaming team using voice chat.",
+      "expected_answer": "voice chat",
+      "category": 4,
+      "reason": "Based on the state information at 2:13 pm on 4 April 2022, James usually uses voice chat to communicate with his gaming team, which supports effective teamwork.",
+      "elapsed_time": 6.402995824813843,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 78,
+      "question": "What advice did James receive from the famous players he met at the tournament?",
+      "question_tokens": 15,
+      "answer": "He received gaming tips and advice on improving his skills.",
+      "expected_answer": "never put your ego above team success",
+      "category": 4,
+      "reason": "Based on the event at 2:13 pm on 4 April 2022, James met talented players at an online gaming tournament and received gaming tips from them.",
+      "elapsed_time": 13.709506273269653,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 79,
+      "question": "What did James adopt in April 2022?",
+      "question_tokens": 10,
+      "answer": "Ned, a new puppy",
+      "expected_answer": "a pup",
+      "category": 4,
+      "reason": "State at 12 April 2022 indicates James feels happier and fulfilled with the addition of Ned, his new puppy, to his family, confirming adoption around that time.",
+      "elapsed_time": 8.061370849609375,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 80,
+      "question": "What is the name of the pup that was adopted by James?",
+      "question_tokens": 13,
+      "answer": "Ned",
+      "expected_answer": "Ned",
+      "category": 4,
+      "reason": "Multiple entity nodes and state/context information consistently identify Ned as the pup adopted by James.",
+      "elapsed_time": 18.23590588569641,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 36,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 81,
+      "question": "Why did James embody the appearance of the game character from the woman he saw during a walk?",
+      "question_tokens": 19,
+      "answer": "Because he was inspired by a woman he saw during a walk, James embodied her appearance in the game character he created.",
+      "expected_answer": "He found her appearance and eyes amazing.",
+      "category": 4,
+      "reason": "Based on the event at 9:32 pm on 20 April 2022, James created a game character inspired by a real-life encounter with a stranger he saw during a walk with his dogs.",
+      "elapsed_time": 11.501573085784912,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 82,
+      "question": "What inspired James to create the game character in the virtual world?",
+      "question_tokens": 13,
+      "answer": "A real-life encounter with a stranger during a walk with his dogs inspired James to create the game character.",
+      "expected_answer": "Appearance of a woman he saw during a walk",
+      "category": 4,
+      "reason": "Based on the event from 9:32 pm on 20 April 2022 and entity_122, James created the game character inspired by a real-life encounter with a stranger he saw during a walk with his dogs.",
+      "elapsed_time": 8.790971279144287,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 83,
+      "question": "Which country did James visit in 2021?",
+      "question_tokens": 10,
+      "answer": "Italy",
+      "expected_answer": "Italy",
+      "category": 4,
+      "reason": "Based on the event from 20 April 2022 stating James visited Italy last year (2021) and also traveled to Turkey and Mexico on other occasions, with no specific 2021 date for Turkey or Mexico, Italy is the confirmed country visited in 2021.",
+      "elapsed_time": 22.74146866798401,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 84,
+      "question": "What impresses John about Japan?",
+      "question_tokens": 7,
+      "answer": "Technological advancement, megacities, huge screens on buildings, and tasty street food",
+      "expected_answer": "Technologically advanced megacities and tasty street food",
+      "category": 4,
+      "reason": "Based on the event and state information from 20 April 2022, John was impressed by Japan's technological advancement, megacities, huge screens on buildings, and tasty street food.",
+      "elapsed_time": 9.008315324783325,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 85,
+      "question": "What kind of assignment was giving John a hard time at work?",
+      "question_tokens": 13,
+      "answer": "A difficult coding project involving a new algorithm and implementing payment functionality.",
+      "expected_answer": "Coding assignment",
+      "category": 4,
+      "reason": "Based on recent event nodes describing John's work challenges, he was struggling with a difficult coding project involving a new algorithm and implementing payment functionality for a freelance website project.",
+      "elapsed_time": 8.825417518615723,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 86,
+      "question": "What breed is Daisy, one of James' dogs?",
+      "question_tokens": 11,
+      "answer": "Labrador",
+      "expected_answer": "Labrador",
+      "category": 4,
+      "reason": "Entity node 133 explicitly identifies Daisy as a Labrador dog belonging to James.",
+      "elapsed_time": 18.278552770614624,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 41,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 87,
+      "question": "What type of pizza is James' favorite?",
+      "question_tokens": 9,
+      "answer": "Pepperoni pizza",
+      "expected_answer": "Pepperoni",
+      "category": 4,
+      "reason": "Entity data explicitly states James favors pepperoni pizza and cheese pizza.",
+      "elapsed_time": 9.202840566635132,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 88,
+      "question": "What type of pizza is John's favorite?",
+      "question_tokens": 9,
+      "answer": "Hawaiian pizza",
+      "expected_answer": "Hawaiian",
+      "category": 4,
+      "reason": "Entity descriptions directly state John's favored pizza types.",
+      "elapsed_time": 9.968433856964111,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 89,
+      "question": "What did John organize with his friends on May 8, 2022?",
+      "question_tokens": 16,
+      "answer": "John and his friends bought groceries and cooked food for the homeless community.",
+      "expected_answer": "A tournament for CS:GO",
+      "category": 4,
+      "reason": "Based on the event at 12:45 am on 8 May 2022, John and his friends used leftover money from a tournament to buy groceries and cook food for the homeless community.",
+      "elapsed_time": 8.615964412689209,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 90,
+      "question": "What did John and his friends do with the remaining money after helping the dog shelter?",
+      "question_tokens": 17,
+      "answer": "They used the remaining money to buy groceries and cook food for the homeless community.",
+      "expected_answer": "Bought groceries and cooked food for the homeless",
+      "category": 4,
+      "reason": "Based on the event at 12:45 am on 8 May 2022, after the tournament where John and his friends used leftover money from the tournament to buy groceries and cook food for the homeless community, which was after the charity goal for the dog shelter.",
+      "elapsed_time": 8.931837320327759,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 91,
+      "question": "What was the main goal of the money raised from the charity tournament organized by John and his friends in May 2022?",
+      "question_tokens": 25,
+      "answer": "To raise money for a local dog shelter near John's residence.",
+      "expected_answer": "Raise money for a dog shelter",
+      "category": 4,
+      "reason": "The context at 12:45 am on 8 May 2022 states the main goal of the charity tournament organized by John and his friends was to raise money for a local dog shelter near John's residence.",
+      "elapsed_time": 7.392257928848267,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 92,
+      "question": "What did the system John created help the charitable foundation with?",
+      "question_tokens": 12,
+      "answer": "It helped the charitable foundation track inventory, resources, and donations more efficiently.",
+      "expected_answer": "tracking inventory, resources, and donations",
+      "category": 4,
+      "reason": "Based on the event at 5:00 pm on 11 May 2022, John created a software system that helped the charitable foundation track inventory, resources, and donations more efficiently.",
+      "elapsed_time": 8.870632648468018,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 93,
+      "question": "What did John create for the charitable foundation that helped generate reports for analysis?",
+      "question_tokens": 15,
+      "answer": "John created a software application that helped the charitable foundation track inventory, resources, and donations more efficiently, enabling report generation for analysis.",
+      "expected_answer": "computer application on smartphones",
+      "category": 4,
+      "reason": "Based on event information from 11 May 2022, John developed a software tool for the charitable foundation to streamline their operations, including inventory and resource tracking, replacing their previous manual system.",
+      "elapsed_time": 12.315853595733643,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 94,
+      "question": "What did John receive for achieving second place in the tournament?",
+      "question_tokens": 12,
+      "answer": "John received money and a trophy.",
+      "expected_answer": "money and a trophy",
+      "category": 4,
+      "reason": "Based on the event at 7:33 pm on 23 May, 2022, immediately after the local tournament where John took second place.",
+      "elapsed_time": 7.264887571334839,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 95,
+      "question": "What project is James working on in his game design course?",
+      "question_tokens": 12,
+      "answer": "A new part of a football simulator focusing on collecting player databases",
+      "expected_answer": "a new part of the football simulator, collecting player databases",
+      "category": 4,
+      "reason": "Based on the event at 4:30 pm on 13 June 2022, James is currently working on a new part of a football simulator, specifically collecting player databases, which aligns with his game design course activities.",
+      "elapsed_time": 8.070173978805542,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 96,
+      "question": "Who does James support in football matches?",
+      "question_tokens": 8,
+      "answer": "Liverpool",
+      "expected_answer": "Liverpool",
+      "category": 4,
+      "reason": "STATE node at 13 June 2022 states James is a passionate Liverpool football fan who does not miss matches.",
+      "elapsed_time": 15.033738613128662,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 38,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 97,
+      "question": "Which football club does John support?",
+      "question_tokens": 7,
+      "answer": "Manchester City",
+      "expected_answer": "Manchester City",
+      "category": 4,
+      "reason": "State node at 13 June 2022 explicitly states John's ongoing fandom as a Manchester City fan.",
+      "elapsed_time": 7.769872188568115,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 98,
+      "question": "What disagreement do James and John have about their football teams?",
+      "question_tokens": 12,
+      "answer": "James supports Liverpool, and John supports Manchester City, leading to a rivalry disagreement about which football team is better.",
+      "expected_answer": "debating on which team will perform better in the championship",
+      "category": 4,
+      "reason": "Based on state information about their football fandom, James is a passionate Liverpool fan, while John supports Manchester City, creating a rivalry between their teams.",
+      "elapsed_time": 12.169791460037231,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 36,
+        "expanded_nodes": 14,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 99,
+      "question": "What is Max good at doing according to James?",
+      "question_tokens": 10,
+      "answer": "Catching frisbees in mid-air with great skill and never missing.",
+      "expected_answer": "catching frisbees in mid-air",
+      "category": 4,
+      "reason": "Based on the state information at 5:07 pm on 16 June 2022, Max is described as very skilled at catching frisbees in mid-air and never misses, which is a direct statement about what Max is good at according to James.",
+      "elapsed_time": 7.915015935897827,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 100,
+      "question": "What is the main focus of the organization that James volunteered with?",
+      "question_tokens": 13,
+      "answer": "Providing necessary items to less fortunate people",
+      "expected_answer": "providing necessary items to those who are less fortunate",
+      "category": 4,
+      "reason": "Based on entity_31 and related event and context information, the organization James volunteered with focuses on providing necessary items to less fortunate people.",
+      "elapsed_time": 18.626821756362915,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 101,
+      "question": "Will there be an interview required to volunteer with the organization James volunteered for?",
+      "question_tokens": 15,
+      "answer": "Insufficient information",
+      "expected_answer": "No",
+      "category": 4,
+      "reason": "No event or entity information specifies an interview requirement for volunteering with the organization James volunteered for.",
+      "elapsed_time": 30.565470933914185,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 17,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 102,
+      "question": "How did John relax in his free time on 9 July, 2022?",
+      "question_tokens": 17,
+      "answer": "Insufficient information",
+      "expected_answer": "Reading",
+      "category": 4,
+      "reason": "No event or state information specifically describes John's activities or relaxation on 9 July, 2022. The closest relevant events around that date involve James surfing on 9 July and other unrelated activities by John before and after that date.",
+      "elapsed_time": 24.41484022140503,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 57,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 103,
+      "question": "What did James enjoy doing on cold winter days?",
+      "question_tokens": 10,
+      "answer": "Insufficient information",
+      "expected_answer": "Reading while snuggled under the covers",
+      "category": 4,
+      "reason": "No direct information about James's activities specifically on cold winter days is available in the knowledge graph.",
+      "elapsed_time": 29.989389657974243,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 21,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 104,
+      "question": "What new hobby did James become interested in on 9 July, 2022?",
+      "question_tokens": 17,
+      "answer": "extreme sports",
+      "expected_answer": "Extreme sports",
+      "category": 4,
+      "reason": "The state at 5:13 pm on 9 July 2022 indicates James was exploring new interests such as extreme sports at that time.",
+      "elapsed_time": 7.5277814865112305,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 105,
+      "question": "Where did James plan to visit after Toronto?",
+      "question_tokens": 9,
+      "answer": "Vancouver",
+      "expected_answer": "Vancouver",
+      "category": 4,
+      "reason": "Based on the event at 5:13 pm on 9 July 2022, James planned to visit Vancouver during his trip after Toronto.",
+      "elapsed_time": 28.489585399627686,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 106,
+      "question": "When did James plan to return from his trip to Toronto and Vancouver?",
+      "question_tokens": 14,
+      "answer": "James planned to return from his trip on July 20.",
+      "expected_answer": "July 20",
+      "category": 4,
+      "reason": "Based on events dated 9 July 2022, James planned to leave for Toronto the day after tomorrow evening and to return from his trip on July 20.",
+      "elapsed_time": 5.389130353927612,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 107,
+      "question": "What online game did John start playing recently for improving strategy?",
+      "question_tokens": 12,
+      "answer": "chess",
+      "expected_answer": "Chess",
+      "category": 4,
+      "reason": "Event nodes from 22 July 2022 show John recently started playing chess online to improve strategy and joined a chess club for practice.",
+      "elapsed_time": 31.900075435638428,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 40,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 108,
+      "question": "What made John leave his IT job?",
+      "question_tokens": 8,
+      "answer": "Stress and frustration from a hectic work environment and challenging projects, combined with a desire to follow his passion for gaming.",
+      "expected_answer": "to focus on things that align with his values and passions",
+      "category": 4,
+      "reason": "Based on events and states from April to August 2022, John left his IT job due to stress and frustration caused by a hectic work environment, multiple deadlines, and a challenging coding project, and to pursue a career aligned with his passions and values in the gaming industry.",
+      "elapsed_time": 7.327755451202393,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 109,
+      "question": "Which game tournaments does John plan to organize besides CS:GO?",
+      "question_tokens": 13,
+      "answer": "Fortnite",
+      "expected_answer": "Fortnite competitions",
+      "category": 4,
+      "reason": "Based on multiple event and state nodes, John plans to organize Fortnite tournaments besides CS:GO.",
+      "elapsed_time": 21.396422386169434,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 61,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 110,
+      "question": "What happened to James's puppy during the recent visit to the clinic?",
+      "question_tokens": 14,
+      "answer": "James's puppy Ned received a routine examination and vaccination during the recent clinic visit.",
+      "expected_answer": "routine examination and vaccination",
+      "category": 4,
+      "reason": "Based on the event at 1:45 pm on 6 August 2022, James took his new puppy Ned to the clinic for a routine examination and vaccination to prevent seasonal canine disease.",
+      "elapsed_time": 7.379106521606445,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 111,
+      "question": "What game genre did John start exploring instead of shooters?",
+      "question_tokens": 11,
+      "answer": "2D adventure games with puzzles and exploration",
+      "expected_answer": "strategy and RPG games",
+      "category": 4,
+      "reason": "Based on events describing John's recent gaming activities, he has been working on and exploring 2D adventure games with puzzles and exploration, as well as board games like 'Dungeons of the Dragon', instead of shooters.",
+      "elapsed_time": 9.503223419189453,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 112,
+      "question": "Which RPG game is John playing and enjoying on 10 August, 2022?",
+      "question_tokens": 17,
+      "answer": "AC Valhalla",
+      "expected_answer": "The Witcher 3",
+      "category": 4,
+      "reason": "The event at 2:36 pm on 29 April 2022 states John is currently playing AC Valhalla, an action RPG game. There is no other direct information about John playing or enjoying a different RPG game on 10 August 2022.",
+      "elapsed_time": 22.52579116821289,
+      "stats": {
+        "llm_calls": 2,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 113,
+      "question": "What aspect of \"The Witcher 3\" does John find immersive?",
+      "question_tokens": 15,
+      "answer": "The immersive story and atmosphere",
+      "expected_answer": "shaping the world with choices",
+      "category": 4,
+      "reason": "Based on entity_3, entity_43, and entity_80 describing The Witcher 3 as immersive due to story, atmosphere, world, and storytelling, and the absence of direct statements about John's specific view, only general immersive aspects are available.",
+      "elapsed_time": 8.10339093208313,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 114,
+      "question": "Whose phone number did James receive during the beach outing?",
+      "question_tokens": 12,
+      "answer": "Samantha",
+      "expected_answer": "Samantha",
+      "category": 4,
+      "reason": "Based on the event at 9:16 am on 10 August 2022, James met Samantha during the beach outing and received her phone number.",
+      "elapsed_time": 28.709148645401,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 35,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 115,
+      "question": "What is James planning to do after receiving Samantha's phone number?",
+      "question_tokens": 13,
+      "answer": "He plans to call her tomorrow to ask her out on a date.",
+      "expected_answer": "call her",
+      "category": 4,
+      "reason": "Based on the event at 9:16 am on 10 August 2022, James met Samantha, received her phone number, and planned to call her the next day to ask her out on a date.",
+      "elapsed_time": 41.029475927352905,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 116,
+      "question": "What is John organizing with his siblings?",
+      "question_tokens": 8,
+      "answer": "a family gaming night",
+      "expected_answer": "a gaming night",
+      "category": 4,
+      "reason": "Based on the event at 3:57 pm on 21 August 2022, John is organizing a family gaming night with his siblings.",
+      "elapsed_time": 9.514483451843262,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 117,
+      "question": "What type of beer does John not like?",
+      "question_tokens": 9,
+      "answer": "Insufficient information",
+      "expected_answer": "dark beer",
+      "category": 4,
+      "reason": "No direct information in the knowledge graph about the type of beer John dislikes was found.",
+      "elapsed_time": 27.576407432556152,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 23,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 118,
+      "question": "What were some difficulties James faced during the development of his game?",
+      "question_tokens": 13,
+      "answer": "James faced difficulties such as a major bug in his game code that disrupted mechanics and required extensive debugging with friends, and losing game progress due to a power outage because he had not saved his work.",
+      "expected_answer": "balancing mechanics and ensuring fairness",
+      "category": 4,
+      "reason": "Based on events describing James's game development process, including a major bug that disrupted game mechanics requiring hours of debugging and collaboration with friends, and a power outage causing loss of unsaved progress.",
+      "elapsed_time": 10.524114847183228,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 119,
+      "question": "What has John been teaching his siblings?",
+      "question_tokens": 8,
+      "answer": "John has been teaching his siblings coding, specifically helping them create basic games and stories.",
+      "expected_answer": "coding",
+      "category": 4,
+      "reason": "Based on multiple event nodes from late August to early September 2022 describing John teaching his younger siblings coding, helping them create basic games and stories, and working on a simple text-based adventure game together.",
+      "elapsed_time": 10.549604892730713,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 120,
+      "question": "What kind of programs are John's siblings making?",
+      "question_tokens": 10,
+      "answer": "They are making simple text-based adventure games and basic games and stories to learn coding.",
+      "expected_answer": "basic games and stories",
+      "category": 4,
+      "reason": "Based on multiple event nodes describing John working with his younger siblings since they joined a programming course, specifically on a simple text-based adventure game and basic games and stories to help them learn coding.",
+      "elapsed_time": 7.7224321365356445,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 121,
+      "question": "Which company's headphones did John choose for gaming?",
+      "question_tokens": 10,
+      "answer": "Sennheiser",
+      "expected_answer": "Sennheiser",
+      "category": 4,
+      "reason": "Based on the event at 9:23 pm on 4 September 2022, John bought new gaming equipment including Sennheiser headphones specifically for gaming.",
+      "elapsed_time": 17.765015363693237,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 122,
+      "question": "What did James and Samantha discover they both enjoy at McGee's bar?",
+      "question_tokens": 15,
+      "answer": "They both enjoy lager beer.",
+      "expected_answer": "Lager beer",
+      "category": 4,
+      "reason": "Based on the event at McGee's bar on 4 September 2022 where Samantha discovered she loves lager beer, and the known shared visits to McGee's bar by James and Samantha.",
+      "elapsed_time": 9.02690052986145,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 123,
+      "question": "How much does James pay per cooking class?",
+      "question_tokens": 9,
+      "answer": "Insufficient information",
+      "expected_answer": "$10",
+      "category": 4,
+      "reason": "No information in events, entities, or fragments specifies the cost James pays for cooking classes.",
+      "elapsed_time": 24.06555724143982,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 10,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 124,
+      "question": "What did James learn to make in the cooking class besides omelette and meringue?",
+      "question_tokens": 19,
+      "answer": "dough",
+      "expected_answer": "Dough",
+      "category": 4,
+      "reason": "Based on the event two days ago at the cooking class where James made meringue and learned to make dough besides the omelette.",
+      "elapsed_time": 20.546778440475464,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 10,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 125,
+      "question": "Why did James sign up for a cooking class?",
+      "question_tokens": 10,
+      "answer": "To improve himself and learn new culinary skills",
+      "expected_answer": "He wanted to learn something new",
+      "category": 4,
+      "reason": "Based on the state from 13 June 2022 indicating James feels motivated to improve himself through his course, and the event two days ago showing he signed up for a cooking class as a means of self-improvement and learning.",
+      "elapsed_time": 14.928192377090454,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 126,
+      "question": "What did James prepare for the first time in the cooking class?",
+      "question_tokens": 13,
+      "answer": "James prepared a great omelette, made meringue, and learned how to make dough for the first time in the cooking class.",
+      "expected_answer": "Omelette",
+      "category": 4,
+      "reason": "Based on event information from the cooking class two days ago, James prepared several simple dishes including a great omelette, made meringue, and learned to make dough for the first time.",
+      "elapsed_time": 11.587141990661621,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 127,
+      "question": "What is the name of the board game John tried in September 2022?",
+      "question_tokens": 16,
+      "answer": "Dungeons of the Dragon",
+      "expected_answer": "Dungeons of the Dragon",
+      "category": 4,
+      "reason": "Based on the event dated 18 September 2022, John tried the board game 'Dungeons of the Dragon' and found it exciting and fun.",
+      "elapsed_time": 16.572009086608887,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 128,
+      "question": "Where does James get his ideas from?",
+      "question_tokens": 8,
+      "answer": "James gets his ideas from vivid dreams, real-life experiences including walks with his dogs and encounters with strangers, and inspiration from video games and the gaming community.",
+      "expected_answer": "books, movies, dreams",
+      "category": 4,
+      "reason": "Based on event and context information, James gets his ideas from vivid dreams (such as a medieval castle with puzzles), real-life experiences like walks with his dogs and encounters with strangers, and inspiration from video games and the gaming community.",
+      "elapsed_time": 16.40020251274109,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 129,
+      "question": "What kind of dream did James have recently?",
+      "question_tokens": 9,
+      "answer": "A vivid and creative dream about a medieval castle with a labyrinth full of puzzles and traps.",
+      "expected_answer": "a dream with a medieval castle full of puzzles and traps",
+      "category": 4,
+      "reason": "Based on the event from a few weeks ago, James had a vivid and creative dream about a medieval castle with a labyrinth full of puzzles and traps, which inspired his sketches and notes.",
+      "elapsed_time": 11.85132384300232,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 130,
+      "question": "What kind of music does John like?",
+      "question_tokens": 8,
+      "answer": "Electronic music and rock music",
+      "expected_answer": "electronic and rock music",
+      "category": 4,
+      "reason": "Entities explicitly state John favors electronic music and rock music; context confirms these genres relate directly to John's personal taste.",
+      "elapsed_time": 9.533480167388916,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 131,
+      "question": "What instrument did James used to play when he was younger?",
+      "question_tokens": 12,
+      "answer": "guitar",
+      "expected_answer": "guitar",
+      "category": 4,
+      "reason": "Based on the state information at 18 September 2022, James used to play guitar when he was younger.",
+      "elapsed_time": 14.769802570343018,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 33,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 132,
+      "question": "What did John use to play when he was younger to let off steam?",
+      "question_tokens": 15,
+      "answer": "drums",
+      "expected_answer": "drums",
+      "category": 4,
+      "reason": "ENTITY nodes identify drums as the instrument John played in his youth; STATE nodes confirm John played drums when younger as a way to engage in music and jam with friends.",
+      "elapsed_time": 16.272069454193115,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 36,
+        "expanded_nodes": 19,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 133,
+      "question": "What career milestone did John achieve recently in September 2022?",
+      "question_tokens": 13,
+      "answer": "John completed his first mobile game.",
+      "expected_answer": "making his first mobile game",
+      "category": 4,
+      "reason": "Based on the event dated 20 September 2022, John achieved a major career milestone by completing his first mobile game, which is directly related to his career and occurred recently in September 2022.",
+      "elapsed_time": 11.953729629516602,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 134,
+      "question": "What type of game is John's upcoming mobile game?",
+      "question_tokens": 11,
+      "answer": "A 2D adventure mobile game with puzzles and exploration.",
+      "expected_answer": "2D adventure",
+      "category": 4,
+      "reason": "Based on multiple event nodes from September and November 2022, John is working on two distinct projects: a 2D adventure mobile game with puzzles and exploration, and an online board game developed with a game developer. The upcoming mobile game specifically is described as a 2D adventure game featuring puzzles and exploration.",
+      "elapsed_time": 7.994052410125732,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 135,
+      "question": "What does John do to stay informed and constantly learn about game design?",
+      "question_tokens": 14,
+      "answer": "John stays informed and constantly learns about game design by using game design books, tutorials, developer forums, and magazines filled with tutorials, interviews, and tips.",
+      "expected_answer": "watch tutorials and keep up with developer forums",
+      "category": 4,
+      "reason": "Based on ongoing states and events describing John's activities and resources he uses for learning game design, including books, tutorials, developer forums, and magazines.",
+      "elapsed_time": 8.310437679290771,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 136,
+      "question": "What kind of gig was John offered at the game dev non-profit organization?",
+      "question_tokens": 15,
+      "answer": "A volunteer programming mentor gig teaching coding and assisting game developers.",
+      "expected_answer": "programming mentor for game developers",
+      "category": 4,
+      "reason": "Based on the event at 9:20 am on 3 October 2022, John was offered and accepted a volunteer programming mentor gig at the game dev non-profit organization.",
+      "elapsed_time": 8.897515058517456,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 137,
+      "question": "What does John feel about starting the journey as a programming mentor for game developers?",
+      "question_tokens": 16,
+      "answer": "excited and fulfilled",
+      "expected_answer": "excited and inspired",
+      "category": 4,
+      "reason": "Based on the state at 9:20 am on 3 October 2022, John is described as excited and inspired about starting his journey as a programming mentor, feeling fulfilled by sharing knowledge and helping others while boosting his own skills.",
+      "elapsed_time": 9.041899681091309,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 138,
+      "question": "What kind of games is James excited to play with his new video card?",
+      "question_tokens": 15,
+      "answer": "RPG games, especially Cyberpunk 2077",
+      "expected_answer": "RPGs",
+      "category": 4,
+      "reason": "Based on the event and state nodes from early October 2022, James acquired a new video card and is excited to play new RPG games, specifically looking forward to Cyberpunk 2077.",
+      "elapsed_time": 9.166492700576782,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 139,
+      "question": "What inspired James to create his game?",
+      "question_tokens": 8,
+      "answer": "James was inspired by his childhood sketches and comics, the video game The Witcher 3, and real-life experiences like walks and encounters with strangers.",
+      "expected_answer": "Witcher 3",
+      "category": 4,
+      "reason": "Based on event and context nodes describing James's inspirations, including his childhood sketches and comics, his motivation from video games like The Witcher 3, and real-life experiences such as walks and encounters, all directly linked to his game creation.",
+      "elapsed_time": 11.19596529006958,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 140,
+      "question": "What sparked James' passion for gaming when he was a kid?",
+      "question_tokens": 13,
+      "answer": "His passion for gaming was sparked by nostalgic experiences with classic Nintendo games like Super Mario and The Legend of Zelda.",
+      "expected_answer": "Super Mario and The Legend of Zelda games",
+      "category": 4,
+      "reason": "Based on the nostalgic connection to classic Nintendo games such as Super Mario and The Legend of Zelda mentioned in the ongoing state from childhood to present.",
+      "elapsed_time": 9.991068601608276,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 37,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 141,
+      "question": "What did James lose progress on due to a power outage?",
+      "question_tokens": 12,
+      "answer": "game progress",
+      "expected_answer": "a game",
+      "category": 4,
+      "reason": "Based on the event at 7:36 pm on 21 October 2022, James lost progress in his gameplay due to a power outage that interrupted his game and caused loss of unsaved game data.",
+      "elapsed_time": 7.280359506607056,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 35,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 142,
+      "question": "What games were played at the gaming tournament organized by John on 31 October, 2022?",
+      "question_tokens": 20,
+      "answer": "Fortnite, Overwatch, and Apex Legends",
+      "expected_answer": "Fortnite, Overwatch, Apex Legends",
+      "category": 4,
+      "reason": "Based on the event at 31 October 2022 involving James and his gaming buddies organizing a gaming tournament, the games played were Fortnite, Overwatch, and Apex Legends.",
+      "elapsed_time": 21.53956437110901,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 35,
+        "expanded_nodes": 40,
+        "hops": 2
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 143,
+      "question": "What was the purpose of the gaming tournament organized by John on 31 October, 2022?",
+      "question_tokens": 20,
+      "answer": "To raise money for a local dog shelter near John's residence.",
+      "expected_answer": "To raise money for a children's hospital",
+      "category": 4,
+      "reason": "The context from 8 May 2022 states that the main goal of John's charity tournament was to raise money for a local dog shelter near his residence, which aligns with his pattern of organizing gaming events for charity.",
+      "elapsed_time": 7.443513631820679,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "WRONG",
+        "score": 0,
+        "reasoning": "{\"label\":\"WRONG\"}"
+      }
+    },
+    {
+      "index": 144,
+      "question": "What decision did James and Samantha make on 31 October, 2022?",
+      "question_tokens": 16,
+      "answer": "They decided to move in together and rented an apartment near McGee's bar.",
+      "expected_answer": "To move in together",
+      "category": 4,
+      "reason": "Based on the event at 12:37 am on 31 October, 2022, James and Samantha decided to move in together and rented an apartment near McGee's bar.",
+      "elapsed_time": 25.127718210220337,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 145,
+      "question": "Where did James and Samantha decide to live together on 31 October, 2022?",
+      "question_tokens": 18,
+      "answer": "an apartment near McGee's bar",
+      "expected_answer": "In an apartment not far from McGee's bar",
+      "category": 4,
+      "reason": "Based on the event at 12:37 am on 31 October 2022, James and Samantha decided to live together by renting an apartment near McGee's bar.",
+      "elapsed_time": 9.487419843673706,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 146,
+      "question": "Why did James and Samantha choose an apartment near McGee's bar?",
+      "question_tokens": 14,
+      "answer": "They chose the apartment near McGee's bar because they value its proximity as a social venue where they enjoy spending time together.",
+      "expected_answer": "They love spending time together at the bar",
+      "category": 4,
+      "reason": "Based on the event and context nodes stating James and Samantha chose to live near McGee's bar because it is a valued social venue where they spend time together and appreciate its proximity and atmosphere.",
+      "elapsed_time": 7.321276426315308,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 147,
+      "question": "What game is John hooked on playing on 5 November, 2022?",
+      "question_tokens": 16,
+      "answer": "FIFA 23",
+      "expected_answer": "FIFA 23",
+      "category": 4,
+      "reason": "Event at 5:20 pm on 5 November 2022 states John is currently playing FIFA 23.",
+      "elapsed_time": 20.481692790985107,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 42,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 148,
+      "question": "What did John suggest James practice before playing FIFA 23 together?",
+      "question_tokens": 13,
+      "answer": "John suggested James practice FIFA 23 to improve his skills before playing together.",
+      "expected_answer": "Control with a gamepad and timing",
+      "category": 4,
+      "reason": "Based on the event information about James planning to practice FIFA 23 and the pattern of John giving advice on gaming skills, the relevant detail is from their interactions around gaming practice.",
+      "elapsed_time": 9.53480839729309,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 149,
+      "question": "What project did John work on with a game developer by 7 November, 2022?",
+      "question_tokens": 19,
+      "answer": "An online board game",
+      "expected_answer": "An online board game",
+      "category": 4,
+      "reason": "Based on the event at 8:57 pm on 7 November 2022, John worked with a game developer on an online board game project and were about to release its demo soon.",
+      "elapsed_time": 7.515981912612915,
+      "stats": {
+        "llm_calls": 1,
+        "recalled_nodes": 36,
+        "expanded_nodes": 0,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    },
+    {
+      "index": 150,
+      "question": "What is the name of John's cousin's dog?",
+      "question_tokens": 11,
+      "answer": "Luna",
+      "expected_answer": "Luna",
+      "category": 4,
+      "reason": "Entity node 104 directly states the name of John's cousin's dog.",
+      "elapsed_time": 13.927506446838379,
+      "stats": {
+        "llm_calls": 3,
+        "recalled_nodes": 37,
+        "expanded_nodes": 38,
+        "hops": 1
+      },
+      "evaluation": {
+        "label": "CORRECT",
+        "score": 1,
+        "reasoning": "{\"label\":\"CORRECT\"}"
+      }
+    }
+  ],
+  "token_stats": {
+    "qa_answer_generation": {
+      "prompt_tokens": 1478944,
+      "completion_tokens": 44071,
+      "total_tokens": 1523015,
+      "calls": 570,
+      "by_provider": {
+        "openai": {
+          "prompt_tokens": 1417877,
+          "completion_tokens": 43170,
+          "total_tokens": 1461047,
+          "calls": 420
+        },
+        "None": {
+          "prompt_tokens": 61067,
+          "completion_tokens": 901,
+          "total_tokens": 61968,
+          "calls": 150
+        }
+      }
+    }
+  },
+  "evaluation_summary": {
+    "total_evaluated": 150,
+    "correct_count": 116,
+    "accuracy": 0.8192771084337349,
+    "category_stats": {
+      "3": {
+        "total": 13,
+        "correct": 7
+      },
+      "2": {
+        "total": 34,
+        "correct": 25
+      },
+      "1": {
+        "total": 20,
+        "correct": 16
+      },
+      "4": {
+        "total": 83,
+        "correct": 68
+      }
+    }
+  }
+}

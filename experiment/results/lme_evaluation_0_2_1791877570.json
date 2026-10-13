@@ -1,0 +1,18 @@
+{
+ "start": 0,
+ "end": 2,
+ "model": "gpt-4.1-mini",
+ "total": 2,
+ "valid": 0,
+ "correct": 0,
+ "results": [
+  {
+   "question_id": "e47becba",
+   "error": "build: 'dict' object has no attribute 'messages'"
+  },
+  {
+   "question_id": "118b2229",
+   "error": "build: 'dict' object has no attribute 'messages'"
+  }
+ ]
+}
