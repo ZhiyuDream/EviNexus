@@ -283,12 +283,11 @@ class MemoryBuilder:
         
         # 流式处理：每个fragment处理完后立即批量生成embedding并写入Neo4j
         total_fragments = 0
-        all_entities = []  # 累积所有实体，供Layer2使用（用于后续fragment的Layer2处理）
         save_interval = 5  # 每处理N个fragment保存一次缓存
-        
+
         def process_fragment_immediately(fragment):
             """立即处理fragment，处理完后立即批量生成embedding并写入Neo4j"""
-            nonlocal total_fragments, all_entities, save_interval
+            nonlocal total_fragments, save_interval
             
             total_fragments += 1
             fragment_start_time = time.time()
@@ -411,10 +410,10 @@ class MemoryBuilder:
             
             # 获取创建的实体（供Layer2使用）
             created_entities = layer1_stats.get('created_entities', [])
-            all_entities.extend(created_entities)
-            
-            # 获取所有实体（用于Layer2）- 使用累积的实体列表（因为数据可能还没写入Neo4j）
-            current_entities = all_entities
+
+            # Layer2参考实体 = 向量召回的相关实体(top10) + 本fragment新建的实体
+            # （新实体可能尚未写入Neo4j无法被召回，必须显式带上；两者皆有界）
+            current_entities = list(existing_entities or []) + list(created_entities)
             
             # Layer2处理（返回节点和边，传入已召回的Layer2节点）
             t_layer2 = time.time()
