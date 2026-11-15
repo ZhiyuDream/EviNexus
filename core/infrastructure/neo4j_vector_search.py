@@ -10,6 +10,7 @@ from .neo4j_client import Neo4jClient
 from .embedding import EmbeddingManager
 from config import Config
 import logging
+import os
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -443,8 +444,8 @@ class Neo4jVectorSearch:
             if not self._check_index_exists(index_name):
                 logger.info(f"向量索引 {index_name} 不存在，尝试创建...")
                 if label:
-                    # 从index_name推断维度（默认1536，text-embedding-3-small）
-                    dimension = 1536
+                    # 维度跟随实际查询向量，避免换嵌入模型后建出维度不符的索引
+                    dimension = len(query_embedding)
                     if not self.create_vector_index(index_name, label, dimension, 'cosine'):
                         logger.error(f"无法创建向量索引 {index_name}，查询失败")
                         return results
@@ -499,7 +500,10 @@ class Neo4jVectorSearch:
         max_hops: int = 2,
         relationship_types: Optional[List[str]] = None,
         direction: str = 'both',  # 'outgoing', 'incoming', 'both'
-        limit: int = 50
+        limit: int = 50,
+        disable_support_edges: bool = False,
+        block_fragment_intermediate: Optional[bool] = None,
+        exclude_node_ids: Optional[List[str]] = None
     ) -> List[Dict[str, Any]]:
         """
         从初始节点通过边扩展获取更多节点
@@ -510,93 +514,133 @@ class Neo4jVectorSearch:
             relationship_types: 关系类型过滤（None 表示所有类型）
             direction: 扩展方向
             limit: 返回节点数量限制
+            exclude_node_ids: 已见节点；在新邻居数量上限之前过滤，允许路径经过这些节点
             
         Returns:
             List[Dict]: 扩展后的节点列表（包含初始节点）
         """
-        # 构建关系类型过滤
-        if relationship_types:
-            rel_types_str = "|".join([f":{rt}" for rt in relationship_types])
-            rel_filter = f"*1..{max_hops}"
-            rel_type_filter = f":{rel_types_str}"
-        else:
-            rel_filter = f"*1..{max_hops}"
-            rel_type_filter = ""
-        
-        # 构建方向
+        # 单跳关系模式（逐跳BFS用）
+        rel_type_filter = f":{'|'.join(relationship_types)}" if relationship_types else ""
         if direction == 'outgoing':
-            pattern = f"-[{rel_type_filter}*1..{max_hops}]->"
+            hop_pattern = f"-[rel{rel_type_filter}]->"
         elif direction == 'incoming':
-            pattern = f"<-[{rel_type_filter}*1..{max_hops}]-"
-        else:  # both
-            pattern = f"-[{rel_type_filter}*1..{max_hops}]-"
+            hop_pattern = f"<-[rel{rel_type_filter}]-"
+        else:  # 'both'
+            hop_pattern = f"-[rel{rel_type_filter}]-"
+
+        qa_max_layer = int(os.getenv('QA_MAX_LAYER', '0'))
+        disable_fragments = os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() == 'true'
+        block_fragment = (os.getenv('QA_BLOCK_FRAGMENT_INTERMEDIATE', 'false').lower() == 'true'
+                          if block_fragment_intermediate is None else block_fragment_intermediate)
+        filter_support = (disable_support_edges
+                          or os.getenv('QA_DISABLE_ABSTRACTION_SUPPORT_EDGES', 'false').lower() == 'true')
+
+        # 对所有被访问节点生效的逐节点条件（路径上任意节点，含途经点），
+        # 与原逐路径 ALL(node IN nodes(path) ...) 语义等价
+        node_conds = []
+        params = {'namespace': self.namespace}
+        if qa_max_layer > 0:
+            node_conds.append('coalesce(n.layer, -1) <= $qa_max_layer')
+            params['qa_max_layer'] = qa_max_layer
+        if disable_fragments:
+            node_conds.append('coalesce(n.layer, -1) <> 0')
+        node_clause = (' AND ' + ' AND '.join(node_conds)) if node_conds else ''
+
+        # 单跳边上的支持边过滤，与原逐路径 relationships(path) 条件等价
+        edge_clause = ''
+        if filter_support:
+            edge_clause = (" AND NOT (type(rel) = 'CONTAINS' AND "
+                           "coalesce(startNode(rel).layer, -1) >= 3 AND "
+                           "coalesce(endNode(rel).layer, -1) < coalesce(startNode(rel).layer, -1))")
+
+        exclude_set = set(exclude_node_ids) if exclude_node_ids else set()
+
+        # 逐跳BFS：替代 [*1..max_hops] 变长路径枚举。
+        # 变长MATCH + min(length(path)) 必须枚举全部路径才能LIMIT，路径数随跳数
+        # 指数爆炸（4跳、limit=namespace规模时实测单查询>600s）；逐跳扩展每层一次
+        # 受限查询，BFS的hop数即最短路径长度，与原 min(length(path)) 语义等价。
+        # exclude_node_ids 可在LIMIT前过滤终点、同时允许作为途经点（与原一致）。
+        visited = set(node_ids)
+        frontier = list(node_ids)
+        result_ids = {}
+        remaining = limit
+        for hop in range(1, max_hops + 1):
+            if remaining <= 0 or not frontier:
+                break
+            rows = self.client.execute_read(f"""
+                MATCH (f) WHERE f.namespace = $namespace AND f.id IN $frontier
+                MATCH (f){hop_pattern}(n)
+                WHERE n.namespace = $namespace AND NOT n.id IN $visited{node_clause}{edge_clause}
+                RETURN n.id AS id, coalesce(n.layer, -1) AS layer
+                """, dict(params, frontier=frontier, visited=sorted(visited)))
+            # 同一节点可经多个frontier到达，先去重再消耗remaining配额
+            seen_new = set()
+            candidates = []
+            for r in rows:
+                nid, layer = r.get('id'), r.get('layer')
+                if nid and nid not in visited and nid not in seen_new:
+                    seen_new.add(nid)
+                    candidates.append((nid, layer))
+            if not candidates:
+                break
+            candidates.sort(key=lambda x: x[0])  # 对齐原 ORDER BY connected.id
+            next_frontier = []
+            for nid, layer in candidates:
+                visited.add(nid)
+                # 途经点约束：block_fragment 禁止 layer=0 节点作为更长路径的中间点
+                if not (block_fragment and layer == 0):
+                    next_frontier.append(nid)
+                if nid not in exclude_set and remaining > 0:
+                    result_ids[nid] = hop
+                    remaining -= 1
+            frontier = next_frontier
+
+        # 批量取回终点属性，保持原返回结构
+        result = []
+        if result_ids:
+            props_rows = self.client.execute_read(
+                "MATCH (n) WHERE n.namespace = $namespace AND n.id IN $ids "
+                "RETURN properties(n) as props",
+                {'namespace': self.namespace, 'ids': sorted(result_ids)})
+            props_by_id = {}
+            for r in props_rows:
+                p = r.get('props')
+                if p and p.get('id'):
+                    props_by_id[p['id']] = p
+            for nid, hops in sorted(result_ids.items(), key=lambda kv: (kv[1], kv[0])):
+                if nid in props_by_id:
+                    result.append({'props': props_by_id[nid], 'hops': hops})
         
-        # 构建查询
-        node_ids_str = "', '".join(node_ids)
-        query = f"""
-        MATCH (start {{id: $node_ids[0], namespace: $namespace}})
-        MATCH path = (start){pattern}(connected {{namespace: $namespace}})
-        WHERE ALL(id IN $node_ids WHERE connected.id <> id)
-        WITH DISTINCT connected, length(path) as hops
-        ORDER BY hops ASC
-        LIMIT $limit
-        RETURN connected, hops
-        """
-        
-        # 如果只有一个节点，简化查询
-        if len(node_ids) == 1:
-            query = f"""
-            MATCH (start {{id: $node_id, namespace: $namespace}})
-            MATCH path = (start){pattern}(connected {{namespace: $namespace}})
-            WHERE connected.id <> $node_id
-            WITH DISTINCT connected, length(path) as hops
-            ORDER BY hops ASC
-            LIMIT $limit
-            RETURN properties(connected) as props, hops
-            """
-            result = self.client.execute_read(query, {
-                'node_id': node_ids[0],
-                'namespace': self.namespace,
-                'limit': limit
-            })
-        else:
-            # 多个初始节点的情况
-            query = f"""
-            MATCH (start {{namespace: $namespace}})
-            WHERE start.id IN $node_ids
-            MATCH path = (start){pattern}(connected {{namespace: $namespace}})
-            WHERE NOT connected.id IN $node_ids
-            WITH DISTINCT connected, length(path) as hops
-            ORDER BY hops ASC
-            LIMIT $limit
-            RETURN properties(connected) as props, hops
-            """
-            result = self.client.execute_read(query, {
-                'node_ids': node_ids,
-                'namespace': self.namespace,
-                'limit': limit
-            })
-        
-        nodes = []
+        nodes = {}
         initial_nodes_dict = {nid: True for nid in node_ids}
         
-        # 添加初始节点
+        # Apply the same mask when hydrating seeds; the stored source graph is untouched.
+        seed_conditions = []
+        if qa_max_layer > 0:
+            seed_conditions.append('coalesce(n.layer, -1) <= $qa_max_layer')
+        if disable_fragments:
+            seed_conditions.append('coalesce(n.layer, -1) <> 0')
+        seed_where = ('WHERE ' + ' AND '.join(seed_conditions)) if seed_conditions else ''
         for node_id in node_ids:
-            node_query = """
-            MATCH (n {id: $node_id, namespace: $namespace})
+            node_query = f"""
+            MATCH (n {{id: $node_id, namespace: $namespace}})
+            {seed_where}
             RETURN properties(n) as props
             """
-            node_result = self.client.execute_read(node_query, {
+            seed_params = {
                 'node_id': node_id,
                 'namespace': self.namespace
-            })
+            }
+            if qa_max_layer > 0:
+                seed_params['qa_max_layer'] = qa_max_layer
+            node_result = self.client.execute_read(node_query, seed_params)
             if node_result:
                 props = node_result[0].get('props', {})
                 if props:
                     node = dict(props)  # props已经是字典
                     node['hops'] = 0
                     node['is_initial'] = True
-                    nodes.append(node)
+                    nodes[node['id']] = node
         
         # 添加扩展节点
         for record in result:
@@ -608,9 +652,11 @@ class Neo4jVectorSearch:
                 node_dict['is_initial'] = False
                 # 避免重复添加初始节点
                 if node_dict.get('id') not in initial_nodes_dict:
-                    nodes.append(node_dict)
+                    node_id = node_dict.get('id')
+                    if node_id and (node_id not in nodes or hops < nodes[node_id]['hops']):
+                        nodes[node_id] = node_dict
         
-        return nodes
+        return list(nodes.values())
     
     def hybrid_search(
         self,

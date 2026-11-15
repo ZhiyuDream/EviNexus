@@ -1,10 +1,10 @@
 """
 递归高层抽象处理器
 
-Layer N（N>=3）新增节点数达到阈值后，聚类并抽象出 Layer N+1 节点，
-然后继续检查 Layer N+1，如此递归向上，直到某层新增不足阈值自然停止。
-阈值天然限制层数：每轮抽象节点数按 min_cluster_size 倍缩水，
-越高层越难攒够阈值，无需硬性层数上限。
+Layer N（N>=3）待处理池达到阈值后，聚类并抽象出 Layer N+1 节点，
+未成簇和抽象失败的节点保留；各层独立检查，并递归处理新生成的上层节点。
+每簇可输出摘要、模式、偏好和规则；输出总数须少于实际输入数，
+保持逐层收缩，无需硬性层数上限。
 """
 
 from typing import Dict, List, Any, Optional
@@ -12,6 +12,8 @@ from core.infrastructure import LLMClient, UnifiedCache
 from core.infrastructure.neo4j_client import Neo4jClient
 from .clustering import EventClusterer
 from .higher_extractor import HigherLayerExtractor
+from .pending import PendingAbstractionPool
+from .processor import Layer3Processor
 
 
 class HigherLayerProcessor:
@@ -45,8 +47,6 @@ class HigherLayerProcessor:
             default_provider=default_provider
         )
 
-        # 按层记录上次处理时的节点总数（增量触发）
-        self.last_analyzed_count: Dict[int, int] = {}
         # 按层独立计数器，用于生成节点ID
         self.counters: Dict[int, int] = {}
 
@@ -74,6 +74,46 @@ class HigherLayerProcessor:
                 continue
         self.counters[layer] = max_idx
 
+    def _create_nodes(self, extraction, sources, layer):
+        """Keep the shared extraction types and evidence, with finite recursion."""
+        if len(sources) < 2:
+            raise ValueError('Common-pattern extraction needs at least two inputs')
+        root = extraction['event_cluster']
+        candidates = [('abstraction', root)] if root else []
+        categories = [('pattern', extraction['patterns']),
+                      ('preference', extraction['preferences']),
+                      ('behavior_rule', extraction['behavior_rules'])]
+        # Interleave optional categories so a long pattern list cannot exclude
+        # preferences/rules when the contraction budget is reached.
+        for index in range(max([0] + [len(items) for _, items in categories])):
+            candidates.extend((kind, items[index]) for kind, items in categories if index < len(items))
+        unique = []
+        seen = set()
+        for kind, data in candidates:
+            key = (str(data.get('person', '')).casefold(), data['description'].strip().casefold())
+            if key not in seen:
+                seen.add(key)
+                unique.append((kind, data))
+        # Multi-output extraction must not reproduce more items at every level.
+        # The cap is a storage budget, not a prompt about abstraction levels.
+        budget = len(sources) - 1
+        selected = unique[:budget]
+        omitted = len(candidates) - len(selected)
+        nodes, edges = [], []
+        self._init_counter(layer)
+        for kind, data in selected:
+            self.counters[layer] += 1
+            nid = f'layer{layer}_abs_{self.counters[layer]}'
+            node = {k: data[k] for k in ('person', 'participants', 'time_span', 'significance',
+                                        'cluster_type', 'pattern_type', 'category', 'rule_type')
+                    if data.get(k) is not None}
+            node.update(id=nid, type=kind, content=data['description'], layer=layer, active=True)
+            nodes.append(node)
+            edges.extend({'id': f"{nid}_contains_{child['id']}", 'source': nid,
+                          'target': child['id'], 'type': 'CONTAINS', 'layer': layer, 'active': True}
+                         for child in sources)
+        return nodes, edges, omitted
+
     def process(
         self,
         namespace: str,
@@ -95,105 +135,61 @@ class HigherLayerProcessor:
         stats = {
             'created_nodes': [],
             'created_edges': [],
-            'abstractions_by_layer': {}
+            'abstractions_by_layer': {},
+            'outputs_by_type': {},
+            'output_nodes_omitted': 0,
+            'candidate_groups_by_layer': {}
         }
 
         # 先把本批次pending的节点/边写入cache（生成embedding），使它们参与统计与聚类
         if pending_nodes:
-            self.cache.batch_add_nodes(pending_nodes)
+            changed = [n for n in pending_nodes if n['id'] not in self.cache.cache['nodes']
+                       or PendingAbstractionPool.revision(n) != PendingAbstractionPool.revision(self.cache.cache['nodes'][n['id']])]
+            self.cache.batch_add_nodes(changed)
         if pending_edges:
-            self.cache.batch_add_edges(pending_edges)
+            self.cache.batch_add_edges([e for e in pending_edges if e['id'] not in self.cache.cache['edges']])
 
         layer = 3
-        while True:
-            nodes_n = self._nodes_at_layer(layer)
-            total = len(nodes_n)
-            last = self.last_analyzed_count.get(layer, 0)
-            new_count = total - last
-
-            if new_count < self.abstraction_threshold:
-                if last > 0 or total > 0:
-                    print(f"  📊 Layer{layer}: 共{total}个，新增{new_count}个 "
-                          f"(阈值{self.abstraction_threshold})，停止向上抽象")
-                break
-
-            print(f"\n{'='*60}")
-            print(f"🧠 Layer{layer} 新增 {new_count} 个节点 (>= 阈值{self.abstraction_threshold})，"
-                  f"触发 Layer{layer + 1} 抽象")
-            print(f"{'='*60}")
-
-            # 只处理新增节点（增量聚类）
-            new_nodes = nodes_n[last:]
-
-            clusters = self.clusterer.cluster_layer2_nodes(new_nodes)
-            if not clusters:
-                print(f"  ℹ️  Layer{layer} 新增节点未形成聚类，跳过")
-                self.last_analyzed_count[layer] = total
+        # Check every existing level, even if a lower level is below threshold.
+        while layer <= max([3] + [int(n.get('layer', 0)) for n in self.cache.cache['nodes'].values()]):
+            nodes = self._nodes_at_layer(layer)
+            pool = PendingAbstractionPool(self.cache, f'recursive_layer{layer}', {
+                'threshold': self.abstraction_threshold,
+                'similarity': self.clusterer.similarity_threshold,
+                'min_cluster_size': self.min_cluster_size})
+            if not pool.ready(nodes, self.abstraction_threshold):
                 layer += 1
                 continue
-
-            self._init_counter(layer + 1)
-
-            extracted_count = 0
-            for cluster_nodes in clusters:
-                extraction = self.extractor.abstract_cluster(
-                    cluster_nodes, source_layer=layer, target_layer=layer + 1
-                )
-                abstraction = extraction.get('abstraction')
-                if not abstraction:
-                    print(f"  ⚠️  Layer{layer + 1}抽象提取失败（cluster {extracted_count + 1}/{len(clusters)}），跳过")
+            candidates = pool.pending(nodes)
+            print(f"🧠 Layer{layer}→{layer+1}：待抽象{len(candidates)}个（阈值{self.abstraction_threshold}）")
+            clusters = self.clusterer.cluster_layer2_nodes(candidates)
+            stats['candidate_groups_by_layer'][layer] = len(clusters)
+            if not clusters:
+                pool.record_no_clusters(candidates)
+                layer += 1
+                continue
+            for cluster in clusters:
+                # The current prompt displays at most30 items. Never consume or
+                # attach evidence edges to members the extractor did not see.
+                shown = cluster[:30]
+                if len(shown) < max(2, self.min_cluster_size):
                     continue
-
-                extracted_count += 1
-
-                self.counters[layer + 1] += 1
-                abs_id = f"layer{layer + 1}_abs_{self.counters[layer + 1]}"
-
-                abs_node = {
-                    "id": abs_id,
-                    "type": "abstraction",
-                    "content": abstraction.get('summary', ''),
-                    "themes": abstraction.get('themes', []),
-                    "significance": abstraction.get('significance'),
-                    "layer": layer + 1,
-                    "active": True
-                }
-                stats['created_nodes'].append(abs_node)
-
-                for child in cluster_nodes:
-                    child_id = child.get('id')
-                    if child_id:
-                        stats['created_edges'].append({
-                            "id": f"{abs_id}_contains_{child_id}",
-                            "source": abs_id,
-                            "target": child_id,
-                            "type": "CONTAINS",
-                            "layer": layer + 1,
-                            "active": True
-                        })
-
-            created_this_round = len(stats['created_nodes'])
-            print(f"  ✅ 创建 {extracted_count} 个 Layer{layer + 1} 抽象节点"
-                  f"（累计 {created_this_round} 个）")
-
-            # 新节点/边立即写入cache（有embedding），供下一层聚类使用
-            newly = [
-                n for n in stats['created_nodes']
-                if n.get('id') not in self.cache.cache['nodes']
-            ]
-            new_edges = [
-                e for e in stats['created_edges']
-                if e.get('id') not in self.cache.cache['edges']
-            ]
-            if newly:
-                self.cache.batch_add_nodes(newly)
-            if new_edges:
-                self.cache.batch_add_edges(new_edges)
-
-            stats['abstractions_by_layer'][layer + 1] = \
-                stats['abstractions_by_layer'].get(layer + 1, 0) + len(newly)
-
-            self.last_analyzed_count[layer] = total
+                extraction = Layer3Processor._clean_extraction(
+                    self.extractor.abstract_cluster(shown, source_layer=layer, target_layer=layer+1))
+                if extraction is None:
+                    continue
+                nodes_created, edges, omitted = self._create_nodes(extraction, shown, layer+1)
+                pool.commit(shown, nodes_created, edges)
+                stats['created_nodes'].extend(nodes_created)
+                stats['created_edges'].extend(edges)
+                stats['abstractions_by_layer'][layer+1] = stats['abstractions_by_layer'].get(layer+1, 0) + len(nodes_created)
+                stats['output_nodes_omitted'] += omitted
+                for node in nodes_created:
+                    stats['outputs_by_type'][node['type']] = stats['outputs_by_type'].get(node['type'], 0) + 1
+                if omitted:
+                    print(f'  ℹ️ Layer{layer+1}移除重复或超过输入收缩预算的输出{omitted}项；保留{len(nodes_created)}项')
             layer += 1
-
+        stats['pending_by_layer'] = {
+            str(layer): len(PendingAbstractionPool(self.cache, f'recursive_layer{layer}', {}).pending(self._nodes_at_layer(layer)))
+            for layer in range(3, max([3] + [int(n.get('layer', 0)) for n in self.cache.cache['nodes'].values()]) + 1)}
         return stats

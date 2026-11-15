@@ -19,6 +19,7 @@
 import sys
 import os
 import json
+import re
 import time
 import tiktoken
 import argparse
@@ -31,6 +32,7 @@ sys.path.insert(0, project_root)
 from config import Config
 from core.main import HAmem
 from core.infrastructure.token_tracker import TokenTracker
+from core.infrastructure import UsageLedger
 
 
 def load_locomo_dataset(file_path: str) -> List[Dict[str, Any]]:
@@ -53,8 +55,8 @@ def convert_conversation_to_hamem_format(conversation_data: Dict[str, Any]) -> D
     messages = []
     
     # 遍历所有session
-    session_keys = [k for k in conversation.keys() if k.startswith("session_") and not k.endswith("_date_time") and not k.endswith("_summary")]
-    session_keys.sort()
+    session_keys = sorted((k for k in conversation if re.fullmatch(r'session_\d+', k)),
+                          key=lambda key: int(key.split('_')[1]))
     
     for session_key in session_keys:
         session = conversation.get(session_key, [])
@@ -150,7 +152,7 @@ def create_token_tracking_llm_client(config: Config, token_tracker: TokenTracker
                 self._current_call_type = call_type
             
             # 调用父类方法，但强制返回usage
-            result = super().call_llm(prompt, model, provider, return_usage=True)
+            result = super().call_llm(prompt, model, provider, return_usage=True, call_type=call_type)
             
             if isinstance(result, tuple):
                 content, usage = result
@@ -236,7 +238,24 @@ def test_memory_building(conversation_idx: int, dataset_path: str = None, model:
     
     # 初始化Config
     config = Config()
-    
+    if os.getenv('LOCOMO_BUILD_DEEPSEEK_OFFICIAL', 'false').lower() == 'true':
+        # 子进程安全的DS官方构建配置（monkey-patch不跨进程，必须env驱动）
+        official_key = os.environ.get('DEEPSEEK_API_KEY', '')
+        assert official_key, 'DEEPSEEK_API_KEY required for official DeepSeek build'
+        from InputConfig import LlmConfig, ProviderConfig
+        config.llm_api_key = official_key
+        config.llm_base_url = os.environ.get('DEEPSEEK_BASE_URL') or 'https://api.deepseek.com'
+        config.llm_provider = 'deepseek'
+        config.llm_model = model or 'deepseek-flash'
+        config.llm_config = LlmConfig(provider='deepseek', config=ProviderConfig(
+            api_key=official_key, base_url=config.llm_base_url, model=config.llm_model))
+        print(f"  - 使用DeepSeek官方端点: {config.llm_base_url}")
+    config.usage_ledger = UsageLedger()
+    config.strict_api_errors = os.getenv('STRICT_API_ERRORS', 'false').lower() == 'true'
+    if config.strict_api_errors:
+        config.content_filter_retries = 3
+        config.content_filter_fallback = True
+
     # 如果指定了模型，设置模型
     if model:
         config.set_llm_model(model)
@@ -254,7 +273,10 @@ def test_memory_building(conversation_idx: int, dataset_path: str = None, model:
     start_time = time.time()
     
     # 构建记忆（传入token_tracker）
-    namespace = f"locomo_conv_{conversation_idx}"
+    namespace_prefix = os.getenv('LOCOMO_NAMESPACE_PREFIX', 'locomo_conv')
+    namespace = f"{namespace_prefix}_{conversation_idx}"
+    build_succeeded = False
+    build_error = None
     try:
         from core.memory import MemoryBuilder, ConversationData
         memory_builder = MemoryBuilder(config)
@@ -349,19 +371,56 @@ def test_memory_building(conversation_idx: int, dataset_path: str = None, model:
         else:
             print(f"  ⚠️  未获取到token统计信息")
         
+        build_succeeded = True
         return {
             "original_tokens": original_tokens,
             "total_time": total_time,
             "time_stats": time_stats,
             "token_stats": token_stats,
+            "usage_stats": config.usage_ledger.snapshot(),
+            "request_stats": {
+                "llm": memory_builder.llm_client.request_stats.snapshot(),
+                "embedding": memory_builder.embedding_manager.request_stats.snapshot(),
+            },
+            "integration_decisions": memory_builder.integration_decisions,
+            "event_merge_decisions": memory_builder.event_merge_decisions,
+            "recursive_abstraction_decisions": memory_builder.recursive_abstraction_decisions,
+            "namespace": namespace,
+            "abstraction_source": config.abstraction_source,
+            "memory_integration_enabled": config.memory_integration_enabled,
+            "event_update_merge_enabled": config.event_update_merge_enabled,
             "result": result
         }
         
     except Exception as e:
+        build_error = str(e)
         print(f"❌ 记忆构建失败: {e}")
         import traceback
         traceback.print_exc()
         return None
+    finally:
+        accounting_file = os.getenv('LOCOMO_BUILD_ACCOUNTING_FILE')
+        if accounting_file:
+            import resource
+            from experiment.run_longmemeval import atomic_json
+            usage = config.usage_ledger.snapshot() if config.usage_ledger else {}
+            cpu = resource.getrusage(resource.RUSAGE_SELF)
+            builder = locals().get('memory_builder')
+            atomic_json(accounting_file, {
+                'status': 'complete' if build_succeeded else 'failed', 'error': build_error,
+                'namespace': namespace, 'model': config.llm_model,
+                'abstraction_threshold': config.abstraction_threshold,
+                'layer2_to3_threshold': getattr(getattr(builder, 'layer3_processor', None), 'layer2_threshold', None),
+                'higher_layer_threshold': getattr(getattr(builder, 'higher_layer_processor', None), 'abstraction_threshold', None),
+                'wall_seconds': time.time() - start_time,
+                'cpu_user_seconds': cpu.ru_utime, 'cpu_system_seconds': cpu.ru_stime,
+                'peak_rss_kib': cpu.ru_maxrss, 'usage_stats': usage,
+                'token_stats': token_tracker.get_stats(),
+                'request_stats': {'llm': builder.llm_client.request_stats.snapshot() if builder else {},
+                    'embedding': builder.embedding_manager.request_stats.snapshot() if builder else {}},
+                'model_response_metadata': builder.llm_client.response_metadata_snapshot() if builder else {},
+                'time_stats': getattr(locals().get('result'), 'time_stats', None),
+                'scope': 'All provider usage returned during this build attempt, including retries. Failed calls without provider usage have unknown token cost. CPU/RSS cover this process lifetime; wall covers memory build.'})
 
 
 def main():

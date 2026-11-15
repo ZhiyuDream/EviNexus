@@ -6,6 +6,7 @@ Neo4j 混合召回模块
 """
 
 from typing import List, Dict, Any, Optional
+import os
 import numpy as np
 from ..infrastructure.neo4j_hybrid_search import Neo4jHybridSearch
 from ..infrastructure.cache import UnifiedCache
@@ -47,7 +48,8 @@ class Neo4jHybridRecall:
                     max_layer = layer
         except Exception:
             pass
-        return max_layer
+        qa_max_layer = int(os.getenv('QA_MAX_LAYER', '0'))
+        return min(max_layer, qa_max_layer) if qa_max_layer > 0 else max_layer
 
     def recall_with_expansion(
         self,
@@ -113,7 +115,7 @@ class Neo4jHybridRecall:
         results = {}
         
         # Layer0 (Fragment): 使用向量相似度搜索，不进行图扩展
-        if layer0_top_k > 0:
+        if layer0_top_k > 0 and os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() != 'true':
             try:
                 query_embedding = self.hybrid_search._get_query_embedding(query)
                 fragment_candidates = self.cache.filter_and_search(
@@ -207,7 +209,7 @@ class Neo4jHybridRecall:
         Returns:
             List[Dict]: Fragment节点列表
         """
-        if not node_ids:
+        if not node_ids or os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() == 'true':
             return []
         
         # 从Neo4j查询：找到所有连接到这些节点的Fragment

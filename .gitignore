@@ -129,3 +129,7 @@ logs/
 *.log
 nohup.out
 data/
+
+# Experiment outputs (not for VCS)
+experiment/results/
+benchmark_results/

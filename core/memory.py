@@ -78,6 +78,10 @@ class MemoryBuilder:
         self.config = config
         self.llm_client = LLMClient(config)
         self.embedding_manager = EmbeddingManager(config)
+        self.content_filter_warnings = []
+        self.integration_decisions = []
+        self.event_merge_decisions = []
+        self.recursive_abstraction_decisions = []
         
         # Initialize processors（纯Neo4j架构，不再使用文件存储）
         self.buffer_manager = BufferManager(max_length=config.fragment_max_length)
@@ -105,7 +109,7 @@ class MemoryBuilder:
             cache=None,  # 将在build_memory中设置
             neo4j_client=None,  # 将在build_memory中设置
             namespace="default",  # 将在build_memory中设置
-            layer2_threshold=60
+            layer2_threshold=getattr(self.config, 'abstraction_threshold', 60)
         )
         # 递归高层抽象处理器，将在build_memory中设置
         self.higher_layer_processor = None
@@ -139,6 +143,55 @@ class MemoryBuilder:
             except Exception as e:
                 print(f"⚠️  从Neo4j统计节点失败: {e}")
         return 0
+
+    def _check_api_failures(self):
+        if self.config.strict_api_errors:
+            failures = sum(1 for client in (self.llm_client, self.embedding_manager)
+                           for detail in client.request_stats.failure_details()
+                           if not (self.config.content_filter_fallback and
+                                   client is self.llm_client and
+                                   detail['code'] == 'content_filter'))
+            if failures:
+                raise RuntimeError(f"Memory build has {failures} exhausted API calls")
+
+    def _iter_fragments(self, turns):
+        """Keep session dates separate, but review the completed session in full."""
+        for turn in turns:
+            timestamp = turn.get('metadata', {}).get('session_time') or turn.get('timestamp')
+            buffer = self.buffer_manager
+            if (self.config.llm_split_on_session_change and buffer.turns and timestamp and
+                    timestamp != buffer.current_timestamp):
+                print("🔍 会话时间变化：LLM检查上一会话完整缓存")
+                failures_before = len(self.llm_client.request_stats.failure_details())
+                split_point = self.fragment_processor.should_split(
+                    buffer.get_turns_for_llm(), allow_single_turn=True)
+                self._check_api_failures()
+                if split_point is not None:
+                    prefix = buffer.extract_fragment(split_point)
+                    if prefix:
+                        buffer.keep_remaining(split_point)
+                        yield prefix
+                remaining = buffer.flush()
+                if remaining:
+                    if any(detail['code'] == 'content_filter' for detail in
+                           self.llm_client.request_stats.failure_details()[failures_before:]):
+                        remaining['splitting_content_filter'] = True
+                    yield remaining
+            fragment, needs_llm = buffer.add_turn(turn, timestamp=timestamp)
+            if fragment:
+                yield fragment
+            if needs_llm:
+                failures_before = len(self.llm_client.request_stats.failure_details())
+                split_point = self.fragment_processor.should_split(buffer.get_turns_for_llm())
+                self._check_api_failures()
+                if split_point is not None:
+                    fragment = buffer.extract_fragment(split_point)
+                    if fragment:
+                        buffer.keep_remaining(split_point)
+                        yield fragment
+        remaining = self.buffer_manager.flush()
+        if remaining:
+            yield remaining
     
     def build_memory(self, conversation: ConversationData, namespace: str = "default", token_tracker=None, llm_provider: str = "openai") -> MemoryBuildResult:
         """
@@ -198,14 +251,19 @@ class MemoryBuilder:
         self.layer2_processor.cache = cache
         
         # 重新初始化Layer3Processor以使用Neo4j（必须在neo4j_client创建之后）
-        self.layer3_processor = Layer3Processor(
+        layer3_class = Layer3Processor
+        if self.config.abstraction_source == 'fragment':
+            from core.layer3.fragment_processor import FragmentAbstractionProcessor
+            layer3_class = FragmentAbstractionProcessor
+        self.layer3_processor = layer3_class(
             llm_client=self.llm_client,
             cache=cache,
             neo4j_client=neo4j_client,
             namespace=namespace,
-            layer2_threshold=60,
+            layer2_threshold=getattr(self.config, 'abstraction_threshold', 60),
             token_tracker=token_tracker
         )
+        self.layer2_processor.integration_enabled = self.config.memory_integration_enabled
 
         # 递归高层抽象处理器：Layer3+ 攒够阈值后继续向上聚类抽象（Layer4、5...）
         self.higher_layer_processor = HigherLayerProcessor(
@@ -236,6 +294,7 @@ class MemoryBuilder:
             default_provider=llm_provider,
             token_tracker=token_tracker
         )
+        self.layer1_processor.extractor.integration_enabled = self.config.memory_integration_enabled
         self.layer1_processor.conflict_resolver = Layer1ConflictResolver(
             self.llm_client,
             token_tracker=token_tracker,
@@ -249,6 +308,8 @@ class MemoryBuilder:
             default_provider=llm_provider,
             token_tracker=token_tracker
         )
+        self.layer2_processor.event_update_merge_enabled = self.config.event_update_merge_enabled
+        self.layer2_processor.extractor.event_update_merge_enabled = self.config.event_update_merge_enabled
         
         # 更新Layer3Processor的extractor以使用正确的provider
         from core.layer3.extractor import Layer3Extractor
@@ -290,6 +351,10 @@ class MemoryBuilder:
             nonlocal total_fragments, save_interval
             
             total_fragments += 1
+            # Buffer timestamp splits and LLM splits have separate counters.
+            # Use one counter so mixed splitting never overwrites a fragment.
+            fragment['id'] = f"fragment_{total_fragments}"
+            filter_count_before = len(self.llm_client.request_stats.failure_details())
             fragment_start_time = time.time()
             
             print(f"\n{'#'*60}")
@@ -313,6 +378,11 @@ class MemoryBuilder:
                 "active": True
             }
             fragment_nodes.append(fragment_node)
+            if fragment.get('splitting_content_filter'):
+                fragment_node['splitting_status'] = 'content_filter_unresolved'
+                self.content_filter_warnings.append({
+                    'fragment_id': fragment['id'], 'session_time': conversation_time,
+                    'stage': 'fragment_splitting', 'raw_text_preserved': True})
             
             # 并行召回Layer1和Layer2的已有节点（优化：不依赖其他结果，可以并行）
             fragment_text = fragment.get('content', '')
@@ -347,9 +417,12 @@ class MemoryBuilder:
                     """召回Layer2已有节点"""
                     try:
                         fragment_embedding, _, _ = self.cache.get_or_generate_embedding(fragment_text)
+                        filters = {'layer': 2}
+                        if self.config.event_update_merge_enabled:
+                            filters['type'] = 'event'
                         existing_candidates = self.cache.filter_and_search(
                             fragment_embedding,
-                            filters={'layer': 2},
+                            filters=filters,
                             top_k=10
                         )
                         nodes = []
@@ -371,8 +444,13 @@ class MemoryBuilder:
                     existing_entities = future_layer1.result()
                     existing_layer2_nodes = future_layer2.result()
                 
+                if not self.config.memory_integration_enabled:
+                    existing_entities = []
+                    existing_layer2_nodes = []
+                    print("🧪 No-integration ablation: hide all previous nodes from extraction")
                 print(f"✅ Layer1: 召回了 {len(existing_entities)} 个已有实体")
                 print(f"✅ Layer2: 召回了 {len(existing_layer2_nodes)} 个已有节点")
+                self._check_api_failures()
             
             # Layer1处理（返回节点和边，传入已召回的实体）
             t_layer1 = time.time()
@@ -382,8 +460,11 @@ class MemoryBuilder:
                 existing_entities=existing_entities  # 传入已召回的实体
             )
             layer1_time = time.time() - t_layer1
+            self._check_api_failures()
             time_stats['layer1_processing'].append(layer1_time)
             
+            self.integration_decisions.extend(layer1_stats.get('integration_decisions', []))
+
             # 收集Layer1节点和边
             layer1_nodes = layer1_stats.get('created_nodes', [])
             layer1_edges = layer1_stats.get('created_edges', [])
@@ -424,10 +505,13 @@ class MemoryBuilder:
                 existing_layer2_nodes=existing_layer2_nodes  # 传入已召回的Layer2节点
             )
             layer2_time = time.time() - t_layer2
+            self._check_api_failures()
             time_stats['layer2_processing'].append(layer2_time)
             
             # 收集Layer2节点和边
             layer2_nodes = layer2_stats.get('created_nodes', [])
+            layer2_updated_nodes = layer2_stats.get('updated_nodes', [])
+            self.event_merge_decisions.extend(layer2_stats.get('event_merge_decisions', []))
             fragment_edges_layer2 = layer2_stats.get('fragment_edges', [])  # Fragment到Layer2节点的连接边
             structural_edges = layer2_stats.get('structural_edges', [])  # Layer2节点到Entity的结构性边
             
@@ -474,10 +558,24 @@ class MemoryBuilder:
                 pending_nodes=layer3_nodes or None,
                 pending_edges=layer3_edges or None
             )
+            self.recursive_abstraction_decisions.append({
+                'fragment_id':fragment['id'],
+                **{key:higher_stats.get(key,{}) for key in (
+                    'abstractions_by_layer','outputs_by_type','candidate_groups_by_layer','pending_by_layer')},
+                'output_nodes_omitted':higher_stats.get('output_nodes_omitted',0)})
             if higher_stats.get('created_nodes'):
                 fragment_nodes.extend(higher_stats['created_nodes'])
                 fragment_edges.extend(higher_stats['created_edges'])
             layer3_time = time.time() - t_layer3
+            self._check_api_failures()
+            filtered = [detail for detail in self.llm_client.request_stats.failure_details()[filter_count_before:]
+                        if detail['code'] == 'content_filter']
+            if filtered:
+                fragment_node['extraction_status'] = 'content_filter_partial'
+                self.content_filter_warnings.append({
+                    'fragment_id': fragment['id'], 'session_time': conversation_time,
+                    'failed_calls': len(filtered), 'raw_text_preserved': True})
+                print(f"⚠️ 抽取受限：{fragment['id']} 原文和时间保留，继续构建")
             if layer3_time > 0.001:  # 只记录有实际处理的时间
                 time_stats['layer3_processing'].append(layer3_time)
             
@@ -585,6 +683,14 @@ class MemoryBuilder:
                                 embedding = cache.embeddings[embedding_idx]
                                 vector_search.set_node_embedding(node_id, embedding)
                                 embeddings_set += 1
+
+                    for node in layer2_updated_nodes:
+                        layer2_storage.save_timeline_node(node, namespace, 'event')
+                        embedding_idx = node.get('embedding_idx', -1)
+                        if embedding_idx >= 0:
+                            vector_search.set_node_embedding(node['id'], cache.embeddings[embedding_idx])
+                            embeddings_set += 1
+                        print(f"  🔄 更新已有事件 {node['id']}")
                     
                     # 写入Layer3节点（聚类、模式等）
                     for node in nodes_by_layer[3]:
@@ -611,16 +717,7 @@ class MemoryBuilder:
                     # 写入Layer>=4节点（递归高层抽象节点）
                     for layer_num in sorted(k for k in nodes_by_layer.keys() if k >= 4):
                         for node in nodes_by_layer[layer_num]:
-                            properties = {
-                                key: node[key]
-                                for key in ['content', 'themes', 'significance', 'layer', 'active', 'type']
-                                if node.get(key) is not None
-                            }
-                            layer3_storage.create_node(
-                                node_id=node.get('id'),
-                                labels=["Abstraction", f"Layer{layer_num}"],
-                                properties=properties
-                            )
+                            layer3_storage.save_abstraction(node, namespace)
                             nodes_written += 1
                             # 设置embedding
                             node_id = node.get('id')
@@ -764,52 +861,10 @@ class MemoryBuilder:
             
             return layer1_stats, layer2_stats, layer3_stats
         
-        # 处理turns，分片后立即处理
-        for turn in turns:
-            # 从turn中提取timestamp（优先使用metadata中的session_time，否则使用timestamp字段）
-            timestamp = turn.get('timestamp')
-            metadata = turn.get('metadata', {})
-            if metadata.get('session_time'):
-                timestamp = metadata.get('session_time')
-            
-            # Add turn to buffer（传递timestamp，如果时间戳变化会自动分片）
-            fragment, needs_llm = self.buffer_manager.add_turn(turn, timestamp=timestamp)
-            
-            if fragment:
-                # 时间戳变化导致的分片，立即处理fragment
-                process_fragment_immediately(fragment)
-            
-            # If needs LLM, process split（长度超限，需要LLM判断）
-            if needs_llm:
-                split_point = self.fragment_processor.should_split(self.buffer_manager.turns)
-                if split_point is not None and split_point > 0:
-                    # Create fragment from turns up to split point
-                    fragment_turns = self.buffer_manager.turns[:split_point]
-                    fragment = {
-                        "id": f"fragment_{total_fragments + 1}",
-                        "type": "fragment",
-                        "content": "\n".join([f"{t.get('role', 'user')}: {t.get('content', '')}" for t in fragment_turns]),
-                        "time": fragment_turns[0].get('timestamp', time.time()) if fragment_turns else time.time(),
-                        "layer": 0,
-                        "active": True
-                    }
-                    # 立即处理fragment
-                    process_fragment_immediately(fragment)
-                    # Remove processed turns
-                    self.buffer_manager.turns = self.buffer_manager.turns[split_point:]
-        
-        # 处理剩余的turns
-        if self.buffer_manager.turns:
-            fragment = {
-                "id": f"fragment_{total_fragments + 1}",
-                "type": "fragment",
-                "content": "\n".join([f"{t.get('role', 'user')}: {t.get('content', '')}" for t in self.buffer_manager.turns]),
-                "time": self.buffer_manager.turns[0].get('timestamp', time.time()) if self.buffer_manager.turns else time.time(),
-                "layer": 0,
-                "active": True
-            }
+        # Boundary and length splitting share one iterator; process each result.
+        for fragment in self._iter_fragments(turns):
             process_fragment_immediately(fragment)
-        
+
         # 注意：每个fragment处理完后已经立即写入Neo4j了
         # 这里只需要统计最终结果
         print(f"\n{'='*60}")
@@ -859,6 +914,8 @@ class MemoryBuilder:
             print(f"\n💾 Cache已保存到磁盘（{len(cache.cache['nodes'])} 个节点, {len(cache.cache['edges'])} 个边），供QA系统使用")
         except Exception as e:
             print(f"\n⚠️  保存cache失败: {e}")
+            if self.config.strict_api_errors:
+                raise
             import traceback
             traceback.print_exc()
         

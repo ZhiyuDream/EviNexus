@@ -40,7 +40,7 @@ class EventClusterer:
             print(f"  ℹ️  节点数量({n})不足，跳过聚类")
             return []
         
-        print(f"  🔍 开始聚类 {n} 个Layer2节点...")
+        print(f"  🔍 开始聚类 {n} 个节点...")
         
         # 统计节点类型
         node_types = {}
@@ -56,7 +56,7 @@ class EventClusterer:
         
         for i, node in enumerate(nodes):
             emb_idx = node.get('embedding_idx')
-            if emb_idx is not None and emb_idx < len(self.cache.embeddings):
+            if isinstance(emb_idx, (int, np.integer)) and 0 <= emb_idx < len(self.cache.embeddings):
                 embeddings.append(self.cache.embeddings[emb_idx])
                 valid_indices.append(i)
             else:
@@ -96,12 +96,18 @@ class EventClusterer:
         clusters = []
         
         def dfs(node, current_cluster):
-            """深度优先搜索"""
+            """Iterative DFS preserves traversal order without a recursion limit."""
             visited[node] = True
             current_cluster.append(node)
-            for neighbor in graph[node]:
-                if not visited[neighbor]:
-                    dfs(neighbor, current_cluster)
+            stack = [iter(graph[node])]
+            while stack:
+                neighbor = next(stack[-1], None)
+                if neighbor is None:
+                    stack.pop()
+                elif not visited[neighbor]:
+                    visited[neighbor] = True
+                    current_cluster.append(neighbor)
+                    stack.append(iter(graph[neighbor]))
         
         for i in range(len(valid_indices)):
             if not visited[i]:

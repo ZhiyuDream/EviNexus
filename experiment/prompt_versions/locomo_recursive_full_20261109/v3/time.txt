@@ -1,0 +1,7 @@
+
+
+EVENT DATE VERSUS SESSION DATE:
+- The table below repeats date metadata from visible EVENT nodes only. event_date is the build-time resolved date of that event; session_date is when the person spoke; relative_expression is the original wording. These are different fields.
+- Match the requested event and participant first. Use its explicit event_date when consistent with the source/session. Do not apply relative_expression again to an already resolved event_date.
+- If a relative expression needs resolution, use that same event's session_date once and verify the calendar arithmetic. Do not subtract a day twice. If the date fields genuinely conflict, seek the underlying evidence while query budget remains; never silently combine different events or sessions.
+VISIBLE EVENT DATE METADATA:

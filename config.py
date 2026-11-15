@@ -35,6 +35,13 @@ class Config:
     # 性能配置
     max_retries: int = int(os.getenv('MAX_RETRIES', '3'))
     base_delay: float = float(os.getenv('BASE_DELAY', '1.0'))
+    api_timeout: Optional[float] = float(os.environ['API_TIMEOUT']) if os.getenv('API_TIMEOUT') else None
+    strict_api_errors: bool = False
+    llm_split_on_session_change: bool = os.getenv('LLM_SPLIT_ON_SESSION_CHANGE', 'false').lower() == 'true'
+    content_filter_retries: int = 0
+    content_filter_fallback: bool = False
+    reasoning_effort: Optional[str] = os.getenv('REASONING_EFFORT')
+    reasoning_max_tokens: int = int(os.getenv('REASONING_MAX_TOKENS', '8192'))
     max_workers: int = int(os.getenv('MAX_WORKERS', '5'))
     embedding_batch_size: int = int(os.getenv('EMBEDDING_BATCH_SIZE', '100'))
     
@@ -61,9 +68,18 @@ class Config:
     search_top_k: int = int(os.getenv('SEARCH_TOP_K', '10'))
     similarity_threshold: float = float(os.getenv('SIMILARITY_THRESHOLD', '0.7'))
 
+    # 实验开关与统一调用计量
+    usage_ledger: Optional[object] = None
+    memory_integration_enabled: Optional[bool] = None
+    event_update_merge_enabled: Optional[bool] = None
+    abstraction_source: Optional[str] = None
+    qa_disable_support_edges: Optional[bool] = None
+    qa_max_layer: Optional[int] = None
+    qa_disable_fragments: Optional[bool] = None
+    qa_disable_expansion: Optional[bool] = None
+
     # 递归向上抽象配置（layer N 攒够阈值后聚类抽象出 layer N+1，N>=3）
-    # 阈值天然限制层数：每轮抽象节点数至少按 min_cluster_size 倍缩水，
-    # 越高层越难攒够阈值，无需额外层数上限
+    # 每簇允许多类输出，但总数少于输入，逐层收缩直至不足触发阈值；无硬性层数上限
     abstraction_threshold: int = int(os.getenv('ABSTRACTION_THRESHOLD', '60'))
     abstraction_min_cluster_size: int = int(os.getenv('ABSTRACTION_MIN_CLUSTER_SIZE', '7'))
     
@@ -73,6 +89,21 @@ class Config:
     
     def __post_init__(self):
         """从环境变量创建配置对象"""
+        if self.memory_integration_enabled is None:
+            self.memory_integration_enabled = os.getenv('MEMORY_INTEGRATION_ENABLED', 'true').lower() == 'true'
+        if self.event_update_merge_enabled is None:
+            self.event_update_merge_enabled = os.getenv('EVENT_UPDATE_MERGE_ENABLED', 'false').lower() == 'true'
+        if self.abstraction_source is None:
+            self.abstraction_source = os.getenv('ABSTRACTION_SOURCE', 'event')
+        if self.qa_disable_support_edges is None:
+            self.qa_disable_support_edges = os.getenv('QA_DISABLE_ABSTRACTION_SUPPORT_EDGES', 'false').lower() == 'true'
+        if self.qa_max_layer is None:
+            self.qa_max_layer = int(os.getenv('QA_MAX_LAYER', '0'))
+        if self.qa_disable_fragments is None:
+            self.qa_disable_fragments = os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() == 'true'
+        if self.qa_disable_expansion is None:
+            self.qa_disable_expansion = os.getenv('QA_DISABLE_EXPANSION', 'false').lower() == 'true'
+
         from InputConfig import LlmConfig, EmbeddingConfig, ProviderConfig
         
         # 创建LLM配置
@@ -98,7 +129,7 @@ class Config:
             )
         
         # 创建Embedding配置
-        if self.embedding_config is None and self.embedding_api_key:
+        if self.embedding_config is None and (self.embedding_api_key or self.embedding_provider == 'local'):
             default_base_urls = {
                 'openai': 'https://api.openai.com/v1',
                 'deepseek': 'https://api.deepseek.com',

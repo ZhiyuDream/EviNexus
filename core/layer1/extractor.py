@@ -48,9 +48,10 @@ class Layer1Extractor:
             # 如果启用了token追踪，获取usage信息
             if self.token_tracker:
                 response, usage = self.llm_client.call_llm(
-                    prompt, 
+                    prompt,
                     provider=provider,
-                    return_usage=True
+                    return_usage=True,
+                    call_type="layer1_extraction"
                 )
                 # 记录token使用情况
                 self.token_tracker.record_llm_call("layer1_extraction", usage, provider=provider, context=fragment.get('id'))
@@ -59,6 +60,14 @@ class Layer1Extractor:
             
             # 解析响应
             result = self._parse_llm_response(response)
+            if not getattr(self, 'integration_enabled', True):
+                for entity in result.get('entities', []):
+                    entity['action'] = 'create_new'
+                    entity.pop('existing_entity_id', None)
+                    entity['link_to_existing'] = []
+                for relation in result.get('relationships', []):
+                    relation['action'] = 'create_new'
+                    relation.pop('existing_relation_id', None)
             
             # 添加元数据
             result['fragment_id'] = fragment.get('id', 'unknown')
@@ -99,7 +108,19 @@ class Layer1Extractor:
         valid_entities = []
         for entity in entities:
             if entity.get('name'):
-                valid_entities.append(entity)
+                links = entity.get('link_to_existing') or []
+                links = links if isinstance(links, list) else [links]
+                normalized_links = []
+                for link in links:
+                    endpoints = link.get('existing_entity_id') if isinstance(link, dict) else link
+                    endpoints = endpoints if isinstance(endpoints, list) else [endpoints]
+                    for endpoint in endpoints:
+                        if isinstance(endpoint, str) and endpoint.strip():
+                            normalized_links.append(dict(link, existing_entity_id=endpoint.strip())
+                                                    if isinstance(link, dict) else endpoint.strip())
+                        else:
+                            print(f"  ⚠️  LLM提取了无效实体关联端点: {endpoint!r}")
+                valid_entities.append(dict(entity, link_to_existing=normalized_links))
             else:
                 print(f"  ⚠️  LLM提取了无效实体（无name）: {entity}")
         
@@ -107,7 +128,18 @@ class Layer1Extractor:
         valid_relationships = []
         for relation in relationships:
             if relation.get('source') and relation.get('target'):
-                valid_relationships.append(relation)
+                # Some responses group endpoints in arrays. Represent each
+                # binary relation separately, retaining every named endpoint.
+                sources = relation['source']
+                targets = relation['target']
+                sources = sources if isinstance(sources, list) else [sources]
+                targets = targets if isinstance(targets, list) else [targets]
+                for source in sources:
+                    for target in targets:
+                        if isinstance(source, str) and source.strip() and isinstance(target, str) and target.strip():
+                            valid_relationships.append(dict(relation, source=source.strip(), target=target.strip()))
+                        else:
+                            print(f"  ⚠️  LLM提取了无效关系端点: {source!r} -> {target!r}")
             else:
                 print(f"  ⚠️  LLM提取了无效关系（缺少source/target）: {relation}")
         

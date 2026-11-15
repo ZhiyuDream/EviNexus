@@ -26,9 +26,11 @@ import time
 import tiktoken
 import argparse
 import re
+import threading
 from typing import Dict, Any, List, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
+from contextlib import nullcontext
 
 # 添加项目根目录到路径
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,110 +40,29 @@ from config import Config
 from core.main import HAmem
 from core.infrastructure.token_tracker import TokenTracker
 from core.infrastructure.llm import LLMClient
+from core.infrastructure import UsageLedger
+from experiment.llm_judge import ACCURACY_PROMPT, extract_json, evaluate_answer_with_llm_judge
 
-# LLM Judge评估的Prompt
-ACCURACY_PROMPT = """
-Your task is to label an answer to a question as 'CORRECT' or 'WRONG'. You will be given the following data:
-    (1) a question (posed by one user to another user), 
-    (2) a 'gold' (ground truth) answer, 
-    (3) a generated answer
-which you will score as CORRECT/WRONG.
-
-The point of the question is to ask about something one user should know about the other user based on their prior conversations.
-The gold answer will usually be a concise and short answer that includes the referenced topic, for example:
-Question: Do you remember what I got the last time I went to Hawaii?
-Gold answer: A shell necklace
-The generated answer might be much longer, but you should be generous with your grading - as long as it touches on the same topic as the gold answer, it should be counted as CORRECT. 
-
-For time related questions, the gold answer will be a specific date, month, year, etc. The generated answer might be much longer or use relative time references (like "last Tuesday" or "next month"), but you should be generous with your grading - as long as it refers to the same date or time period as the gold answer, it should be counted as CORRECT. Even if the format differs (e.g., "May 7th" vs "7 May"), consider it CORRECT if it's the same date.
-
-Now it's time for the real question:
-Question: {question}
-Gold answer: {gold_answer}
-Generated answer: {generated_answer}
-
-First, provide a short (one sentence) explanation of your reasoning, then finish with CORRECT or WRONG. 
-Do NOT include both CORRECT and WRONG in your response, or it will break the evaluation script.
-
-Just return the label CORRECT or WRONG in a json format with the key as "label".
-"""
+_initial_replays = {}
+_initial_replay_lock = threading.Lock()
 
 
-def extract_json(text: str) -> str:
-    """从文本中提取JSON内容"""
-    # 尝试找到JSON对象
-    json_match = re.search(r'\{[^{}]*"label"[^{}]*\}', text, re.DOTALL)
-    if json_match:
-        return json_match.group(0)
-    # 如果没有找到，尝试提取整个JSON
-    json_match = re.search(r'\{.*\}', text, re.DOTALL)
-    if json_match:
-        return json_match.group(0)
-    return text
-
-
-def evaluate_answer_with_llm_judge(
-    question: str,
-    gold_answer: str,
-    generated_answer: str,
-    llm_client: LLMClient,
-    model: str = "gpt-4o-mini"
-) -> Dict[str, Any]:
-    """
-    使用LLM Judge评估答案
-    
-    Args:
-        question: 问题
-        gold_answer: 期望答案（ground truth）
-        generated_answer: 生成的答案
-        llm_client: LLM客户端
-        model: 评估模型（默认gpt-4o-mini）
-    
-    Returns:
-        Dict包含: label (CORRECT/WRONG), score (1/0), reasoning
-    """
-    try:
-        prompt = ACCURACY_PROMPT.format(
-            question=question,
-            gold_answer=gold_answer,
-            generated_answer=generated_answer
-        )
-        
-        # 调用LLM进行评估
-        response = llm_client.call_llm(
-            prompt=prompt,
-            model=model,
-            provider=None  # 使用配置中的provider
-        )
-        
-        # 解析JSON响应
-        try:
-            json_text = extract_json(response)
-            result = json.loads(json_text)
-            label = result.get("label", "WRONG").upper()
-        except (json.JSONDecodeError, KeyError):
-            # 如果JSON解析失败，尝试从文本中提取
-            if "CORRECT" in response.upper():
-                label = "CORRECT"
-            else:
-                label = "WRONG"
-        
-        score = 1 if label == "CORRECT" else 0
-        reasoning = response.strip()
-        
-        return {
-            "label": label,
-            "score": score,
-            "reasoning": reasoning
-        }
-    except Exception as e:
-        print(f"⚠️  LLM Judge评估失败: {e}")
-        return {
-            "label": "WRONG",
-            "score": 0,
-            "reasoning": f"评估失败: {str(e)}"
-        }
-
+def initial_replay(namespace, index, question, gold):
+    path = os.getenv('QA_REPLAY_INITIAL_FILE')
+    if not path:
+        return None
+    with _initial_replay_lock:
+        if path not in _initial_replays:
+            with open(path, encoding='utf-8') as handle:
+                data = json.load(handle)
+            if data.get('status') != 'complete':
+                raise ValueError('Initial recall capture is not complete')
+            _initial_replays[path] = {(c['result']['namespace'], r['index']): r
+                for c in data['conversation_results'] for r in c['result']['results']}
+        row = _initial_replays[path][namespace, index]
+    if row['question'] != question or row['expected_answer'] != gold:
+        raise ValueError('Initial recall replay question/gold mismatch')
+    return row['initial_state']
 
 def load_locomo_dataset(file_path: str) -> List[Dict[str, Any]]:
     """加载locomo数据集"""
@@ -155,6 +76,54 @@ def load_locomo_dataset(file_path: str) -> List[Dict[str, Any]]:
 def count_tokens(text: str, encoding) -> int:
     """使用tiktoken计算token数量"""
     return len(encoding.encode(text))
+
+
+def resumable_questions(previous, questions, model, namespace):
+    """Reuse scored answers only when the model, graph and exact QA match."""
+    if not previous:
+        return []
+    if previous.get('model') != model or previous.get('namespace') != namespace:
+        raise ValueError('Resume model or namespace does not match')
+    previous_source_policy = previous.get('qa_options', {}).get('QA_AUTO_SOURCE_FRAGMENTS', 'true')
+    if previous_source_policy != os.getenv('QA_AUTO_SOURCE_FRAGMENTS', 'false').lower():
+        raise ValueError('Resume Fragment access policy changed; use a fresh output')
+    previous_fragment_top_k = previous.get('qa_options', {}).get('QA_EXPANDED_FRAGMENT_TOP_K', '2')
+    if previous_fragment_top_k != os.getenv('QA_EXPANDED_FRAGMENT_TOP_K', '0').lower():
+        raise ValueError('Resume expanded Fragment policy changed; use a fresh output')
+    previous_repair_policy = previous.get('qa_options', {}).get('QA_REPAIR_RETRIEVAL_PLAN', 'false')
+    if previous_repair_policy != os.getenv('QA_REPAIR_RETRIEVAL_PLAN', 'true').lower():
+        raise ValueError('Resume retrieval repair policy changed; use a fresh output')
+    previous_recall_scale = previous.get('qa_options', {}).get('QA_INITIAL_RECALL_SCALE', '1')
+    if float(previous_recall_scale) != float(os.getenv('QA_INITIAL_RECALL_SCALE', '1')):
+        raise ValueError('Resume initial recall budget changed; use a fresh output')
+    previous_depth = previous.get('qa_options', {}).get('QA_GRAPH_EXPANSION_DEPTH', '2')
+    if int(previous_depth) != int(os.getenv('QA_GRAPH_EXPANSION_DEPTH', '2')):
+        raise ValueError('Resume graph query depth changed; use a fresh output')
+    for key, default in (('QA_GRAPH_EXPANSION_LIMIT', '50'), ('QA_EXPANDED_NODE_TOKEN_BUDGET', '0'),
+                         ('QA_FRAGMENT_MAX_FRAGMENTS', '12')):
+        if int(previous.get('qa_options', {}).get(key, default)) != int(os.getenv(key, default)):
+            raise ValueError('Resume graph candidate/window policy changed; use a fresh output')
+    if previous.get('qa_options', {}).get('QA_FRAGMENT_RANKER', 'weighted_terms') != os.getenv('QA_FRAGMENT_RANKER', 'weighted_terms').lower():
+        raise ValueError('Resume Fragment ranker changed; use a fresh output')
+    completed = {}
+    for row in previous.get('results', []):
+        index = row.get('index', 0)
+        if not isinstance(index, int) or not 1 <= index <= len(questions):
+            raise ValueError('Resume question index does not match')
+        qa = questions[index - 1]
+        gold = qa.get('answer')
+        gold = str(gold) if gold is not None else ''
+        if row.get('question') != qa['question'] or row.get('expected_answer') != gold:
+            # Failed requests can lack expected_answer; they are rerun anyway.
+            if row.get('evaluation'):
+                raise ValueError('Resume question or gold answer does not match')
+            continue
+        evaluation = row.get('evaluation') or {}
+        label = evaluation.get('label')
+        if (not row.get('error') and label in ('CORRECT', 'WRONG') and
+                evaluation.get('score') == int(label == 'CORRECT')):
+            completed[index] = row
+    return list(completed.values())
 
 
 class TokenTrackingLLMClient(LLMClient):
@@ -182,7 +151,7 @@ class TokenTrackingLLMClient(LLMClient):
             self._current_call_type = call_type
         
         # 调用父类方法，强制返回usage
-        result = super().call_llm(prompt, model, provider, return_usage=True)
+        result = super().call_llm(prompt, model, provider, return_usage=True, call_type=call_type)
         
         if isinstance(result, tuple):
             content, usage = result
@@ -246,7 +215,8 @@ def process_single_qa(
     tracking_llm_client,
     encoding,
     index: int,
-    total: int
+    total: int,
+    submitted_at=None
 ) -> Dict[str, Any]:
     """
     处理单个QA对（用于并行处理）
@@ -267,14 +237,29 @@ def process_single_qa(
     
     # 记录开始时间
     start_time = time.time()
+    service_started = time.perf_counter()
+    ledger = getattr(tracking_llm_client.config, 'usage_ledger', None)
+    usage_before = ledger.snapshot_for_thread() if ledger is not None else None
+    strict = tracking_llm_client.config.strict_api_errors
+    thread_id = threading.get_ident()
+    clients = [tracking_llm_client, qa_system.cache.embedding_manager] if strict else []
+    def failures_in_thread():
+        return sum(1 for client in clients if client is not None
+                   for detail in client.request_stats.failure_details()
+                   if detail.get('thread_id') == thread_id)
+    failures_before = failures_in_thread()
     
     try:
         # 调用QA系统
-        answer_result = qa_system.answer_question(question)
+        replay = initial_replay(getattr(qa_system, 'namespace', ''), index, question, expected_answer)
+        answer_result = qa_system.answer_question(question, **({'initial_state': replay} if replay else {}))
+        if strict and failures_in_thread() > failures_before:
+            raise RuntimeError("QA API call failed in this question; no valid score")
         
         # 记录结束时间
         end_time = time.time()
         elapsed_time = end_time - start_time
+        qa_seconds = time.perf_counter() - service_started
         
         answer = answer_result.get('answer', 'N/A')
         reason = answer_result.get('reason', 'N/A')
@@ -282,15 +267,28 @@ def process_single_qa(
         
         # LLM Judge评估（如果有期望答案）
         evaluation_result = None
+        judge_started = time.perf_counter()
         if expected_answer:
             evaluation_result = evaluate_answer_with_llm_judge(
                 question=question,
                 gold_answer=expected_answer,
                 generated_answer=answer,
                 llm_client=tracking_llm_client,
-                model="gpt-4o-mini"
+                model="gpt-4o-mini",
+                raise_on_error=strict,
             )
         
+        finished = time.perf_counter()
+        usage_after = ledger.snapshot_for_thread() if ledger is not None else None
+        question_usage = None
+        if usage_after is not None:
+            question_usage = {'scope': 'Current question worker, including QA/Judge/embedding and returned retry usage'}
+            for group in ('by_model', 'by_operation'):
+                question_usage[group] = {name: {key: value - usage_before.get(group, {}).get(name, {}).get(key, 0)
+                    for key, value in row.items()} for name, row in usage_after[group].items()}
+                question_usage[group] = {name: row for name, row in question_usage[group].items() if row['calls']}
+            question_usage['total'] = {key: value - usage_before['total'].get(key, 0)
+                                      for key, value in usage_after['total'].items()}
         return {
             'index': index,
             'question': question,
@@ -300,8 +298,18 @@ def process_single_qa(
             'category': category,
             'reason': reason,
             'elapsed_time': elapsed_time,
+            'timing': {'qa_seconds': qa_seconds, 'judge_seconds': finished - judge_started,
+                'qa_and_judge_seconds': finished - service_started,
+                'queue_wait_seconds': max(0, service_started - submitted_at) if submitted_at is not None else 0,
+                'submission_to_scored_seconds': finished - (submitted_at if submitted_at is not None else service_started)},
+            'question_usage': question_usage,
             'stats': stats,
-            'evaluation': evaluation_result
+            'evaluation': evaluation_result,
+            **({'replay_context': answer_result['replay_context']}
+               if 'replay_context' in answer_result else {}),
+            **({'initial_state': answer_result['initial_state']} if 'initial_state' in answer_result else {}),
+            **({'coverage': answer_result['coverage']} if 'coverage' in answer_result else {}),
+            **({'retrieval': answer_result['retrieval']} if 'retrieval' in answer_result else {})
         }
         
     except Exception as e:
@@ -325,7 +333,11 @@ def test_qa(
     model: str = None,
     namespace: str = None,
     parallel: int = 50,
-    all_conversations: bool = False
+    all_conversations: bool = False,
+    strict_api_errors: bool = False,
+    output_file: str = None,
+    resume: bool = False,
+    _shared_executor=None,
 ):
     """
     测试QA系统并统计token和时延
@@ -357,30 +369,71 @@ def test_qa(
     
     # 如果测试所有conversation
     if all_conversations:
+        from core.infrastructure.llm import is_reasoning_model
         print(f"\n🔄 测试所有conversation的QA（共 {len(dataset)} 个conversation）...")
         all_conversation_results = []
+        previous_conversations = {}
+        if resume and output_file and os.path.exists(output_file):
+            with open(output_file, encoding='utf-8') as f:
+                previous = json.load(f)
+            if previous.get('model') != (model or Config().llm_model):
+                raise ValueError('Resume QA model does not match')
+            previous_conversations = {
+                row['conversation_idx']: row['result']
+                for row in previous.get('conversation_results', [])}
         
-        for conv_idx in range(len(dataset)):
+        def run_conversation(conv_idx, shared_executor):
             print(f"\n{'='*70}")
             print(f"📊 处理 Conversation {conv_idx}/{len(dataset)-1}")
             print(f"{'='*70}")
             
+            conversation_output = None
+            if output_file:
+                from experiment.run_longmemeval import atomic_json
+                checkpoint_dir = os.path.splitext(output_file)[0] + '_conversations'
+                conversation_output = os.path.join(checkpoint_dir, f'conv_{conv_idx}.json')
+                if resume and not os.path.exists(conversation_output) and conv_idx in previous_conversations:
+                    atomic_json(conversation_output, previous_conversations[conv_idx])
             # 递归调用test_qa处理单个conversation
-            result = test_qa(
+            return test_qa(
                 conversation_idx=conv_idx,
                 question_idx=question_idx,
                 dataset_path=dataset_path,
                 model=model,
                 namespace=None,  # 使用默认namespace
                 parallel=parallel,
-                all_conversations=False  # 避免无限递归
+                all_conversations=False,  # 避免无限递归
+                strict_api_errors=strict_api_errors,
+                output_file=conversation_output,
+                resume=resume,
+                _shared_executor=shared_executor,
             )
-            
-            if result:
-                all_conversation_results.append({
-                    'conversation_idx': conv_idx,
-                    'result': result
-                })
+
+        # All namespaces share one question pool; slow tails in one graph do
+        # not prevent other graphs from filling the same 50 worker slots.
+        with ThreadPoolExecutor(max_workers=parallel) as shared_executor, \
+                ThreadPoolExecutor(max_workers=min(len(dataset), parallel)) as controllers:
+            conversations = {controllers.submit(run_conversation, conv_idx, shared_executor): conv_idx
+                             for conv_idx in range(len(dataset))}
+            for future in as_completed(conversations):
+                conv_idx = conversations[future]
+                result = future.result()
+                if result:
+                    all_conversation_results.append({'conversation_idx': conv_idx, 'result': result})
+                    all_conversation_results.sort(key=lambda row: row['conversation_idx'])
+                    if output_file:
+                        from experiment.run_longmemeval import atomic_json
+                        partial_results = [row for conversation in all_conversation_results
+                                           for row in conversation['result']['results']]
+                        evaluated = [row for row in partial_results if row.get('evaluation')]
+                        atomic_json(output_file, {
+                            'status': 'running', 'model': model or Config().llm_model,
+                            'judge_model': 'gpt-4o-mini', 'parallel': parallel,
+                            'completed_conversations': len(all_conversation_results),
+                            'total_conversations': len(dataset),
+                            'partial_summary': {'questions': len(partial_results), 'scored': len(evaluated),
+                                'correct': sum(row['evaluation']['score'] == 1 for row in evaluated)},
+                            'conversation_results': all_conversation_results})
         
         # 汇总所有conversation的结果
         print(f"\n{'='*70}")
@@ -430,12 +483,20 @@ def test_qa(
         # 准备返回结果
         result_data = {
             'all_conversations': True,
+            'status': 'complete' if total_evaluated == total_questions else 'complete_with_errors',
             'model': model or Config().llm_model,
+            'judge_model': 'gpt-4o-mini',
+            'parallel': parallel,
+            'reasoning_effort': (Config().reasoning_effort or 'medium') if is_reasoning_model(model or Config().llm_model) else None,
+            'max_completion_tokens': Config().reasoning_max_tokens if is_reasoning_model(model or Config().llm_model) else None,
             'overall_summary': {
                 'total_questions': total_questions,
                 'total_evaluated': total_evaluated,
                 'total_correct': total_correct,
                 'overall_accuracy': overall_accuracy,
+                'accuracy_all_selected': total_correct / total_questions if total_questions else 0,
+                'errors': total_questions - total_evaluated,
+                'exceeds_80_percent': total_evaluated == total_questions and overall_accuracy > 0.8,
                 'category_stats': dict(category_stats_all)
             },
             'conversation_results': all_conversation_results
@@ -444,11 +505,11 @@ def test_qa(
         # 保存结果到JSON文件
         output_dir = os.path.join(project_root, "experiment", "results")
         os.makedirs(output_dir, exist_ok=True)
-        output_file = os.path.join(output_dir, f"qa_evaluation_all_conversations_{int(time.time())}.json")
+        output_file = output_file or os.path.join(output_dir, f"qa_evaluation_all_conversations_{int(time.time())}.json")
         
         try:
-            with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(result_data, f, ensure_ascii=False, indent=2)
+            from experiment.run_longmemeval import atomic_json
+            atomic_json(output_file, result_data)
             print(f"\n💾 评估结果已保存到: {output_file}")
         except Exception as e:
             print(f"⚠️  保存结果失败: {e}")
@@ -474,6 +535,12 @@ def test_qa(
     
     # 过滤掉 category=5 的问题
     filtered_qa_pairs = [qa for qa in qa_pairs if qa.get("category") != 5]
+    selected_categories = {
+        value.strip() for value in os.getenv('LOCOMO_QA_CATEGORIES', '').split(',') if value.strip()
+    }
+    if selected_categories:
+        filtered_qa_pairs = [qa for qa in filtered_qa_pairs
+                             if str(qa.get('category')) in selected_categories]
     filtered_count = len(qa_pairs) - len(filtered_qa_pairs)
     if filtered_count > 0:
         print(f"ℹ️  过滤掉 {filtered_count} 个 category=5 的问题")
@@ -489,7 +556,8 @@ def test_qa(
     
     # 确定namespace（与构建记忆时保持一致）
     if namespace is None:
-        namespace = f"locomo_conv_{conversation_idx}"
+        namespace_prefix = os.getenv('LOCOMO_NAMESPACE_PREFIX', 'locomo_conv')
+        namespace = f"{namespace_prefix}_{conversation_idx}"
     
     print(f"\n📊 QA测试配置:")
     print(f"  - Conversation索引: {conversation_idx}")
@@ -505,6 +573,10 @@ def test_qa(
     
     # 初始化Config
     config = Config()
+    config.usage_ledger = UsageLedger()
+    config.strict_api_errors = strict_api_errors
+    if strict_api_errors:
+        config.content_filter_retries = 3
     
     # 如果指定了模型，设置模型
     if model:
@@ -515,7 +587,7 @@ def test_qa(
         print(f"  - 使用模型: {actual_model} (来自配置)")
     
     # 初始化HAmem
-    hamem = HAmem(config)
+    # QA initializes its own components below; no MemoryBuilder is needed.
     
     # 获取QA系统并打补丁
     from core.infrastructure import UnifiedCache, EmbeddingManager
@@ -528,6 +600,17 @@ def test_qa(
         namespace=namespace,
         embedding_manager=embedding_manager
     )
+    ablation_view = cache.configure_qa_ablation(
+        disable_support_edges=config.qa_disable_support_edges,
+        max_layer=config.qa_max_layer,
+        disable_fragments=config.qa_disable_fragments,
+    )
+    from experiment.run_longmemeval import qa_options
+    evaluated_qa_options = qa_options()
+    initial_memory_vectors = cache.faiss_index.ntotal if cache.faiss_index is not None else 0
+    if strict_api_errors and (cache.faiss_index is None or not cache.embeddings or
+                              cache.faiss_index.ntotal != len(cache.embeddings)):
+        raise RuntimeError(f"Invalid cache for {namespace}")
     
     # 获取provider（从config中获取）
     llm_provider = config.llm_provider
@@ -570,6 +653,11 @@ def test_qa(
         neo4j_client=neo4j_client,
         default_provider=llm_provider
     )
+    if qa_system.answer_generator.fragment_view == 'blocks':
+        participants = conversation_data.get('conversation', {})
+        qa_system.answer_generator.conversation_speakers = {
+            'user': participants.get('speaker_a', 'Person A'),
+            'assistant': participants.get('speaker_b', 'Person B')}
     
     # 确保所有子模块都使用支持token追踪的LLMClient
     if hasattr(qa_system, 'router'):
@@ -583,11 +671,29 @@ def test_qa(
     print(f"\n🔄 开始QA测试（并行数: {parallel}）...")
     
     all_results = []
-    total_qa_time = 0
+    previous_usage = None
+    previous_request_stats = {}
+    usage_complete = True
+    usage_restored = False
+    if resume and output_file and os.path.exists(output_file):
+        with open(output_file, encoding='utf-8') as f:
+            previous = json.load(f)
+        all_results = resumable_questions(previous, test_questions, model or config.llm_model, namespace)
+        previous_usage = previous.get('usage_stats')
+        if previous_usage:
+            config.usage_ledger.restore_snapshot(previous_usage)
+            tracking_llm_client.restore_response_metadata(previous.get('model_response_metadata', {}))
+            previous_request_stats = previous.get('request_stats', {})
+            usage_restored = True
+        usage_complete = previous.get('usage_complete', bool(previous_usage) or not previous.get('results'))
+    completed_indices = {row['index'] for row in all_results}
+    print(f"  - 复用已评分答案: {len(all_results)}；待处理: {len(test_questions) - len(all_results)}")
+    total_qa_time = sum(row.get('elapsed_time', 0) for row in all_results)
     start_total_time = time.time()
     
     # 并行处理QA对
-    with ThreadPoolExecutor(max_workers=parallel) as executor:
+    with (nullcontext(_shared_executor) if _shared_executor is not None
+          else ThreadPoolExecutor(max_workers=parallel)) as executor:
         # 提交所有任务
         future_to_qa = {
             executor.submit(
@@ -597,16 +703,26 @@ def test_qa(
                 tracking_llm_client,
                 encoding,
                 i + 1,
-                len(test_questions)
-            ): (i, qa_pair) for i, qa_pair in enumerate(test_questions)
+                len(test_questions),
+                submitted_at=time.perf_counter()
+            ): (i, qa_pair) for i, qa_pair in enumerate(test_questions) if i + 1 not in completed_indices
         }
         
         # 收集结果
-        completed = 0
+        completed = len(all_results)
         for future in as_completed(future_to_qa):
             completed += 1
             result = future.result()
             all_results.append(result)
+            if output_file:
+                from experiment.run_longmemeval import atomic_json
+                atomic_json(output_file, {
+                    'status': 'running', 'conversation_idx': conversation_idx,
+                    'namespace': namespace, 'model': model or config.llm_model,
+                    'qa_options': evaluated_qa_options,
+                    'usage_complete': False,
+                    'total_questions': len(test_questions),
+                    'results': sorted(all_results, key=lambda row: row['index'])})
             
             # 显示进度
             i = result.get('index', completed)
@@ -643,12 +759,12 @@ def test_qa(
     if evaluated_results:
         correct_count = sum(1 for r in evaluated_results if r['evaluation'].get('score', 0) == 1)
         total_evaluated = len(evaluated_results)
-        accuracy = correct_count / total_evaluated if total_evaluated > 0 else 0.0
+        conversation_accuracy = correct_count / total_evaluated if total_evaluated > 0 else 0.0
         
         print(f"\n📊 LLM Judge评估统计（总体）:")
         print(f"  - 评估问题数: {total_evaluated}")
         print(f"  - 正确答案数: {correct_count}")
-        print(f"  - 准确率: {accuracy:.4f} ({correct_count}/{total_evaluated})")
+        print(f"  - 准确率: {conversation_accuracy:.4f} ({correct_count}/{total_evaluated})")
     
     # 按类别统计正确率
     category_stats = defaultdict(lambda: {'total': 0, 'correct': 0})
@@ -718,24 +834,47 @@ def test_qa(
         'total_questions': len(test_questions),
         'total_time': total_qa_time,
         'total_wall_time': total_wall_time,
+        'parallel': parallel,
         'results': all_results,
         'token_stats': token_stats,
+        'usage_stats': config.usage_ledger.snapshot(),
+        'usage_complete': usage_complete,
+        'usage_restored_from_previous': usage_restored,
+        'legacy_token_tracker_scope': 'current_process_only' if usage_restored else 'full_run',
+        'model_response_metadata': tracking_llm_client.response_metadata_snapshot(),
+        'request_stats': {
+            'llm': tracking_llm_client.request_stats.snapshot(),
+            'embedding': embedding_manager.request_stats.snapshot(),
+        },
+        'query_index_stats': {'initial_memory_vectors': initial_memory_vectors,
+            'final_memory_vectors': cache.faiss_index.ntotal if cache.faiss_index is not None else 0,
+            'memoized_queries': len(cache._query_embedding_cache)},
+        'ablation_view': ablation_view,
+        'qa_options': evaluated_qa_options,
+        'qa_disable_support_edges': config.qa_disable_support_edges,
+        'qa_max_layer': config.qa_max_layer,
+        'qa_disable_fragments': config.qa_disable_fragments,
+        'qa_disable_expansion': config.qa_disable_expansion,
         'evaluation_summary': {
             'total_evaluated': len(evaluated_results),
             'correct_count': correct_count if evaluated_results else 0,
-            'accuracy': accuracy if evaluated_results else 0.0,
+            'accuracy': conversation_accuracy if evaluated_results else 0.0,
             'category_stats': dict(category_stats) if category_stats else {}
         }
     }
+    for kind, current in result_data['request_stats'].items():
+        prior = previous_request_stats.get(kind, {})
+        result_data['request_stats'][kind] = {key: current.get(key, 0) + prior.get(key, 0)
+                                            for key in current.keys() | prior.keys()}
     
     # 保存结果到JSON文件
     output_dir = os.path.join(project_root, "experiment", "results")
     os.makedirs(output_dir, exist_ok=True)
-    output_file = os.path.join(output_dir, f"qa_evaluation_conv_{conversation_idx}_{int(time.time())}.json")
+    output_file = output_file or os.path.join(output_dir, f"qa_evaluation_conv_{conversation_idx}_{int(time.time())}.json")
     
     try:
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(result_data, f, ensure_ascii=False, indent=2)
+        from experiment.run_longmemeval import atomic_json
+        atomic_json(output_file, result_data)
         print(f"\n💾 评估结果已保存到: {output_file}")
     except Exception as e:
         print(f"⚠️  保存结果失败: {e}")
@@ -817,8 +956,13 @@ def main():
         action="store_true",
         help="测试所有conversation的QA（如果指定此选项，不需要指定conversation_idx）"
     )
+    parser.add_argument("--strict-api-errors", action="store_true", help="record API failures as errors rather than WRONG scores")
+    parser.add_argument("--out", help="final result JSON path")
+    parser.add_argument("--resume", action="store_true", help="reuse scored answers and rerun missing or failed requests")
     
     args = parser.parse_args()
+    if args.resume and not args.out:
+        parser.error('--resume requires --out')
     
     # 验证参数
     if not args.all_conversations and args.conversation_idx is None:
@@ -834,7 +978,10 @@ def main():
         model=args.model,
         namespace=args.namespace,
         parallel=args.parallel,
-        all_conversations=args.all_conversations
+        all_conversations=args.all_conversations,
+        strict_api_errors=args.strict_api_errors,
+        output_file=args.out,
+        resume=args.resume,
     )
 
 

@@ -4,6 +4,7 @@ Layer2处理器
 协调提取、存储和缓存的完整流程
 """
 
+import os
 from typing import Dict, List, Any
 from core.infrastructure import LLMClient, UnifiedCache
 from .extractor import Layer2Extractor
@@ -98,6 +99,13 @@ class Layer2Processor:
             existing_layer2_nodes=existing_layer2_nodes
         )
         
+        if not getattr(self, 'integration_enabled', True):
+            for node in (extraction_result.get('events', []) +
+                         extraction_result.get('states', []) +
+                         extraction_result.get('contexts', [])):
+                node['action'] = 'create_new'
+                node['link_to_existing'] = []
+
         events = extraction_result.get('events', [])
         states = extraction_result.get('states', [])
         contexts = extraction_result.get('contexts', [])
@@ -105,8 +113,10 @@ class Layer2Processor:
         print(f"✅ 提取了 {len(events)} 个事件, {len(states)} 个状态, {len(contexts)} 个上下文")
 
         # Phase 1.5: 两步法第二步——独立换算absolute_time（不改动主抽取prompt）
+        # 默认关闭（LAYER2_TIME_RESOLUTION=true 可恢复旧构建行为）；
+        # 关闭时节点不含absolute_time，QA渲染自动回退到会话时间。
         session_time = fragment.get('time', '')
-        if session_time:
+        if session_time and os.environ.get('LAYER2_TIME_RESOLUTION', 'false').lower() == 'true':
             extraction_result = self.time_resolver.apply_to_extraction_result(
                 extraction_result, session_time
             )
@@ -124,45 +134,89 @@ class Layer2Processor:
         
         # Phase 2: 批量创建节点（处理link_to_existing）
         nodes_to_create = []
+        updated_nodes = []
+        event_merge_decisions = []
+        event_records = []
         event_ids = []
         state_ids = []
         context_ids = []
         fragment_edges = []  # Fragment到Layer2节点的连接边 [(fragment_id, node_id, rel_type)]
-        
-        # 创建事件节点
+        existing_event_map = {
+            node['id']: node for node in (existing_layer2_nodes or [])
+            if node.get('type') == 'event' and node.get('id')
+        }
+
         for event in events:
-            action = event.get('action', 'create_new')  # 默认为create_new
-            
-            if action == 'create_new':
-                self.event_counter += 1
-                event_id = f"event_{self.event_counter}"
-                event_ids.append(event_id)
-                
-                node = {
-                    "id": event_id,
-                    "type": "event",
-                    "content": event.get('content', ''),
-                    "participants": event.get('participants', []),
-                    "location": event.get('location'),
-                    "conversation_time": event.get('conversation_time'),
-                    "relative_time": event.get('relative_time'),
-                    "absolute_time": event.get('absolute_time'),
-                    "layer": 2
-                }
-                nodes_to_create.append(node)
-                
-                # 创建fragment → 新事件的连接边
-                fragment_edges.append((fragment_id, event_id, "contains"))
-                
-                # 处理link_to_existing（新事件与已有事件建立关联）
-                link_to_existing = event.get('link_to_existing', [])
-                if link_to_existing:
-                    for existing_node_id in link_to_existing:
-                        if isinstance(existing_node_id, str):
-                            # 创建fragment → 已有事件的连接边（表示关联）
-                            fragment_edges.append((fragment_id, existing_node_id, "related_to"))
-                            print(f"  🔗 新事件 {event_id} 关联到已有事件 {existing_node_id}")
+            event['fragment_id'] = fragment_id
+            action = event.get('action', 'create_new')
+            if action == 'update_existing' and getattr(self, 'event_update_merge_enabled', False):
+                previous = existing_event_map.get(event.get('existing_event_id'))
+                if not self._occurrence_update_allowed(event, previous):
+                    # occurrence硬否决：一次性EVENT且日期不同，禁止错误合并，改为新建
+                    print(f"  🚫 occurrence不匹配（日期不同），update改create: {event.get('existing_event_id')}")
+                    action = 'create_new'
+            if action == 'update_existing' and getattr(self, 'event_update_merge_enabled', False):
+                merged = self._update_existing_event(event, existing_event_map)
+                if merged:
+                    node, decision = merged
+                    updated_nodes.append(node)
+                    event_merge_decisions.append(decision)
+                    event_records.append((node['id'], event))
+                    fragment_edges.append((fragment_id, node['id'], "contains"))
+                    print(f"  🔄 合并事件到已有节点 {node['id']}")
+                    continue
+
+            self.event_counter += 1
+            event_id = f"event_{self.event_counter}"
+            event_ids.append(event_id)
+            event_records.append((event_id, event))
+            node = {
+                "id": event_id,
+                "type": "event",
+                "content": event.get('content', ''),
+                "participants": event.get('participants', []),
+                "location": event.get('location'),
+                "conversation_time": event.get('conversation_time'),
+                "relative_time": event.get('relative_time'),
+                "absolute_time": event.get('absolute_time'),
+                "layer": 2
+            }
+            nodes_to_create.append(node)
+            fragment_edges.append((fragment_id, event_id, "contains"))
+
+            link_to_existing = event.get('link_to_existing', [])
+            if link_to_existing:
+                for existing_node_id in link_to_existing:
+                    if isinstance(existing_node_id, str):
+                        fragment_edges.append((fragment_id, existing_node_id, "related_to"))
+                        print(f"  🔗 新事件 {event_id} 关联到已有事件 {existing_node_id}")
         
+    @staticmethod
+    def _is_ongoing_activity(text):
+        """持续活动（STATE型内容）：计划/进行/日常/进程类，不按日期否决。"""
+        import re
+        pat = re.compile(
+            r'\b(is|are|was|were|has been|have been)\s+'
+            r'(planning|working|prepping|currently|ongoing|still|exploring|growing|'
+            r'opening|looking|wrapping|rehearsing|engaging|daily|routine|process|'
+            r'progress|since|journey|goal)\b', re.I)
+        return bool(pat.search(text))
+
+    def _occurrence_update_allowed(self, event, previous):
+        """EVENT日期否决：一次性EVENT且可解析日期不同→拒绝update（强制create_new）。
+
+        只拦最无争议的错配（日期+活动双不同）；持续活动豁免；
+        日期相同的活动错配属灰区，不硬否决。
+        """
+        prev_time = (previous or {}).get('absolute_time')
+        new_time = event.get('absolute_time')
+        if not prev_time or not new_time or prev_time == new_time:
+            return True
+        text = f"{(previous or {}).get('content', '')} {event.get('content', '')}".lower()
+        if self._is_ongoing_activity(text):
+            return True
+        return False
+
         # 创建状态节点
         for state in states:
             action = state.get('action', 'create_new')  # 默认为create_new
@@ -237,18 +291,13 @@ class Layer2Processor:
         structural_edges = []  # Layer2节点到Entity的结构性边 [(source_id, target_id, rel_type)]
         
         # 准备事件到Entity的边
-        for i, event_id in enumerate(event_ids):
-            event_data = events[i]
-            
-            # 创建event -> entity的参与者边（结构性边，无content）
+        for event_id, event_data in event_records:
             participants = event_data.get('participants', [])
             for participant in participants:
                 if participant:
-                    # 查找匹配的entity
                     matched_entities = self._find_matching_entities(participant, layer1_entities)
                     for entity_id in matched_entities:
                         structural_edges.append((event_id, entity_id, "involves"))
-            
             print(f"  ✅ 准备事件: {event_data.get('content', '')[:50]}...")
         
         # 准备状态到Entity的边
@@ -283,12 +332,48 @@ class Layer2Processor:
         
         return {
             'events_created': len(event_ids),
+            'events_updated': len(updated_nodes),
             'states_created': len(state_ids),
             'contexts_created': len(context_ids),
-            'created_nodes': nodes_to_create,  # 返回节点列表
-            'fragment_edges': fragment_edges,  # Fragment到Layer2节点的连接边
-            'structural_edges': structural_edges  # Layer2节点到Entity的结构性边
+            'created_nodes': nodes_to_create,
+            'updated_nodes': updated_nodes,
+            'event_merge_decisions': event_merge_decisions,
+            'fragment_edges': fragment_edges,
+            'structural_edges': structural_edges
         }
+
+    def _update_existing_event(self, event, existing_event_map):
+        existing_id = event.get('existing_event_id')
+        existing = existing_event_map.get(existing_id)
+        content = event.get('content', '').strip()
+        if not existing or not content or existing_id not in self.cache.cache['nodes']:
+            return None
+        cached = self.cache.cache['nodes'][existing_id]
+        previous_content = cached.get('content', '')
+        participants = list(dict.fromkeys(
+            list(cached.get('participants', [])) + list(event.get('participants', []))))
+        fields = {
+            'participants': participants,
+            'location': event.get('location') or cached.get('location'),
+            'conversation_time': event.get('conversation_time') or cached.get('conversation_time'),
+            'relative_time': event.get('relative_time') or cached.get('relative_time'),
+            'absolute_time': event.get('absolute_time') or cached.get('absolute_time'),
+            'active': True,
+        }
+        decision = {
+            'fragment_id': event.get('fragment_id'),
+            'existing_event_id': existing_id,
+            'previous_content': previous_content,
+            'updated_content': content,
+            'previous_participants': cached.get('participants', []),
+            'participants': participants,
+            'previous_absolute_time': cached.get('absolute_time'),
+            'absolute_time': fields['absolute_time'],
+            'previous_conversation_time': cached.get('conversation_time'),
+            'conversation_time': fields['conversation_time'],
+        }
+        self.cache.update_node(existing_id, new_content=content, **fields)
+        return self.cache.cache['nodes'][existing_id], decision
     
     def _find_matching_entities(self, entity_name: str, layer1_entities: List[Dict]) -> List[str]:
         """

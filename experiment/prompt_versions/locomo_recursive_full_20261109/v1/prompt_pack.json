@@ -1,0 +1,15 @@
+{
+  "version": "detail_time_v1",
+  "baseline_manifest": "../baseline/manifest.json",
+  "baseline_manifest_sha256": "4c2a91e62f53390f5921e7bc6c3e9c4cb67d5fb64a0625b3bb87ec31356d6c2a",
+  "detail_rule": {
+    "path": "detail.txt",
+    "sha256": "b1aee7af8b291ab356d4ac8024ab0e268c84d0ead27396d6077094c00e37f91a"
+  },
+  "time_rule": {
+    "path": "time.txt",
+    "sha256": "b963f1e405328b64cebb56df37b3a6f5e7b4ac326d255d36e1b22d7bf0dc8f57"
+  },
+  "scope": "Exact rules already evaluated on51 disagreements; no overall improvement, not promoted to Full.",
+  "results": "../../../results/strategy_sweep_20261105/locomo_detail_grounding_targeted_20261109/outcome.json"
+}

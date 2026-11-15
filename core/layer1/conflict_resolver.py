@@ -94,7 +94,7 @@ class Layer1ConflictResolver:
         # 调用LLM
         # 如果启用了token追踪，获取usage信息
         if self.token_tracker:
-            response, usage = self.llm_client.call_llm(prompt, provider=self.default_provider, return_usage=True)
+            response, usage = self.llm_client.call_llm(prompt, provider=self.default_provider, return_usage=True, call_type="layer1_conflict")
             # 记录token使用情况
             self.token_tracker.record_llm_call("layer1_conflict", usage, provider=self.default_provider, context=fragment.get('id'))
         else:

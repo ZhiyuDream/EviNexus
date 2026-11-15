@@ -1,0 +1,15 @@
+{
+  "version": "event_grounding_v3",
+  "baseline_manifest": "../baseline/manifest.json",
+  "baseline_manifest_sha256": "4c2a91e62f53390f5921e7bc6c3e9c4cb67d5fb64a0625b3bb87ec31356d6c2a",
+  "detail_rule": {
+    "path": "granularity.txt",
+    "sha256": "bf0563ea933683da5311d7e32ce95f140ea1719e56523c286b28b5b73928edeb"
+  },
+  "time_rule": {
+    "path": "time.txt",
+    "sha256": "b963f1e405328b64cebb56df37b3a6f5e7b4ac326d255d36e1b22d7bf0dc8f57"
+  },
+  "parent_version": "scope_granularity_v2",
+  "scope": "Experimental only. Add occurrence grounding, cross-representation count deduplication and concrete complete-list checks to v2. No question rewriting, category/gold inputs, retrieval-policy changes or production-default changes."
+}

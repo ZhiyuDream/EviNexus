@@ -8,8 +8,10 @@ import os
 import time
 from typing import List, Union
 import numpy as np
+import tiktoken
 from openai import OpenAI
 from config import Config
+from .request_retry import EmptyAPIResponse, RequestStats, request_with_retry
 
 
 class EmbeddingManager:
@@ -19,12 +21,18 @@ class EmbeddingManager:
         self.config = config
         self.embedding_config = config.embedding_config
         self.client = None
+        self.request_stats = RequestStats()
+        self._local_model = None
         self._init_client()
     
     def _init_client(self):
         """初始化客户端"""
         if not self.embedding_config:
             raise ValueError("Embedding配置未提供")
+        
+        if self.embedding_config.provider == 'local':
+            # 本地sentence-transformers模型（如BGE-M3），惰性加载
+            return
         
         provider = self.embedding_config.provider
         provider_config = self.embedding_config.config
@@ -42,7 +50,8 @@ class EmbeddingManager:
             self.client = OpenAI(
                 api_key=self.embedding_config.get_api_key(),
                 base_url=base_url,
-                timeout=provider_config.timeout or 60.0
+                timeout=self.config.api_timeout or provider_config.timeout or 60.0,
+                max_retries=0,
             )
         elif provider == 'ollama':
             # Ollama使用本地API
@@ -50,138 +59,130 @@ class EmbeddingManager:
             self.client = OpenAI(
                 api_key='ollama',
                 base_url=base_url,
-                timeout=provider_config.timeout or 60.0
+                timeout=self.config.api_timeout or provider_config.timeout or 60.0,
+                max_retries=0,
             )
         else:
             raise ValueError(f"不支持的Embedding提供商: {provider}")
     
-    def get_embedding(self, text: str, model: str = None, max_retries: int = 3) -> List[float]:
-        """
-        获取单个文本的embedding（带重试）
-        
-        Args:
-            text: 输入文本
-            model: embedding模型，如果为None则使用配置中的默认模型
-            max_retries: 最大重试次数
-        
-        Returns:
-            List[float]: embedding向量，失败时抛出异常
-        """
-        if not self.client:
+    def _request_embeddings(self, texts, model, attempts):
+        def request():
+            params = {"model": model, "input": texts}
+            dimensions = self.embedding_config.get_dimensions()
+            if dimensions and self.embedding_config.provider == "openai":
+                params["dimensions"] = dimensions
+            if self.embedding_config.config.additional_params:
+                params.update(self.embedding_config.config.additional_params)
+            started = time.time()
+            response = self.client.embeddings.create(**params)
+            latency_seconds = time.time() - started
+            if self.config.usage_ledger:
+                usage = getattr(response, "usage", None)
+                self.config.usage_ledger.record(
+                    operation="embedding", model=model,
+                    input_tokens=getattr(usage, "prompt_tokens", 0),
+                    output_tokens=0,
+                    total_tokens=getattr(usage, "total_tokens", 0),
+                    latency_seconds=latency_seconds,
+                )
+            rows = sorted(response.data, key=lambda row: row.index)
+            vectors = [row.embedding for row in rows]
+            expected_count = 1 if isinstance(texts, str) else len(texts)
+            if len(vectors) != expected_count:
+                raise EmptyAPIResponse("Embedding API returned incomplete batch")
+            expected_dim = dimensions or 1536
+            if any(len(vector) != expected_dim for vector in vectors):
+                raise ValueError(f"Embedding dimension differs from {expected_dim}")
+            return vectors
+
+        return request_with_retry(
+            request, attempts=attempts, base_delay=self.config.base_delay,
+            stats=self.request_stats, name="Embedding",
+        )
+
+    def get_embedding(self, text: str, model: str = None, max_retries: int = None) -> List[float]:
+        if not self.client and self.embedding_config.provider != 'local':
             raise ValueError("Embedding客户端未初始化")
-        
-        if not model:
-            model = self.embedding_config.config.model
-        
-        last_error = None
-        for attempt in range(max_retries):
-            try:
-                # 构建请求参数
-                params = {
-                    "model": model,
-                    "input": text
-                }
-                
-                # 添加维度参数（如果支持）
-                dimensions = self.embedding_config.get_dimensions()
-                if dimensions and self.embedding_config.provider == 'openai':
-                    params["dimensions"] = dimensions
-                
-                response = self.client.embeddings.create(**params)
-                
-                embedding = response.data[0].embedding
-                
-                # 验证embedding维度（根据配置）
-                expected_dim = self.embedding_config.get_dimensions() or 1536
-                if len(embedding) != expected_dim:
-                    raise ValueError(f"Embedding维度错误: {len(embedding)}, 期望{expected_dim}")
-                
-                return embedding
-            
-            except Exception as e:
-                last_error = e
-                if attempt < max_retries - 1:
-                    wait_time = (attempt + 1) * 2  # 指数退避：2s, 4s, 6s
-                    print(f"⚠️  Embedding生成失败 (尝试 {attempt + 1}/{max_retries}): {e}")
-                    print(f"   等待 {wait_time}秒后重试...")
-                    time.sleep(wait_time)
-                else:
-                    print(f"❌ Embedding生成失败，已达最大重试次数: {e}")
-        
-        # 所有重试都失败，抛出异常
-        raise RuntimeError(f"Embedding生成失败: {last_error}")
-    
-    def batch_get_embeddings(self, texts: List[str], model: str = None, max_retries: int = 3) -> List[List[float]]:
-        """
-        批量获取embeddings（带重试）
-        
-        Args:
-            texts: 文本列表
-            model: embedding模型
-            max_retries: 最大重试次数
-        
-        Returns:
-            List[List[float]]: embedding向量列表，失败时抛出异常
-        """
-        if not self.client:
+        return self._embed_texts(
+            [text], model or self.embedding_config.config.model,
+            self.config.max_retries if max_retries is None else max_retries,
+        )[0]
+
+    def batch_get_embeddings(self, texts: List[str], model: str = None,
+                             max_retries: int = None) -> List[List[float]]:
+        if not self.client and self.embedding_config.provider != 'local':
             raise ValueError("Embedding客户端未初始化")
-        
-        if not model:
-            model = self.embedding_config.config.model
-        
-        last_error = None
-        
-        for attempt in range(max_retries):
-            try:
-                # 分批处理，避免API限制
-                batch_size = self.config.embedding_batch_size
-                all_embeddings = []
-                
-                for i in range(0, len(texts), batch_size):
-                    batch_texts = texts[i:i + batch_size]
-                    
-                    # 构建请求参数
-                    params = {
-                        "model": model,
-                        "input": batch_texts
-                    }
-                    
-                    # 添加维度参数（如果支持）
-                    dimensions = self.embedding_config.get_dimensions()
-                    if dimensions and self.embedding_config.provider == 'openai':
-                        params["dimensions"] = dimensions
-                    
-                    response = self.client.embeddings.create(**params)
-                    
-                    batch_embeddings = [data.embedding for data in response.data]
-                    
-                    # 验证每个embedding的维度（根据配置）
-                    expected_dim = self.embedding_config.get_dimensions() or 1536
-                    for idx, emb in enumerate(batch_embeddings):
-                        if len(emb) != expected_dim:
-                            raise ValueError(f"Embedding[{idx}]维度错误: {len(emb)}, 期望{expected_dim}")
-                    
-                    all_embeddings.extend(batch_embeddings)
-                    
-                    # 添加延迟避免API限制
-                    if i + batch_size < len(texts):
-                        time.sleep(0.1)
-                
-                return all_embeddings
-            
-            except Exception as e:
-                last_error = e
-                if attempt < max_retries - 1:
-                    wait_time = (attempt + 1) * 3  # 指数退避：3s, 6s, 9s
-                    print(f"⚠️  批量Embedding生成失败 (尝试 {attempt + 1}/{max_retries}): {e}")
-                    print(f"   等待 {wait_time}秒后重试...")
-                    time.sleep(wait_time)
-                else:
-                    print(f"❌ 批量Embedding生成失败，已达最大重试次数: {e}")
-        
-        # 所有重试都失败，抛出异常
-        raise RuntimeError(f"批量Embedding生成失败: {last_error}")
-    
+        return self._embed_texts(
+            texts, model or self.embedding_config.config.model,
+            self.config.max_retries if max_retries is None else max_retries,
+        )
+
+    def _get_local_model(self):
+        if self._local_model is None:
+            from sentence_transformers import SentenceTransformer
+            device = os.getenv('LOCAL_EMBEDDING_DEVICE', 'cuda:0')
+            self._local_model = SentenceTransformer(
+                self.embedding_config.config.model, device=device, local_files_only=True)
+        return self._local_model
+
+    def embedding_dim(self) -> int:
+        """向量维度：本地模型实测；API模型按dimensions参数或默认1536。"""
+        if self.embedding_config.provider == 'local':
+            return self._get_local_model().get_sentence_embedding_dimension()
+        return self.embedding_config.config.additional_params.get('dimensions') or 1536
+
+    def _encode_local(self, texts, model):
+        st = self._get_local_model()
+        started = time.time()
+        vectors = st.encode(list(texts), batch_size=32, show_progress_bar=False,
+                            convert_to_numpy=True)
+        if self.config.usage_ledger:
+            token_count = int(sum(len(ids) for ids in st.tokenizer(list(texts))['input_ids']))
+            self.config.usage_ledger.record(
+                operation='embedding', model=model,
+                input_tokens=token_count, output_tokens=0, total_tokens=token_count,
+                latency_seconds=time.time() - started)
+        return [vector.tolist() for vector in vectors]
+
+    def _embed_texts(self, texts, model, attempts):
+        # The chat window is larger than the text-embedding input limit.
+        # Preserve every token; pool multiple chunk vectors for one cache item.
+        encoder = None
+        if self.embedding_config.provider in ("openai", "azure_openai") and model.startswith("text-embedding-"):
+            encoder = tiktoken.encoding_for_model(model)
+        inputs, spans = [], []
+        for text in texts:
+            tokens = encoder.encode(text, disallowed_special=()) if encoder else []
+            start = len(inputs)
+            if len(tokens) > 8191:
+                chunks = [tokens[i:i + 8191] for i in range(0, len(tokens), 8191)]
+                inputs.extend(chunks)
+                spans.append((start, len(inputs), [len(chunk) for chunk in chunks]))
+            else:
+                inputs.append(text)
+                spans.append((start, len(inputs), None))
+        # Retry only the failing batch, never resend batches already paid for.
+        vectors = []
+        if self.embedding_config.provider == 'local':
+            for start in range(0, len(inputs), self.config.embedding_batch_size):
+                vectors.extend(self._encode_local(inputs[start:start + self.config.embedding_batch_size], model))
+        else:
+            for start in range(0, len(inputs), self.config.embedding_batch_size):
+                vectors.extend(self._request_embeddings(
+                    inputs[start:start + self.config.embedding_batch_size], model, attempts,
+                ))
+        pooled = []
+        for start, end, weights in spans:
+            if weights is None:
+                pooled.append(vectors[start])
+            else:
+                vector = np.average(np.asarray(vectors[start:end]), axis=0, weights=weights)
+                norm = np.linalg.norm(vector)
+                if not norm:
+                    raise ValueError("Long-text embedding has zero norm")
+                pooled.append((vector / norm).tolist())
+        return pooled
+
     def get_similarity(self, embedding1: List[float], embedding2: List[float]) -> float:
         """
         计算两个embedding的余弦相似度

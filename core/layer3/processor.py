@@ -10,6 +10,7 @@ from core.infrastructure.neo4j_client import Neo4jClient
 from .clustering import EventClusterer
 from .extractor import Layer3Extractor
 from .neo4j_storage import Layer3Neo4jStorage
+from .pending import PendingAbstractionPool
 
 
 class Layer3Processor:
@@ -42,7 +43,6 @@ class Layer3Processor:
         self.namespace = namespace
         
         self.layer2_threshold = layer2_threshold
-        self.last_analyzed_layer2_count = 0  # 记录上次分析时的Layer2节点总数
         
         # 计数器
         self.cluster_counter = 0
@@ -50,154 +50,67 @@ class Layer3Processor:
         self.preference_counter = 0
         self.rule_counter = 0
     
+    def _source_nodes(self):
+        return [n for n in self.cache.cache['nodes'].values()
+                if n.get('layer') == 2 and n.get('type') in ('event', 'state', 'context')]
+
+    def _pool(self):
+        return PendingAbstractionPool(self.cache, 'event_layer2_to3', {
+            'threshold': self.layer2_threshold,
+            'similarity': self.clusterer.similarity_threshold,
+            'min_cluster_size': self.clusterer.min_cluster_size})
+
     def should_trigger_analysis(self, namespace: str) -> bool:
-        """
-        判断是否应该触发Layer3分析
-        基于Layer2节点总数（Event + State + Context）
-        
-        Args:
-            namespace: 命名空间
-        
-        Returns:
-            bool: 是否应该触发
-        """
-        # 统计当前的Layer2节点数量（Event + State + Context）
-        all_nodes = self.cache.cache['nodes']
-        current_layer2_count = sum(
-            1 for node in all_nodes.values()
-            if node.get('layer') == 2 and node.get('type') in ['event', 'state', 'context']
-        )
-        
-        # 计算新增的Layer2节点数
-        new_layer2_count = current_layer2_count - self.last_analyzed_layer2_count
-        
-        # 详细日志
-        print(f"  📊 当前Layer2节点总数: {current_layer2_count}")
-        print(f"  📊 已分析节点数: {self.last_analyzed_layer2_count}")
-        print(f"  📊 新增节点数: {new_layer2_count}")
-        print(f"  📊 触发阈值: {self.layer2_threshold}")
-        
-        if new_layer2_count >= self.layer2_threshold:
-            print(f"  ✅ 达到阈值，触发Layer3分析")
-            return True
-        else:
-            print(f"  ℹ️  未达到阈值，继续累积")
-            return False
-    
+        nodes = self._source_nodes()
+        pool = self._pool()
+        print(f"  📊 Layer2待抽象节点: {len(pool.pending(nodes))}，触发阈值: {self.layer2_threshold}")
+        return pool.ready(nodes, self.layer2_threshold)
+
+    @staticmethod
+    def _clean_extraction(extraction):
+        if not isinstance(extraction, dict) or extraction.get('error'):
+            return None
+        clean = {}
+        cluster = extraction.get('event_cluster')
+        clean['event_cluster'] = cluster if isinstance(cluster, dict) and isinstance(cluster.get('description'), str) and cluster['description'].strip() else None
+        for key in ('patterns', 'preferences', 'behavior_rules'):
+            values = extraction.get(key)
+            clean[key] = [n for n in (values if isinstance(values, list) else [])
+                          if isinstance(n, dict) and isinstance(n.get('description'), str) and n['description'].strip()]
+        return clean if clean['event_cluster'] or any(clean[k] for k in ('patterns', 'preferences', 'behavior_rules')) else None
+
     def analyze_patterns(self, namespace: str) -> Dict[str, Any]:
-        """
-        分析模式（处理新增的Layer2节点）
-        
-        Args:
-            namespace: 命名空间
-        
-        Returns:
-            统计信息
-        """
-        print(f"\n{'='*60}")
-        print(f"🧠 Layer3模式分析")
-        print(f"{'='*60}")
-        
-        stats = {
-            'clusters_created': 0,
-            'patterns_created': 0,
-            'preferences_created': 0,
-            'rules_created': 0,
-            'created_nodes': [],  # 新增：返回创建的节点列表
-            'created_edges': []   # 新增：返回创建的边列表
-        }
-        
-        # 1. 获取所有Layer2节点
-        all_nodes = self.cache.cache['nodes']
-        all_layer2_nodes = [
-            node for node in all_nodes.values()
-            if node.get('layer') == 2 and node.get('type') in ['event', 'state', 'context']
-        ]
-        
-        current_layer2_count = len(all_layer2_nodes)
-        
-        # 只取新增的节点（增量分析）
-        new_layer2_nodes = all_layer2_nodes[self.last_analyzed_layer2_count:]
-        
-        print(f"\n📊 Layer2节点统计:")
-        print(f"  - 总节点数: {current_layer2_count}")
-        print(f"  - 上次分析: {self.last_analyzed_layer2_count}")
-        print(f"  - 新增节点: {len(new_layer2_nodes)}")
-        
-        # 按类型统计
-        new_events = [n for n in new_layer2_nodes if n.get('type') == 'event']
-        new_states = [n for n in new_layer2_nodes if n.get('type') == 'state']
-        new_contexts = [n for n in new_layer2_nodes if n.get('type') == 'context']
-        
-        print(f"  - 新增Event: {len(new_events)}")
-        print(f"  - 新增State: {len(new_states)}")
-        print(f"  - 新增Context: {len(new_contexts)}")
-        
-        if not new_layer2_nodes:
-            print("  ℹ️  无新增节点，跳过分析")
+        stats = {'clusters_created': 0, 'patterns_created': 0,
+                 'preferences_created': 0, 'rules_created': 0,
+                 'created_nodes': [], 'created_edges': []}
+        pool = self._pool()
+        all_nodes = self._source_nodes()
+        if not pool.ready(all_nodes, self.layer2_threshold):
             return stats
-        
-        # 2. 对新增的Layer2节点进行统一聚类（Event + State + Context）
-        print(f"\n🔍 Layer2节点聚类（混合Event/State/Context）...")
-        clusters = self.clusterer.cluster_layer2_nodes(new_layer2_nodes)
-        
+        pending = pool.pending(all_nodes)
+        print(f"🧠 Layer2→3分析：待处理{len(pending)}个（包括以前未成簇节点）")
+        clusters = self.clusterer.cluster_layer2_nodes(pending)
         if not clusters:
-            print("  ℹ️  未发现聚类")
-            # 更新计数器
-            self.last_analyzed_layer2_count = current_layer2_count
+            pool.record_no_clusters(pending)
             return stats
-        
-        print(f"  ✅ 发现{len(clusters)}个clusters")
-        
-        # 3. 对每个cluster进行模式提取
-        print(f"\n🤖 模式提取（处理{len(clusters)}个clusters）...")
-        
-        for i, cluster_nodes in enumerate(clusters, 1):
-            # 按类型分组cluster内的节点
-            cluster_events = [n for n in cluster_nodes if n.get('type') == 'event']
-            cluster_states = [n for n in cluster_nodes if n.get('type') == 'state']
-            cluster_contexts = [n for n in cluster_nodes if n.get('type') == 'context']
-            
-            print(f"\n  Cluster {i}/{len(clusters)}:")
-            print(f"    - Events: {len(cluster_events)}")
-            print(f"    - States: {len(cluster_states)}")
-            print(f"    - Contexts: {len(cluster_contexts)}")
-            
-            # LLM提取模式（传入该cluster的所有节点）
-            extraction_result = self.extractor.extract_patterns_from_cluster(
-                cluster_events,
-                cluster_states,   # 只传入该cluster的states
-                cluster_contexts  # 只传入该cluster的contexts
-            )
-            
-            # 创建节点（返回节点和边列表）
-            cluster_stats = self._create_layer3_nodes(
-                extraction_result,
-                namespace,
-                cluster_events  # 用于创建cluster → event的连接边
-            )
-            
-            # 累加统计
-            for key in ['clusters_created', 'patterns_created', 'preferences_created', 'rules_created']:
-                stats[key] += cluster_stats.get(key, 0)
-            
-            # 收集创建的节点和边
-            if 'created_nodes' in cluster_stats:
-                stats['created_nodes'].extend(cluster_stats['created_nodes'])
-            if 'created_edges' in cluster_stats:
-                stats['created_edges'].extend(cluster_stats['created_edges'])
-        
-        # 更新计数器
-        self.last_analyzed_layer2_count = current_layer2_count
-        
-        print(f"\n✅ Layer3分析完成")
-        print(f"  - 创建聚类: {stats['clusters_created']}")
-        print(f"  - 创建模式: {stats['patterns_created']}")
-        print(f"  - 创建偏好: {stats['preferences_created']}")
-        print(f"  - 创建规则: {stats['rules_created']}")
-        
+        for cluster in clusters:
+            events = [n for n in cluster if n.get('type') == 'event']
+            states = [n for n in cluster if n.get('type') == 'state']
+            contexts = [n for n in cluster if n.get('type') == 'context']
+            extraction = self._clean_extraction(self.extractor.extract_patterns_from_cluster(events, states, contexts))
+            if extraction is None:
+                continue  # No output, malformed response or API failure: sources stay pending.
+            # Match the extractor's actual prompt limits; unshown sources stay pending.
+            shown = events + states[:10] + contexts[:10]
+            created = self._create_layer3_nodes(extraction, namespace, shown)
+            pool.commit(shown, created['created_nodes'], created['created_edges'])
+            for key in ('clusters_created', 'patterns_created', 'preferences_created', 'rules_created'):
+                stats[key] += created[key]
+            stats['created_nodes'].extend(created['created_nodes'])
+            stats['created_edges'].extend(created['created_edges'])
+        stats['pending_nodes_remaining'] = len(pool.pending(self._source_nodes()))
         return stats
-    
+
     def _create_layer3_nodes(
         self,
         extraction_result: Dict[str, Any],
@@ -224,6 +137,12 @@ class Layer3Processor:
             'created_edges': []   # 新增：返回创建的边列表
         }
         
+        for prefix, attribute in (('cluster_', 'cluster_counter'), ('pattern_', 'pattern_counter'),
+                                  ('preference_', 'preference_counter'), ('rule_', 'rule_counter')):
+            existing = [int(nid[len(prefix):]) for nid, n in self.cache.cache['nodes'].items()
+                        if n.get('layer') == 3 and nid.startswith(prefix) and nid[len(prefix):].isdigit()]
+            setattr(self, attribute, max([getattr(self, attribute)] + existing))
+
         nodes_to_create = []
         edges_to_create = []
         

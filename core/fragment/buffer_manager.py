@@ -85,6 +85,10 @@ class BufferManager:
         self.turns = []
         
         return fragment
+
+    def flush(self):
+        """Finish this timestamp group; retain the timestamp until the next turn."""
+        return self._save_timestamp_fragment()
     
     def _calculate_length(self) -> int:
         """计算当前缓冲区内容长度"""
@@ -167,7 +171,9 @@ class BufferManager:
         for turn in turns:
             role = turn.get('role', 'unknown')
             content = turn.get('content', '')
-            formatted_lines.append(f"[{role}][] {content}")
+            speaker = str(turn.get('metadata', {}).get('speaker') or '')
+            speaker = speaker.replace('[', '').replace(']', '').replace('\n', ' ')
+            formatted_lines.append(f"[{role}][{speaker}] {content}")
         
         return "\n".join(formatted_lines)
     

@@ -8,5 +8,6 @@ from .llm import LLMClient
 from .embedding import EmbeddingManager
 from .cache import UnifiedCache
 from .json_fixer import JSONFixer, parse_llm_json
+from .usage_ledger import UsageLedger
 
-__all__ = ['LLMClient', 'EmbeddingManager', 'UnifiedCache', 'JSONFixer', 'parse_llm_json']
+__all__ = ['LLMClient', 'EmbeddingManager', 'UnifiedCache', 'JSONFixer', 'parse_llm_json', 'UsageLedger']

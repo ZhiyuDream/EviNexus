@@ -5,7 +5,8 @@ Layer3 Pattern Analysis Prompt
 """
 
 
-def build_pattern_analysis_prompt(cluster_events, related_states, related_contexts):
+def build_pattern_analysis_prompt(cluster_events, related_states, related_contexts,
+                                  *, memory_items=None):
     """
     构建模式分析prompt
     
@@ -36,20 +37,38 @@ def build_pattern_analysis_prompt(cluster_events, related_states, related_contex
     states_text = "\n".join(state_summaries) if state_summaries else "No states"
     contexts_text = "\n".join(context_summaries) if context_summaries else "No contexts"
     
-    return f"""
-Analyze the following clustered events, states, and contexts to identify high-level patterns.
-
-Clustered Events (related events):
+    input_text = f"""Clustered Events (related events):
 {events_text}
 
 Related States:
 {states_text}
 
 Related Contexts:
-{contexts_text}
+{contexts_text}"""
+    introduction = 'Analyze the following clustered events, states, and contexts to identify high-level patterns.'
+    summary_name = 'Event cluster summary'
+    summary_description = 'BRIEF summary of the larger activity (1-2 sentences max)'
+    if memory_items is not None:
+        items = []
+        for node in memory_items:
+            details = [f"id={node['id']}", f"type={node.get('type', 'memory')}"]
+            if node.get('person'):
+                details.append(f"person={node['person']}")
+            if node.get('participants'):
+                details.append(f"participants={node['participants']}")
+            items.append(f"- [{'; '.join(details)}] {node.get('content', '')}")
+        input_text = 'Clustered Memory Items:\n' + '\n'.join(items)
+        introduction = 'Analyze the following clustered memory items to identify high-level patterns.'
+        summary_name = 'Cluster summary'
+        summary_description = 'BRIEF summary of the shared theme (1-2 sentences max)'
+
+    return f"""
+{introduction}
+
+{input_text}
 
 Please analyze and extract:
-1. Event cluster summary
+1. {summary_name}
 2. Patterns (recurring behaviors)
 3. Preferences (likes/dislikes)
 4. Behavior rules (decision-making patterns)
@@ -57,7 +76,7 @@ Please analyze and extract:
 Output JSON format:
 {{
     "event_cluster": {{
-        "description": "BRIEF summary of the larger activity (1-2 sentences max)",
+        "description": "{summary_description}",
         "cluster_type": "category like shopping/social/learning/work",
         "participants": ["main participants"],
         "time_span": "overall time period if identifiable",

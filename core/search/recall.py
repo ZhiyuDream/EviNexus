@@ -7,6 +7,7 @@ Recall relevant nodes from UnifiedCache
 """
 
 from typing import List, Dict, Any
+import os
 import numpy as np
 
 
@@ -36,7 +37,8 @@ class SearchRecall:
                     max_layer = layer
         except Exception:
             pass
-        return max_layer
+        qa_max_layer = int(os.getenv('QA_MAX_LAYER', '0'))
+        return min(max_layer, qa_max_layer) if qa_max_layer > 0 else max_layer
 
     def multi_layer_recall(
         self,
@@ -56,13 +58,13 @@ class SearchRecall:
         results = {}
         
         # Layer0 (Fragment): 使用向量相似度搜索
-        if layer0_top_k > 0:
+        if layer0_top_k > 0 and os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() != 'true':
             try:
                 from ..infrastructure.embedding import EmbeddingManager
                 from config import Config
                 config = Config()
                 embedding_manager = EmbeddingManager(config)
-                query_embedding, _, _ = self.cache.get_or_generate_embedding(query)
+                query_embedding = self.cache.get_query_embedding(query)
                 
                 fragment_candidates = self.cache.filter_and_search(
                     query_embedding,
@@ -104,7 +106,7 @@ class SearchRecall:
         """
         # Use cached embedding to avoid duplicates
         if query not in self._embedding_cache:
-            self._embedding_cache[query] = self.cache.embedding_manager.get_embedding(query)
+            self._embedding_cache[query] = self.cache.get_query_embedding(query)
         query_embedding = self._embedding_cache[query]
         
         # Use FAISS index with cached embedding
@@ -128,7 +130,7 @@ class SearchRecall:
         """
         # Use cached embedding
         if query not in self._embedding_cache:
-            self._embedding_cache[query] = self.cache.embedding_manager.get_embedding(query)
+            self._embedding_cache[query] = self.cache.get_query_embedding(query)
         query_embedding = self._embedding_cache[query]
         
         candidates = self.cache.filter_and_search(
@@ -152,7 +154,7 @@ class SearchRecall:
         for entity_name in entity_names:
             # Use cached embedding
             if entity_name not in self._embedding_cache:
-                self._embedding_cache[entity_name] = self.cache.embedding_manager.get_embedding(entity_name)
+                self._embedding_cache[entity_name] = self.cache.get_query_embedding(entity_name)
             entity_embedding = self._embedding_cache[entity_name]
             
             # Search entity type only
@@ -181,6 +183,8 @@ class SearchRecall:
         """
         Get related fragments by node IDs via mentions edges
         """
+        if os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() == 'true':
+            return []
         fragment_ids = set()
         
         # Find all mentions edges pointing to these nodes

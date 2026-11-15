@@ -1,21 +1,20 @@
 """
 高层抽象提取器（Layer N -> Layer N+1，N>=3）
 
-对每个聚类调用一次LLM，提炼出一个更高层的抽象节点
+对每个聚类调用一次LLM，提炼摘要、模式、偏好和行为规则
 """
 
 from typing import Dict, List, Any
-from core.infrastructure import LLMClient, parse_llm_json
+from core.infrastructure import LLMClient
+from .extractor import Layer3Extractor
 from .prompt import build_abstraction_prompt
 
 
-class HigherLayerExtractor:
+class HigherLayerExtractor(Layer3Extractor):
     """递归高层抽象提取器"""
 
     def __init__(self, llm_client: LLMClient, token_tracker=None, default_provider: str = "openai"):
-        self.llm_client = llm_client
-        self.token_tracker = token_tracker
-        self.default_provider = default_provider
+        super().__init__(llm_client, token_tracker, default_provider)
 
     def abstract_cluster(
         self,
@@ -32,9 +31,10 @@ class HigherLayerExtractor:
             target_layer: 目标层（N+1）
 
         Returns:
-            {"abstraction": {"summary": str, "themes": [...], "significance": str}}
+            {"event_cluster": {...}, "patterns": [...], "preferences": [...],
+             "behavior_rules": [...]}, using the same schema/parser as L2→L3.
         """
-        default_result = {"abstraction": None}
+        default_result = self._parse_llm_response('{}')
 
         if not nodes:
             return default_result
@@ -46,7 +46,8 @@ class HigherLayerExtractor:
                 response, usage = self.llm_client.call_llm(
                     prompt,
                     provider=self.default_provider,
-                    return_usage=True
+                    return_usage=True,
+                    call_type=f"layer{target_layer}_abstraction"
                 )
                 self.token_tracker.record_llm_call(
                     f"layer{target_layer}_abstraction", usage, provider=self.default_provider
@@ -54,25 +55,12 @@ class HigherLayerExtractor:
             else:
                 response = self.llm_client.call_llm(
                     prompt,
-                    provider=self.default_provider
+                    provider=self.default_provider,
+                    call_type=f"layer{target_layer}_abstraction"
                 )
 
             return self._parse_llm_response(response)
 
         except Exception as e:
             print(f"❌ Layer{target_layer}抽象提取失败: {e}")
-            return {"abstraction": None, "error": str(e)}
-
-    def _parse_llm_response(self, response: str) -> Dict[str, Any]:
-        default_result = {"abstraction": None}
-
-        data = parse_llm_json(
-            response,
-            expected_keys=['abstraction'],
-            default=default_result
-        )
-
-        if data is None:
-            return default_result
-
-        return {"abstraction": data.get('abstraction')}
+            return {**default_result, "error": str(e)}

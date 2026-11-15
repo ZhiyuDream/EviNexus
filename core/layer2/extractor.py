@@ -49,7 +49,8 @@ class Layer2Extractor:
                 fragment_text, 
                 session_time,
                 layer1_entities,
-                existing_layer2_nodes=existing_layer2_nodes
+                existing_layer2_nodes=existing_layer2_nodes,
+                event_update_merge=getattr(self, 'event_update_merge_enabled', False)
             )
             
             # 调用LLM
@@ -59,7 +60,8 @@ class Layer2Extractor:
                 response, usage = self.llm_client.call_llm(
                     prompt,
                     provider=provider,
-                    return_usage=True
+                    return_usage=True,
+                    call_type="layer2_extraction"
                 )
                 # 记录token使用情况
                 self.token_tracker.record_llm_call("layer2_extraction", usage, provider=provider, context=fragment.get('id'))

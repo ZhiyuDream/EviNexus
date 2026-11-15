@@ -28,6 +28,16 @@ class Layer3Neo4jStorage(Neo4jStorageBase):
     def get_storage_path(self, namespace: str) -> str:
         """根据命名空间获取存储路径（Neo4j 中不需要，保留接口兼容性）"""
         return namespace
+
+    def save_abstraction(self, node: Dict[str, Any], namespace: str) -> None:
+        """Persist all recursive extraction types, including their person/scope."""
+        self.namespace = namespace
+        properties = {key: node[key] for key in (
+            'content', 'themes', 'significance', 'layer', 'active', 'type',
+            'person', 'participants', 'time_span', 'cluster_type',
+            'pattern_type', 'category', 'rule_type') if node.get(key) is not None}
+        self.create_node(node_id=node['id'], labels=['Abstraction', f"Layer{node['layer']}"],
+                         properties=properties)
     
     def save_event_cluster(
         self,

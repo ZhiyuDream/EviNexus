@@ -12,14 +12,11 @@ import os
 import json
 import hashlib
 import threading
+from concurrent.futures import Future
 import numpy as np
 import faiss
 from typing import Dict, List, Optional, Any, Tuple
 from .embedding import EmbeddingManager
-
-# FAISS index.search 非线程安全：并行QA时多线程同时search同一index会触发native崩溃
-_faiss_search_lock = threading.Lock()
-
 
 class UnifiedCache:
     """统一的embedding缓存系统"""
@@ -36,6 +33,11 @@ class UnifiedCache:
         self.cache_dir = os.path.join(cache_dir, namespace)
         self.namespace = namespace
         self.embedding_manager = embedding_manager
+        # The two build recall threads share this cache. Protect deduplication
+        # and native index mutation together; different namespaces stay parallel.
+        self._index_lock = threading.RLock()
+        self._embedding_inflight = {}
+        self._query_embedding_cache = {}
         
         # 文件路径
         self.cache_file = os.path.join(self.cache_dir, 'cache.json')
@@ -149,57 +151,95 @@ class UnifiedCache:
         
         print(f"🚀 Cache加载完成！")
     
+    def _get_embedding_dim(self) -> int:
+        """从EmbeddingManager推导向量维度（本地模型实测，API模型按配置）。"""
+        if getattr(self, '_embedding_dim_cached', None):
+            return self._embedding_dim_cached
+        dim = 1536
+        manager = getattr(self, 'embedding_manager', None)
+        if manager is not None:
+            try:
+                dim = manager.embedding_dim()
+            except Exception:
+                dim = 1536
+        self._embedding_dim_cached = dim
+        return dim
+
+    def get_query_embedding(self, content: str) -> np.ndarray:
+        """Memoize search vectors without adding them to the memory FAISS index."""
+        if not content or not content.strip():
+            return np.zeros(self._get_embedding_dim(), dtype='float32')
+        key = self._compute_content_hash(content)
+        with self._index_lock:
+            if key in self.content_hash_to_idx:
+                return self.embeddings[self.content_hash_to_idx[key]]
+            future = self._query_embedding_cache.get(key)
+            owner = future is None
+            if owner:
+                future = Future()
+                self._query_embedding_cache[key] = future
+        if not owner:
+            return future.result()
+        try:
+            if self.embedding_manager is None:
+                raise ValueError('EmbeddingManager未初始化，无法生成query embedding')
+            vector = np.asarray(self.embedding_manager.get_embedding(content), dtype='float32')
+            if vector.shape != (self._get_embedding_dim(),):
+                raise ValueError(f'Query embedding shape {vector.shape}, expected ({self._get_embedding_dim()},)')
+            future.set_result(vector)
+            return vector
+        except BaseException as error:
+            with self._index_lock:
+                self._query_embedding_cache.pop(key, None)
+                future.set_exception(error)
+            raise
+
     def get_or_generate_embedding(self, content: str) -> Tuple[np.ndarray, int, bool]:
-        """
-        获取或生成embedding（自动去重）
-        
-        Args:
-            content: 文本内容
-        
-        Returns:
-            (embedding, embedding_idx, is_new)
-        """
+        """Coalesce identical inputs; allow distinct remote requests in parallel."""
         if not content or not content.strip():
             # 空内容返回零向量
-            zero_embedding = np.zeros(1536, dtype='float32')
+            zero_embedding = np.zeros(self._get_embedding_dim(), dtype='float32')
             return zero_embedding, -1, False
         
         # 计算content hash
         content_hash = self._compute_content_hash(content)
         
-        # 检查是否已存在
-        if content_hash in self.content_hash_to_idx:
-            idx = self.content_hash_to_idx[content_hash]
-            embedding = self.embeddings[idx]
-            return embedding, idx, False  # 复用
-        
-        # 生成新embedding
-        if self.embedding_manager is None:
-            raise ValueError("EmbeddingManager未初始化，无法生成embedding")
-        
-        embedding = self.embedding_manager.get_embedding(content)
-        
-        # 验证embedding
-        if not embedding or len(embedding) != 1536:
-            raise ValueError(f"无效的embedding: 长度={len(embedding) if embedding else 0}, 期望1536")
-        
-        embedding_array = np.array(embedding, dtype='float32')
-        
-        # 验证数组形状
-        if embedding_array.shape != (1536,):
-            raise ValueError(f"Embedding数组形状错误: {embedding_array.shape}, 期望(1536,)")
-        
-        # 添加到索引
-        idx = len(self.embeddings)
-        self.embeddings.append(embedding_array)
-        self.content_hash_to_idx[content_hash] = idx
-        
-        # 更新FAISS索引
-        if self.faiss_index is None:
-            self.faiss_index = faiss.IndexFlatIP(1536)  # 内积索引
-        self.faiss_index.add(embedding_array.reshape(1, -1))
-        
-        return embedding_array, idx, True  # 新生成
+        with self._index_lock:
+            if content_hash in self.content_hash_to_idx:
+                idx = self.content_hash_to_idx[content_hash]
+                return self.embeddings[idx], idx, False
+            future = self._embedding_inflight.get(content_hash)
+            owner = future is None
+            if owner:
+                future = Future()
+                self._embedding_inflight[content_hash] = future
+        if not owner:
+            embedding_array, idx = future.result()
+            return embedding_array, idx, False
+        try:
+            if self.embedding_manager is None:
+                raise ValueError("EmbeddingManager未初始化，无法生成embedding")
+            embedding = self.embedding_manager.get_embedding(content)
+            embedding_array = np.asarray(embedding, dtype='float32')
+            expected_dim = self._get_embedding_dim()
+            if embedding_array.shape != (expected_dim,):
+                raise ValueError(f"Embedding数组形状错误: {embedding_array.shape}, 期望({expected_dim},)")
+            # Only native index mutation and metadata publication need the lock.
+            with self._index_lock:
+                idx = len(self.embeddings)
+                if self.faiss_index is None:
+                    self.faiss_index = faiss.IndexFlatIP(self._get_embedding_dim())
+                self.faiss_index.add(embedding_array.reshape(1, -1))
+                self.embeddings.append(embedding_array)
+                self.content_hash_to_idx[content_hash] = idx
+                future.set_result((embedding_array, idx))
+                self._embedding_inflight.pop(content_hash, None)
+            return embedding_array, idx, True
+        except BaseException as error:
+            with self._index_lock:
+                future.set_exception(error)
+                self._embedding_inflight.pop(content_hash, None)
+            raise
     
     def add_node(self, node: Dict[str, Any]) -> None:
         """
@@ -348,7 +388,7 @@ class UnifiedCache:
                     
                     # 添加到FAISS索引
                     if self.faiss_index is None:
-                        self.faiss_index = faiss.IndexFlatIP(1536)
+                        self.faiss_index = faiss.IndexFlatIP(self._get_embedding_dim())
                     self.faiss_index.add(embedding_array.reshape(1, -1))
                     
                     print(f"  ✅ 新embedding [{idx}]: {content[:50]}...")
@@ -451,7 +491,7 @@ class UnifiedCache:
                     
                     # 添加到FAISS索引
                     if self.faiss_index is None:
-                        self.faiss_index = faiss.IndexFlatIP(1536)
+                        self.faiss_index = faiss.IndexFlatIP(self._get_embedding_dim())
                     self.faiss_index.add(embedding_array.reshape(1, -1))
                     
                     print(f"  ✅ 新边embedding [{idx}]: {content[:50]}...")
@@ -584,7 +624,8 @@ class UnifiedCache:
         query_array = np.array(query_embedding, dtype='float32').reshape(1, -1)
         
         # FAISS检索
-        D, I = self.faiss_index.search(query_array, k=min(top_k, self.faiss_index.ntotal))
+        with self._index_lock:
+            D, I = self.faiss_index.search(query_array, k=min(top_k, self.faiss_index.ntotal))
         
         # 获取完整节点信息
         results = []
@@ -634,8 +675,8 @@ class UnifiedCache:
         else:
             k_candidates = min(top_k * 5, self.faiss_index.ntotal)
 
-        # FAISS index.search 非线程安全，并行QA下需加锁（search为毫秒级，锁竞争可忽略）
-        with _faiss_search_lock:
+        # Serialize reads with mutation of this index, not other namespaces.
+        with self._index_lock:
             D, I = self.faiss_index.search(query_array, k=k_candidates)
         
         # 应用过滤条件
@@ -711,6 +752,50 @@ class UnifiedCache:
         for key, value in kwargs.items():
             node[key] = value
     
+    def configure_qa_ablation(self, disable_support_edges: bool = False,
+                              max_layer: int = 0,
+                              disable_fragments: bool = False) -> Dict[str, int]:
+        """Apply QA-only graph filters without saving them back to disk."""
+        removed_nodes = removed_edges = 0
+        masked_ids = set()
+        if max_layer > 0 or disable_fragments:
+            original_nodes = self.cache['nodes']
+            masked_ids = {node_id for node_id, node in original_nodes.items()
+                          if (max_layer > 0 and node.get('layer', 0) > max_layer)
+                          or (disable_fragments and node.get('layer') == 0)}
+            self.cache['nodes'] = {
+                node_id: node for node_id, node in original_nodes.items()
+                if node_id not in masked_ids
+            }
+            removed_nodes = len(masked_ids)
+        nodes = self.cache['nodes']
+        filtered_edges = {}
+        for edge_id, edge in self.cache['edges'].items():
+            source_layer = nodes.get(edge.get('source'), {}).get('layer', -1)
+            target_layer = nodes.get(edge.get('target'), {}).get('layer', -1)
+            if edge.get('source') in masked_ids or edge.get('target') in masked_ids:
+                removed_edges += 1
+                continue
+            is_support = (str(edge.get('type', '')).upper() == 'CONTAINS' and
+                          source_layer >= 3 and target_layer < source_layer)
+            if disable_support_edges and is_support:
+                removed_edges += 1
+                continue
+            filtered_edges[edge_id] = edge
+        self.cache['edges'] = filtered_edges
+        self.idx_to_node_id = {}
+        self.idx_to_edge_id = {}
+        for node_id, node in nodes.items():
+            idx = node.get('embedding_idx')
+            if idx is not None and idx != -1:
+                self.idx_to_node_id.setdefault(idx, []).append(node_id)
+        for edge_id, edge in filtered_edges.items():
+            idx = edge.get('embedding_idx')
+            if idx is not None and idx != -1:
+                self.idx_to_edge_id.setdefault(idx, []).append(edge_id)
+        print(f"🧪 QA ablation view: removed {removed_nodes} nodes and {removed_edges} edges (memory only)")
+        return {'removed_nodes': removed_nodes, 'removed_edges': removed_edges}
+
     def save(self) -> None:
         """保存缓存到磁盘"""
         print(f"💾 保存cache到磁盘: {self.namespace}...")

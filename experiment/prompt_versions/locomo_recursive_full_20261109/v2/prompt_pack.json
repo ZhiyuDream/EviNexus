@@ -1,0 +1,15 @@
+{
+  "version": "scope_granularity_v2",
+  "baseline_manifest": "../baseline/manifest.json",
+  "baseline_manifest_sha256": "4c2a91e62f53390f5921e7bc6c3e9c4cb67d5fb64a0625b3bb87ec31356d6c2a",
+  "detail_rule": {
+    "path": "granularity.txt",
+    "sha256": "9d60aa6ae81024f812c8dded0a75fb4b2df42c3123cb6e3707293db3e96236c9"
+  },
+  "time_rule": {
+    "path": "time.txt",
+    "sha256": "b963f1e405328b64cebb56df37b3a6f5e7b4ac326d255d36e1b22d7bf0dc8f57"
+  },
+  "parent_version": "detail_time_v1",
+  "scope": "Experimental only. Distinguish broad pattern questions from specific occurrence/attribute requests, and mark unresolved semantic scope as missing evidence. No question rewriting or category/gold inputs."
+}

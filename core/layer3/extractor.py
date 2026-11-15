@@ -36,7 +36,7 @@ class Layer3Extractor:
             提取结果 {"event_cluster": {...}, "patterns": [...], "preferences": [...], "behavior_rules": [...]}
         """
         try:
-            if not cluster_events:
+            if not (cluster_events or related_states or related_contexts):
                 return {
                     "event_cluster": None,
                     "patterns": [],
@@ -57,7 +57,8 @@ class Layer3Extractor:
                 response, usage = self.llm_client.call_llm(
                     prompt,
                     provider=self.default_provider,
-                    return_usage=True
+                    return_usage=True,
+                    call_type="layer3_abstraction"
                 )
                 # 记录token使用情况
                 self.token_tracker.record_llm_call("layer3_pattern", usage, provider=self.default_provider)
@@ -109,7 +110,7 @@ class Layer3Extractor:
             default=default_result
         )
         
-        if data is None:
+        if not isinstance(data, dict):
             return default_result
         
         return {

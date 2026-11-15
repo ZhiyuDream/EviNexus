@@ -14,6 +14,7 @@ from .embedding import EmbeddingManager
 from config import Config
 import numpy as np
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +80,12 @@ class Neo4jHybridSearch:
             Dict: 包含初始节点和扩展节点的结果
         """
         # 第一步：使用 Neo4j 向量搜索（优先）或 FAISS 向量搜索
+        qa_max_layer = int(os.getenv('QA_MAX_LAYER', '0'))
+        disable_fragments = os.getenv('QA_DISABLE_FRAGMENTS', 'false').lower() == 'true'
+        if layer is not None and ((qa_max_layer > 0 and layer > qa_max_layer)
+                                  or (disable_fragments and layer == 0)):
+            return {'initial_nodes': [], 'expanded_nodes': [], 'all_nodes': [],
+                    'total_nodes': 0, 'search_method': 'QA ablation mask'}
         query_embedding = self._get_query_embedding(query)
         
         # 构建过滤条件
@@ -117,6 +124,9 @@ class Neo4jHybridSearch:
             if neo4j_results:
                 # 进一步过滤（如果需要）
                 for node in neo4j_results:
+                    if ((qa_max_layer > 0 and node.get('layer', 0) > qa_max_layer)
+                            or (disable_fragments and node.get('layer') == 0)):
+                        continue
                     # 检查layer和type过滤（不再过滤layer=0，因为Layer0也需要召回）
                     if layer is not None and node.get('layer') != layer:
                         continue
@@ -202,8 +212,7 @@ class Neo4jHybridSearch:
         Returns:
             np.ndarray: embedding 向量
         """
-        embedding, _, _ = self.cache.get_or_generate_embedding(query)
-        return embedding
+        return self.cache.get_query_embedding(query)
     
     def sync_cache_to_neo4j(
         self,
@@ -356,16 +365,7 @@ class Neo4jHybridSearch:
                 layer3_storage = Layer3Neo4jStorage(self.neo4j_client, self.namespace)
             for node in nodes_l:
                 try:
-                    properties = {
-                        key: node[key]
-                        for key in ['content', 'themes', 'significance', 'layer', 'active', 'type']
-                        if node.get(key) is not None
-                    }
-                    layer3_storage.create_node(
-                        node_id=node.get('id'),
-                        labels=["Abstraction", f"Layer{layer_num}"],
-                        properties=properties
-                    )
+                    layer3_storage.save_abstraction(node, self.namespace)
 
                     if update_embeddings:
                         embedding_idx = node.get('embedding_idx')

@@ -21,7 +21,8 @@ class FragmentProcessor:
         # 初始化tiktoken编码器（用于计算token数）
         self._encoding = tiktoken.get_encoding("cl100k_base")
     
-    def should_split(self, turns: List[Dict[str, Any]], provider: str = None) -> Optional[int]:
+    def should_split(self, turns: List[Dict[str, Any]], provider: str = None,
+                     allow_single_turn: bool = False) -> Optional[int]:
         """
         判断是否需要分片以及分片点
         
@@ -31,7 +32,7 @@ class FragmentProcessor:
         Returns:
             Optional[int]: 分片点（0-based索引），None表示不需要分片
         """
-        if len(turns) <= 1:
+        if not turns or (len(turns) == 1 and not allow_single_turn):
             return None
         
         try:
@@ -39,7 +40,7 @@ class FragmentProcessor:
             formatted_turns = []
             for turn in turns:
                 formatted_turns.append({
-                    'speaker': turn.get('role', 'unknown'),
+                    'speaker': turn.get('metadata', {}).get('speaker') or turn.get('role', 'unknown'),
                     'text': turn.get('content', '')
                 })
             
@@ -57,9 +58,10 @@ class FragmentProcessor:
             # 如果启用了token追踪，获取usage信息
             if self.token_tracker:
                 response, usage = self.llm_client.call_llm(
-                    prompt, 
+                    prompt,
                     provider=provider,
-                    return_usage=True
+                    return_usage=True,
+                    call_type="fragment_splitting"
                 )
                 # 记录token使用情况
                 self.token_tracker.record_llm_call("fragment_splitting", usage, provider=provider)
@@ -70,12 +72,16 @@ class FragmentProcessor:
             
             # 解析响应
             split_point = self._parse_llm_response(response)
+            if split_point is not None and (not isinstance(split_point, int) or
+                                            not 0 < split_point < len(turns)):
+                return None
             return split_point
             
         except Exception as e:
             print(f"分片判断失败: {e}")
-            import traceback
-            traceback.print_exc()
+            if getattr(e, "code", None) != "content_filter":
+                import traceback
+                traceback.print_exc()
             return None
     
     def _parse_llm_response(self, response: str) -> Optional[int]:

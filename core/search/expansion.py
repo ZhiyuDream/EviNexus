@@ -24,7 +24,8 @@ class GraphExpansion:
     def expand_nodes(
         self,
         node_ids: List[str],
-        max_neighbors: int = 20
+        max_neighbors: int = 20,
+        disable_support_edges: bool = False
     ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """
         Expand neighbors of given nodes
@@ -33,81 +34,63 @@ class GraphExpansion:
             return [], []
         
         print(f"\n🔗 Graph expansion: expanding neighbors of {len(node_ids)} nodes...")
-        
-        # Find connecting edges
-        connecting_edges = self._find_connecting_edges(node_ids)
-        
-        # Collect neighbor IDs
+        connecting_edges = self._find_connecting_edges(node_ids, disable_support_edges)
         neighbor_ids = set()
         for edge in connecting_edges:
             source = edge.get('source')
             target = edge.get('target')
-            
-            # Add neighbor (exclude existing)
             if source not in node_ids:
                 neighbor_ids.add(source)
             if target not in node_ids:
                 neighbor_ids.add(target)
-        
-        # Limit neighbors
         neighbor_ids = list(neighbor_ids)[:max_neighbors]
-        
-        # Fetch neighbor nodes
         expanded_nodes = self._get_nodes_by_ids(neighbor_ids)
-        
         print(f"  ✅ Found {len(connecting_edges)} connecting edges")
         print(f"  ✅ Expanded {len(expanded_nodes)} neighbor nodes")
-        
         return expanded_nodes, connecting_edges
     
     def find_candidates(
         self,
         current_node_ids: List[str],
-        max_candidates: int = 50
+        max_candidates: int = 50,
+        disable_support_edges: bool = False
     ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """
         Find candidate nodes (for LLM decisions)
         """
-        # Find all connecting edges
-        connecting_edges = self._find_connecting_edges(current_node_ids)
-        
-        # Extract candidate IDs
+        connecting_edges = self._find_connecting_edges(current_node_ids, disable_support_edges)
         candidate_ids = set()
         for edge in connecting_edges:
             source = edge.get('source')
             target = edge.get('target')
-            
             if source not in current_node_ids:
                 candidate_ids.add(source)
             if target not in current_node_ids:
                 candidate_ids.add(target)
-        
-        # Limit candidates
         candidate_ids = list(candidate_ids)[:max_candidates]
-        
-        # Fetch candidate nodes
         candidate_nodes = self._get_nodes_by_ids(candidate_ids)
-        
         return candidate_nodes, connecting_edges
     
-    def _find_connecting_edges(self, node_ids: List[str]) -> List[Dict[str, Any]]:
+    def _find_connecting_edges(self, node_ids: List[str],
+                               disable_support_edges: bool = False) -> List[Dict[str, Any]]:
         """
         Find all edges connecting to given node IDs
         """
         node_id_set = set(node_ids)
         connecting_edges = []
-        
-        # Get all edges
         all_edges = self.cache.get_all_edges()
-        
+        nodes = self.cache.cache['nodes']
         for edge in all_edges:
             source = edge.get('source')
             target = edge.get('target')
-            
-            # If either source or target is in node_ids, it's connecting
+            source_layer = nodes.get(source, {}).get('layer', -1)
+            target_layer = nodes.get(target, {}).get('layer', -1)
+            is_support = (str(edge.get('type', '')).upper() == 'CONTAINS' and
+                          source_layer >= 3 and target_layer < source_layer)
+            if disable_support_edges and is_support:
+                continue
             if source in node_id_set or target in node_id_set:
                 connecting_edges.append(edge)
-        
         return connecting_edges
     
     def _get_nodes_by_ids(self, node_ids: List[str]) -> List[Dict[str, Any]]:

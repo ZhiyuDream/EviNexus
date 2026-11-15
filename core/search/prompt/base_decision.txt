@@ -44,10 +44,18 @@ TASKS:
    only appears in the semantic list).
    Return an empty list only if the recalled nodes are clearly sufficient.
 
+4. Decide whether to use abstraction support edges (Layer3+ CONTAINS links to lower-layer evidence):
+   - Set use_abstraction_support=true for multi-hop reasoning, cross-event timelines,
+     or when direct event/fragment evidence is insufficient and abstract clusters could connect facts.
+   - Set use_abstraction_support=false for direct fact/list questions where summary expansion
+     is likely to add irrelevant neighbors, or when precise event/entity/fragment evidence is already sufficient.
+   - Do not use an external question category: make this judgment from the question and recalled content.
+
 JSON Response:
 {{
     "selected_module": "time_handling",
     "can_answer_early": true/false,
+    "use_abstraction_support": true/false,
     "expansion_seeds": ["node_id_1", "node_id_2"],
     "reasoning": "Brief analysis explaining the decision"
 }}

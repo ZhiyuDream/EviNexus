@@ -474,6 +474,11 @@ class EmbeddingConfig:
         "together": {
             "env_prefix": "TOGETHER",
             "required_fields": ["api_key"]
+        },
+        "local": {
+            "env_prefix": "LOCAL_EMBEDDING",
+            "default_model": "BAAI/bge-m3",
+            "required_fields": []
         }
     }
     

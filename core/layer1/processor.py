@@ -31,6 +31,7 @@ class Layer1Processor:
         token_tracker=None
     ):
         self.extractor = Layer1Extractor(llm_client, token_tracker=token_tracker)
+        self.extractor.integration_enabled = getattr(config, 'memory_integration_enabled', True)
         
         # 初始化Neo4j向量搜索（如果提供了neo4j_client）
         neo4j_vector_search = None
@@ -181,7 +182,8 @@ class Layer1Processor:
             'entities_created': 0,
             'entities_updated': 0,
             'relations_created': 0,
-            'relations_updated': 0
+            'relations_updated': 0,
+            'integration_decisions': []
         }
         
         # 创建已有实体的ID映射（用于查找）
@@ -221,7 +223,8 @@ class Layer1Processor:
                     "name": entity_name,
                     "content": entity_content,
                     "layer": 1,
-                    "active": True
+                    "active": True,
+                    "mention_count": 1
                 }
                 nodes_to_create.append(node)
                 entity_ids_to_create.append(entity_id)
@@ -291,6 +294,14 @@ class Layer1Processor:
                         print(f"  ✅ 改为创建新实体 {entity_id}")
                     else:
                         # 节点存在于cache中，正常更新
+                        previous_content = self.cache.cache['nodes'][existing_entity_id].get('content', '')
+                        stats['integration_decisions'].append({
+                            'fragment_id': fragment_id,
+                            'entity_name': entity.get('name', ''),
+                            'existing_entity_id': existing_entity_id,
+                            'previous_content': previous_content,
+                            'updated_content': updated_content,
+                        })
                         if self.storage:
                             self.storage.update_node(existing_entity_id, content=updated_content, namespace=namespace, active=True)
                         self.cache.update_node(existing_entity_id, new_content=updated_content)
@@ -462,7 +473,8 @@ class Layer1Processor:
                     "name": entity_name,
                     "content": entity_content,
                     "layer": 1,
-                    "active": True
+                    "active": True,
+                    "mention_count": 1
                 }
                 nodes_to_create.append(node)
                 entity_ids_to_create.append(entity_id)
@@ -474,8 +486,13 @@ class Layer1Processor:
                 updated_content = decision.get('updated_content', '')
                 
                 if target_id and updated_content:
-                    self.storage.update_node(target_id, content=updated_content, namespace=namespace, active=True)
-                    self.cache.update_node(target_id, new_content=updated_content)
+                    # 内容每被更新一次，实体强度 +1（create_new 时初始化为 1）
+                    existing_node = self.cache.cache['nodes'].get(target_id, {})
+                    mentions = int(existing_node.get('mention_count') or 0) + 1
+                    self.storage.update_node(target_id, content=updated_content,
+                                             mention_count=mentions, namespace=namespace, active=True)
+                    self.cache.update_node(target_id, new_content=updated_content,
+                                           mention_count=mentions)
                     stats['entities_updated'] += 1
                     
                     if fragment_id:

@@ -1,0 +1,488 @@
+{
+ "status": "complete",
+ "all_queries_match_offline_bfs": true,
+ "checks": [
+  {
+   "conversation": 0,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 46,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 0,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 35,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 0,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 40,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 0,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 29,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 0,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 17,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 0,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 47,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 47,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 22,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 1,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 16,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 16,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 16,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 2,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 31,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 16,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 31,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 16,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 18,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 3,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 34,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 34,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 4,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 20,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 5,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 2,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 41,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 33,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 6,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 4,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 34,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 47,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 24,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 34,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 7,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 3,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 37,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 37,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 48,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 8,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 4,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "full_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "full_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 33,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 51,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "layer3_only_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 27,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": false,
+   "seed": "event_1",
+   "returned": 42,
+   "matches_masked_bfs": true
+  },
+  {
+   "conversation": 9,
+   "arm": "without_abstraction_2",
+   "block_fragment_intermediate": true,
+   "seed": "event_1",
+   "returned": 3,
+   "matches_masked_bfs": true
+  }
+ ],
+ "source_prefix": "locomo_recursive_patterns_t30_20261109",
+ "scope": "2-hop graph queries for all three layer masks, Fragment-intermediate on/off, and blocked-seed hydration checks. No model calls."
+}

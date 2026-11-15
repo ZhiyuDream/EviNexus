@@ -7,7 +7,7 @@ Layer2 Extraction Prompt
 from typing import List, Dict, Any
 
 
-def build_layer2_extraction_prompt(fragment_text, session_time, layer1_entities, existing_layer2_nodes: List[Dict[str, Any]] = None):
+def build_layer2_extraction_prompt(fragment_text, session_time, layer1_entities, existing_layer2_nodes: List[Dict[str, Any]] = None, event_update_merge: bool = False):
     """
     构建Layer2提取prompt
     
@@ -44,7 +44,7 @@ IMPORTANT: When extracting timeline information, you should:
 3. Events/States/Contexts do NOT support "update_existing" - always create new nodes
 """
     
-    return f"""
+    prompt = f"""
 Extract timeline information (events, states, contexts) from the conversation fragment.
 
 Fragment: {fragment_text}
@@ -120,4 +120,37 @@ Output JSON format:
 - "link_to_existing": For new nodes that should be linked to existing nodes (specify existing node IDs in the list)
 - Note: Events/States/Contexts do NOT support "update_existing" - always create new nodes
 """
+    if event_update_merge:
+        prompt = prompt.replace(
+            '1. If a new event/state/context is mentioned that should be linked to existing nodes, use "link_to_existing" to establish connections',
+            '1. For EVENT supplements, you MUST use "update_existing", NOT create_new plus link_to_existing. '
+            'Use create_new only when no existing EVENT describes the same event or ongoing plan/activity. '
+            'States/Contexts may use link_to_existing'
+        )
+        prompt = prompt.replace(
+            '3. Events/States/Contexts do NOT support "update_existing" - always create new nodes',
+            '3. When an incoming EVENT supplements the same real-world event or an ongoing plan/activity '
+            '(for example new progress, details, or an outcome), you MUST use "update_existing" '
+            'instead of create_new. States/Contexts must always create new nodes\n'
+            '4. For EVENT update, preserve all existing details and provide a comprehensive merged description. '
+            'Separate one-time or recurring activities on different dates are DISTINCT and must create new nodes'
+        )
+        prompt = prompt.replace(
+            '- Note: Events/States/Contexts do NOT support "update_existing" - always create new nodes',
+            '- "update_existing": EVENT only, to supplement the same event or ongoing plan/activity; '
+            'provide existing_event_id and comprehensive merged content. States/Contexts cannot use it'
+        )
+        prompt = prompt.replace(
+            '        }\n    ],\n    "states":',
+            '        },\n        {\n'
+            '            "content": "comprehensive merged description of the same specific event",\n'
+            '            "participants": ["entity names involved"],\n'
+            '            "conversation_time": "{session_time}",\n'
+            '            "relative_time": "relative time expression from text",\n'
+            '            "action": "update_existing",\n'
+            '            "existing_event_id": "event_1"\n'
+            '        }\n    ],\n    "states":',
+            1
+        )
+    return prompt
 

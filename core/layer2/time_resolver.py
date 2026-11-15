@@ -80,7 +80,7 @@ class RelativeTimeResolver:
         )
 
         try:
-            response = self.llm_client.call_llm(prompt, provider=self.default_provider)
+            response = self.llm_client.call_llm(prompt, provider=self.default_provider, call_type="layer2_time_resolution")
         except Exception as e:
             print(f"  ⚠️  时间换算LLM调用失败: {e}")
             return {}
@@ -130,7 +130,7 @@ class RelativeTimeResolver:
         )
 
         try:
-            response = self.llm_client.call_llm(prompt, provider=self.default_provider)
+            response = self.llm_client.call_llm(prompt, provider=self.default_provider, call_type="layer2_time_resolution")
         except Exception as e:
             print(f"  ⚠️  时间换算LLM调用失败: {e}")
             return extraction_result
