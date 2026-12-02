@@ -1,8 +1,0 @@
-
-
-CONCRETE FACT GROUNDING AND DOWNWARD LOOKUP:
-- Identify the exact participant roles, action/object, event occurrence and period requested by the question. Similar topics, general habits, and other events are not substitutes for a missing requested fact.
-- Summaries, patterns and preferences can guide retrieval. They support an answer only when they actually state the requested fact. A broad statement about an activity does not establish its specific start date, a particular recommendation, a particular project's participants, or a complete item list.
-- Before marking coverage supported, check each requested field against visible answer evidence for that same event/person/object. A genuine quotation about a related topic is not sufficient support.
-- When a concrete detail is missing, mark that field in coverage.missing_fields. If graph-query budget remains, set retrieval.need_more_evidence=true and select exact allowed seeds whose support neighborhood can reveal the underlying events, states, entities or original fragments. Follow a relevant abstraction's support to lower-level details when useful. Request this explicitly in the combined JSON; do not merely say that more detail would help.
-- If the requested details are already explicit and consistent in visible evidence, answer directly. For inference questions, combine relevant facts without requiring an impossible verbatim answer. When budget is exhausted, give supported information and state the specific remaining limitation instead of replacing it with a broad category or another event.

@@ -1,372 +1,75 @@
-# HAmem - Hierarchical Memory System
+# EviNexus
 
-A high-performance hierarchical memory system designed for conversational memory construction and retrieval, powered by **Neo4j graph database** and **hybrid search architecture**.
+EviNexus builds a source-linked memory from a two-person conversation. Ask a question and it retrieves both event records and the original turns that support them. Related events can share a higher-level cluster across sessions while retaining their own participants, times and sources.
 
-## 🎯 Design Philosophy
+## Quick start
 
-### Minimalism
-- **Minimal Components** - Only essential core functionality
-- **Clear Responsibility Division** - Single responsibility per module  
-- **Simple Data Flow** - Linear processing pipeline
+You need Python 3.10–3.12, a running Neo4j database accessible over Bolt, and API credentials for the models you select. Vector search runs locally with FAISS on CPU.
 
-### High Performance
-- **Batch Processing Priority** - Reduce API calls
-- **Intelligent Caching Strategy** - Avoid redundant computations
-- **Asynchronous Processing** - Improve concurrent performance
-- **Hybrid Search** - FAISS vector search + Neo4j graph expansion
-
-### Graph-Powered
-- **Neo4j Integration** - Native graph database for relationship storage
-- **Multi-tenant Support** - Namespace isolation for different projects/users
-- **Graph Expansion** - Discover related memories through relationships
-
-## 🏗️ Architecture
-
-```
-HAmem/
-├── 🧠 core/                    # Core system
-│   ├── infrastructure/         # Infrastructure
-│   │   ├── embedding.py        # Embedding management
-│   │   ├── llm.py             # LLM client
-│   │   ├── cache.py           # Cache system (FAISS)
-│   │   ├── neo4j_client.py    # Neo4j client
-│   │   ├── neo4j_storage_base.py # Neo4j storage base
-│   │   ├── neo4j_hybrid_search.py # Hybrid search (FAISS + Neo4j)
-│   │   └── token_tracker.py   # Token usage tracking
-│   ├── search/                # Retrieval system
-│   │   ├── recall.py          # Recall engine
-│   │   ├── expansion.py       # Graph expansion
-│   │   ├── router.py          # Question routing
-│   │   ├── answer.py          # Answer generation
-│   │   ├── qa_system.py       # Q&A system
-│   │   └── neo4j_hybrid_recall.py # Hybrid recall
-│   ├── layer1/                 # Layer1: Entity Relations
-│   │   ├── neo4j_storage.py   # Neo4j storage
-│   │   └── ...
-│   ├── layer2/                 # Layer2: Event States
-│   │   ├── neo4j_storage.py   # Neo4j storage
-│   │   └── ...
-│   ├── layer3/                 # Layer3: Pattern Analysis
-│   │   ├── neo4j_storage.py   # Neo4j storage
-│   │   └── ...
-│   └── fragment/              # Fragment processing
-│       ├── buffer_manager.py  # Buffer management
-│       ├── fragment_processor.py # Fragment processor
-│       ├── fragment_storage.py   # Fragment storage
-│       └── neo4j_storage.py   # Fragment Neo4j storage
-├── ⚙️ config.py               # Configuration
-├── 🚀 main.py                 # Entry point
-├── 📋 requirements.txt        # Dependencies
-├── 📚 InputConfig.py          # Flexible LLM/Embedding configuration
-├── 📖 INPUT_FORMAT.md         # Input format specification
-├── 📖 CONFIG_GUIDE.md         # Configuration guide
-├── 🧪 experiment/             # Experiment scripts
-│   ├── test_memory_building.py # Memory building test with token/time stats
-│   └── test_qa.py             # QA system test with token/time stats
-└── 📝 examples/               # Usage examples
-    ├── chatbot_example.py     # Chatbot example using search_memory
-    └── README.md              # Examples documentation
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+cp .env.example .env
 ```
 
-### Hybrid Search Architecture
+Set the API keys and Neo4j connection details in `.env`. Run the following commands from the repository root to build the included conversation and ask about it.
 
-```
-Query Flow:
-1. FAISS Vector Search (milliseconds)
-   → Find initial relevant nodes
-2. Neo4j Graph Expansion
-   → Discover related nodes through relationships
-3. Return combined results
-   → Initial nodes + expanded nodes
+```sh
+evinexus --store .evinexus build demo examples/conversation.json
+evinexus --store .evinexus ask demo 'Who is the blue bowl for?'
 ```
 
-## 🚀 Quick Start
+The answer should identify Sam’s sister. The command also returns the model’s explanation, supporting quotations and usage. To bring your own conversation, provide a JSON object with a chronological `messages` array and two participant names. Each turn has `role`, `content`, a session `timestamp` and `metadata.speaker`. Use the same session timestamp for turns from the same session. See the [example conversation](examples/conversation.json).
 
-### 1. Install Dependencies
+### Models
 
-```bash
-conda create -n HAmem python=3.11.13
-conda activate HAmem
-pip install -r requirements.txt
+| Stage | Default provider | Default model |
+|---|---|---|
+| Memory construction | DeepSeek | `deepseek-flash` |
+| Embeddings | OpenAI | `text-embedding-3-small` (1,536 dimensions) |
+| Answer | OpenAI | `gpt-4.1-mini` |
+| Benchmark judge | OpenAI | `gpt-4o-mini` |
+
+To build with GPT-4.1 mini as well, set `EVINEXUS_BUILD_PROVIDER=openai` and `EVINEXUS_BUILD_MODEL=gpt-4.1-mini` in `.env`. The model ID must be available at your configured endpoint. Provider and model settings for each stage are listed in [.env.example](.env.example).
+
+## How memory is built and read
+
+| Layer | Unit | What it retains |
+|---|---|---|
+| 0 | Fragment | Original turns with speaker labels and session time. Each split decision can return a single boundary. |
+| 1 | Entity and relationship | Named participants, objects and their source-linked relations. |
+| 2 | Event, state or context | Specific facts, semantic roles, time expressions and references to supporting text. |
+| 3 | Semantic cluster | A stable identity, title, scope and members that organize a continuing activity, project, experience or relationship. |
+
+The Layer 3 builder processes up to 60 chronological Layer 2 records per batch. It receives the new records with source-linked frame excerpts, relevant existing scopes and selected earlier unassigned records. A batch can add members, refine a scope or create a cluster. Unassigned records remain searchable at Layer 2 and can be reconsidered when later evidence arrives. The build instructions are available for [fragmentation](src/evinexus/fragment/split.txt), [entities](src/evinexus/layer1/prompt/extract.txt), [events](src/evinexus/layer2/prompt/extract.txt) and [cluster assignment](src/evinexus/layer3/prompt.txt).
+
+QA retrieves up to 30 Layer 2 records and three Layer 3 clusters. Cluster ranking combines the similarity of the query to the cluster description with its similarity to the strongest members. The reader selects source windows under a token budget. The answer model can request more evidence from visible seed IDs as part of its answer. Each request traverses up to two graph hops, with up to two expansion rounds.
+
+Neo4j holds the source graph. The local store holds FAISS data, the Layer 3 membership and index, and a manifest for each named memory. Keep the database and local store together. Running the same build again with the same input and build configuration reuses the published snapshot. Changing the transcript starts a new snapshot. Layer 3 updates are incremental within each build.
+
+## LoCoMo evaluation
+
+Supply a local copy of the standard `locomo10.json`. The runner processes categories 1–4, builds each conversation through the same API as the CLI, and scores each answer with the configured judge. The dataset is distributed by the [LoCoMo authors](https://github.com/snap-research/locomo).
+
+```sh
+python benchmarks/locomo/run.py /path/to/locomo10.json \
+  --store .evinexus --output results/locomo.json
 ```
 
-### 2. Create .env Configuration File
+The JSON report contains per-question answers and grades, aggregate accuracy, per-conversation build and answer usage, and separate judge usage. The runner writes progress after each conversation.
 
-Create a `.env` file in the project root directory with the following environment variables:
+## Code map
 
-```bash
-# Create .env file in project root
-cat > .env << EOF
-# ============================================
-# Required Configuration
-# ============================================
+| Directory | Responsibility |
+|---|---|
+| [store.py](src/evinexus/store.py) | Public build and query API, snapshot publication |
+| [fragment](src/evinexus/fragment), [layer1](src/evinexus/layer1), [layer2](src/evinexus/layer2) | Fragmentation, entity resolution and event extraction |
+| [layer3](src/evinexus/layer3) | Historical candidate selection, batched assignment and membership validation |
+| [search](src/evinexus/search) | Initial recall, cluster ranking, source windows, graph expansion and answer generation |
+| [infrastructure](src/evinexus/infrastructure) | Model clients, token accounting, graph storage and vector cache |
+| [benchmarks/locomo](benchmarks/locomo) | Dataset adapter and evaluation |
 
-# OpenAI API Configuration (for LLM and Embedding)
-OPENAI_API_KEY=your-api-key-here
-OPENAI_BASE_URL=https://api.openai.com/v1
-# If you need different embedding configuration, you can set it in config.py lines 30-31
+## License and acknowledgments
 
-# Neo4j Database Configuration (if using Neo4j)
-NEO4J_URI=neo4j://localhost:7687
-NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=your-neo4j-password
-
-# ============================================
-# Optional Configuration (with defaults)
-# ============================================
-
-# LLM Model Configuration
-LLM_MODEL=gpt-4.1-mini
-LLM_PROVIDER=openai
-
-# Embedding Model Configuration
-EMBEDDING_MODEL=text-embedding-3-small
-EMBEDDING_PROVIDER=openai
-
-# Neo4j Feature Flags
-USE_NEO4J=True
-USE_HYBRID_SEARCH=true
-NEO4J_DATABASE=neo4j
-
-# Performance Configuration
-MAX_RETRIES=3
-BASE_DELAY=1.0
-MAX_WORKERS=5
-EMBEDDING_BATCH_SIZE=100
-
-# Cache Configuration
-CACHE_DIR=cache
-MAX_MEMORY_CACHE_SIZE=1000
-
-# Processing Configuration
-FRAGMENT_MAX_LENGTH=6000
-FRAGMENT_OVERLAP=200
-
-# Search Configuration
-SEARCH_TOP_K=10
-SIMILARITY_THRESHOLD=0.7
-
-# Other Configuration
-DEBUG=false
-LOG_LEVEL=INFO
-EOF
-```
-
-**Important Notes:**
-- `OPENAI_API_KEY` and `OPENAI_BASE_URL` are **required** for LLM and Embedding services
-- If using Neo4j, `NEO4J_PASSWORD` is also **required**
-- Other configuration items have reasonable defaults and can be modified as needed
-- If using a custom API service, modify `OPENAI_BASE_URL` to the corresponding API address
-
-### 3. Setup Neo4j Database
-
-HAmem uses Neo4j as the primary storage backend. Make sure Neo4j is running:
-
-```bash
-
-install Neo4j locally
-Visit: https://neo4j.com/download/
-https://neo4j.com/docs/operations-manual/current/installation/linux/
-```
-
-**Note**: If you don't want to use Neo4j, you can set `USE_NEO4J=False` in the `.env` file, and the system will use FAISS for vector search only.
-
-### 4. Quick Start - Run Locomo Dataset Experiment
-
-We provide a convenient parallel experiment script that can run memory building and QA testing for all conversations (0-9) at once:
-
-```bash
-# Navigate to the experiment directory
-cd experiment
-
-# Run memory building and QA testing for all conversations (0-9) (silent mode, suitable for background)
-python run_locomo_experiment.py --dataset ../locomo/data/locomo10.json
-
-# Run in background (recommended)
-nohup python run_locomo_experiment.py --dataset ../locomo/data/locomo10.json > /dev/null 2>&1 &
-
-# Specify model and parallelism
-python run_locomo_experiment.py --dataset ../locomo/data/locomo10.json --model gpt-4.1-mini --max-workers 5
-
-# Only run memory building, skip QA testing
-python run_locomo_experiment.py --dataset ../locomo/data/locomo10.json --skip-qa
-
-# Run conversations in specified range
-python run_locomo_experiment.py --dataset ../locomo/data/locomo10.json --start 0 --end 4
-```
-
-**Script Features:**
-- ✅ **Silent Mode**: All output is saved to log files, not printed to terminal, suitable for background execution
-- ✅ **Parallel Processing**: Supports multi-threaded parallel execution for improved efficiency
-- ✅ **Isolated Namespaces**: Each conversation uses an independent namespace (`locomo_conv_0`, `locomo_conv_1`, etc.), ensuring no interference
-- ✅ **Detailed Logs**: Each conversation's log is saved in `experiment/logs/conv_{idx}.log`
-- ✅ **Main Log**: Overall progress and summary information is saved in `experiment/logs/main.log`
-- ✅ **Summary Report**: After the experiment, generates `experiment/logs/summary.json` with all results
-- ✅ **Token Statistics**: Automatically tracks token usage for all conversations
-
-**Output Description:**
-- **Main Log**: `experiment/logs/main.log` - Overall progress and summary information
-- **Detailed Logs**: `experiment/logs/conv_{conversation_idx}.log` - Detailed logs for each conversation
-- **Summary File**: `experiment/logs/summary.json` - Contains result statistics for all conversations
-
-**View Progress:**
-```bash
-# View main log (overall progress)
-tail -f experiment/logs/main.log
-
-# View detailed log for a specific conversation
-tail -f experiment/logs/conv_0.log
-
-# View summary results
-cat experiment/logs/summary.json
-```
-
-### 5. Basic Usage
-
-#### Input Format
-
-HAmem supports multiple input formats, and the system will automatically identify and convert them. **We recommend using the HAmem standard format**.
-
-**HAmem Standard Format (Recommended)**:
-```python
-conversation_data = {
-    "messages": [
-        {
-            "speaker": "user",
-            "content": "User message content",
-            "timestamp": "2024-01-01T10:00:00"
-        },
-        {
-            "speaker": "assistant",
-            "content": "Assistant reply content",
-            "timestamp": "2024-01-01T10:00:05"
-        }
-    ]
-}
-```
-
-**Supported Formats**:
-- ✅ HAmem Standard Format (Recommended)
-- ✅ Messages Format (similar to OpenAI Chat API)
-- ✅ Locomo Format
-- ✅ Sessions Format
-- ✅ Batch Format
-
-For detailed format specifications, please refer to [INPUT_FORMAT.md](INPUT_FORMAT.md).
-
-#### Usage Examples
-
-**Basic Usage**:
-
-```python
-from core.main import HAmem
-
-# Initialize
-hamem = HAmem()
-
-# Method 1: Read from file (automatic format detection)
-result = hamem.build_memory_from_file("conversation.json", namespace="my_project")
-
-# Method 2: Pass data directly (HAmem Standard Format)
-conversation_data = {
-    "messages": [
-        {
-            "speaker": "user",
-            "content": "User message",
-            "timestamp": "2024-01-01T10:00:00"
-        },
-        {
-            "speaker": "assistant",
-            "content": "Assistant reply",
-            "timestamp": "2024-01-01T10:00:05"
-        }
-    ]
-}
-result = hamem.build_memory(conversation_data, namespace="my_project")
-
-# Method 3: Use other formats (system will automatically convert)
-conversation_data = {
-    "sessions": [
-        {
-            "timestamp": "2024-01-01T10:00:00Z",
-            "turns": [
-                {
-                    "speaker": "user",
-                    "text": "Hello, I'm working on AI memory systems.",
-                    "timestamp": "2024-01-01T10:00:00Z"
-                },
-                {
-                    "speaker": "assistant",
-                    "text": "That sounds interesting! What kind of system?",
-                    "timestamp": "2024-01-01T10:00:01Z"
-                }
-            ]
-        }
-    ]
-}
-result = hamem.build_memory(conversation_data, namespace="my_project")
-
-# Build memory (namespace for data isolation)
-namespace = "project_1"
-memory_result = hamem.build_memory(conversation_data, namespace=namespace)
-
-# Search memory
-results = hamem.search_memory("What is the user working on?", namespace=namespace)
-
-# Q&A
-answer = hamem.ask_question("What did we discuss?", namespace=namespace)
-```
-
-
-
-
-## 🛠️ Utility Tools
-
-### Locomo Experiment (Recommended)
-```bash
-# One-click run locomo experiment (recommended)
-python experiment/run_locomo.py <conversation_idx> [--provider {openai,deepseek}] [--dataset DATASET] [--skip-storage]
-
-# Examples
-python experiment/run_locomo.py 0
-python experiment/run_locomo.py 0 --provider deepseek
-python experiment/run_locomo.py 0 --dataset /path/to/locomo10.json
-```
-
-For detailed usage instructions, please refer to [experiment/README.md](experiment/README.md)
-
-### Neo4j Management
-```bash
-# Clear all data in Neo4j and cache
-python clear.py
-
-# Clear specific namespace
-python clear.py <namespace>
-```
-
-## 🧪 Testing
-
-### Run Basic Tests
-```bash
-python main.py
-```
-
-### Verify Neo4j Connection
-```bash
-# Access Neo4j Browser
-# http://localhost:7474
-# Login with your Neo4j credentials
-```
-
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## 📄 License
-
-MIT License
-
----
-
-**HAmem - Give AI Better Memory** 🧠✨
+EviNexus is distributed under the [MIT License](LICENSE). Its conversational memory implementation builds on [HAmem](https://github.com/ZhiyuDream/HAmem).

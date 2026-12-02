@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evinexus"
+version = "0.1.0"
+description = "Source-linked hierarchical memory for conversational question answering"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.26,<2", "faiss-cpu>=1.7", "neo4j>=5,<7", "openai>=2.11,<3", "python-dotenv>=1", "json-repair", "tiktoken>=0.10"]
+
+[project.scripts]
+evinexus = "evinexus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evinexus = ["search/prompt/*.txt", "search/prompt/modules/*.txt", "layer3/*.txt", "fragment/*.txt", "layer1/prompt/*.txt", "layer2/prompt/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

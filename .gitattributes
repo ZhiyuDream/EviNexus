@@ -1,0 +1,2 @@
+# Preserve the prompt text used for reproducible model requests.
+*.txt text eol=lf whitespace=-blank-at-eol

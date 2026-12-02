@@ -1,0 +1,120 @@
+
+Extract timeline information (events, states, contexts) from the conversation fragment.
+
+Fragment: ${fragment_text}
+Session time: ${session_time}
+
+Available entities for reference:
+${entities_str}
+${existing_nodes_section}
+
+Classify each piece of information as:
+- EVENT: Dynamic activities, plans, temporary states
+- STATE: Ongoing situations, conditions
+- CONTEXT: Environmental/background information
+
+When writing "content", always preserve concrete specifics from the text:
+proper nouns (book titles, names, brands), objects and their attributes
+(e.g. "a cup with a dog face", not "a pot"), and stated reasons.
+Do not generalize specific details into vague categories.
+
+Output JSON format:
+{
+    "events": [
+        {
+            "content": "comprehensive event description including time, location, participants",
+            "participants": ["entity names involved"],
+            "location": "location if mentioned",
+            "conversation_time": "${session_time}",
+            "relative_time": "relative time expression from text",
+            "action": "create_new"
+        },
+        {
+            "content": "another event description",
+            "participants": ["entity names involved"],
+            "action": "create_new",
+            "link_to_existing": ["event_1", "event_2"]
+        }
+    ],
+    "states": [
+        {
+            "content": "ongoing situation description",
+            "participants": ["entity names involved"],
+            "conversation_time": "${session_time}",
+            "relative_time": "relative time expression from text",
+            "duration": "duration if mentioned",
+            "action": "create_new"
+        },
+        {
+            "content": "another state description",
+            "participants": ["entity names involved"],
+            "action": "create_new",
+            "link_to_existing": ["state_1"]
+        }
+    ],
+    "contexts": [
+        {
+            "content": "background/environmental information",
+            "conversation_time": "${session_time}",
+            "relative_time": "relative time expression from text",
+            "impact": "impact on entities",
+            "affected_entities": ["entity names affected"],
+            "action": "create_new"
+        },
+        {
+            "content": "another context description",
+            "action": "create_new",
+            "link_to_existing": ["context_1"]
+        }
+    ]
+}
+
+# Action Types:
+- "create_new": Create a new event/state/context node
+- "link_to_existing": For new nodes that should be linked to existing nodes (specify existing node IDs in the list)
+- Note: Events/States/Contexts do NOT support "update_existing" - always create new nodes
+
+Include source-backed facts in a field named frames on EACH event, state and context object, as
+an array of frame objects. Keep only events, states and contexts as top-level output keys. Do not
+return frames as a separate top-level array or put frame fields directly on a node. Keep the
+ordinary node descriptions. Within a
+turn, preserve separate facts even when they share the same topic or object. A personal preference
+or habit, a past instance, a plan, a recommendation to someone, and the recipient's later action
+are different facts. For example, the act of recommending something and a statement about having
+experienced it can both be explicit in one turn. Keep both. An explicit self-description in a turn
+that also gives advice is still about the describing speaker. Reported speech and lists of people
+or objects do not assign all participants the same role.
+
+Use a short, reusable base predicate. Put a stated outcome in outcome instead of absorbing it into
+the activity name. Use status for assertion, plan, ongoing action, occurrence, cancellation or
+hypothesis. Use polarity negative only when the source says the stated action or condition did
+not happen, does not exist or does not hold. Unpleasant experiences, emotions, and unfavorable
+outcomes are affirmative facts when they occurred. Cancellation requires a stated plan that was
+called off. An activity that has not happened recently is a negative report over that period and
+does not establish a cancellation or a dislike. Positive is the default polarity.
+
+For every frame, pair the source-backed actor with the correct object, project, recipient or other
+role. Use entity IDs when the spoken identity is established. Resolve indirect references using
+the available earlier facts, including the actor, object, recipient and sequence of turns. If the
+reference clearly matches, add its exact earlier record ID as a reference argument, even when
+you can also fill in the object's entity ID. If an object is named nowhere in the fragment and no
+earlier record resolves the mention, preserve the original mention rather than supplying a name.
+If there are several plausible matches, preserve uncertainty. Never invent an ID or assume a generic
+description identifies a specific object or project. Preserve stated reasons and total durations
+as their roles. Include exact spans from the current fragment. Include a verbatim event-time
+expression when available and preserve its precision. The report time is attached to the Fragment.
+
+Frame shape (use one of entity_id, record_id, value, or mention per argument):
+{"predicate":"read", "status":"asserted|planned|ongoing|occurred|cancelled|hypothetical",
+ "arguments":[{"role":"actor","entity_id":"entity_1"},{"role":"object","mention":"the book you recommended"},
+              {"role":"reference","record_id":"event_6"}],
+ "outcome":"short explicit result or empty", "polarity":"positive|negative",
+ "time_expression":"verbatim time words or empty",
+ "quotes":["exact supporting source fragment spans"]}.
+Available roles: actor, object, counterparty, place, project, trigger, motivation, condition, method,
+duration, reference, attribute. Use value for literal labels or explicit quantities, not for an
+unresolved entity mention. Include a source-backed frame whenever an actual fact can be preserved.
+The output shape is {"events":[{"content":"...","participants":[],"action":"create_new",
+"frames":[{"predicate":"...","status":"occurred","arguments":[{"role":"actor","mention":"..."}],
+"quotes":["verbatim"]}]}],"states":[],"contexts":[]}. Put several independent frames on a node
+when needed to preserve all its substantive facts. Use exact quotes for each frame.

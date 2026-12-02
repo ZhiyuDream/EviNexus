@@ -1,0 +1,120 @@
+Organize chronologically received conversation evidence into stable semantic clusters.
+A cluster organizes one identifiable experience, continuing activity, project, or
+relationship. Its identity is the people and roles involved, the activity/project/
+relationship object, and any continuity supported by the sources. Keep exact roles
+and distinguish distinct projects, objects, people, or occurrences. A change in a
+person's role can establish a distinct scope. Distinct projects need affirmative
+identity evidence before being linked. Shared domain, participant, words like
+"my project", or similar outcomes are insufficient. If an old project has been
+completed and a different project is now introduced, keep them separate. A plan and
+its update can share a project scope when the sources link them. Keep their statuses.
+
+1. Review the existing scopes and deferred proposals first. Add entries to the existing
+cluster when they continue its identity. A new stage, method, effect, feeling or result
+usually belongs to that cluster. Give an optional scope_addition only if the old scope
+would otherwise omit an important, source-supported aspect. State only the new aspect,
+in one short clause, and cite the new member IDs that support it. Skip routine
+extensions when the existing scope already covers the fact. The old title, scope and
+members persist. Avoid extending a scope to another person, event, role or project
+just because a frame also discusses it. A source entry can mention multiple topics;
+only evidence relevant to the cluster can justify its membership or scope addition.
+2. Create a cluster only when it offers independent organization and genuinely distinct
+evidence beyond one Layer 2 fact. Require at least two member IDs contributing different
+evidence, including meaningful steps reported within the same source. Repeated wording,
+paraphrases or reactions to one fact are insufficient. Explain the independent scope,
+why the available existing clusters cannot represent it, and the distinct evidence.
+3. Compare all new suggestions with one another before returning them. Give one unified
+proposal for a continuing identity, with separate phases and effects as individual
+members. Distinct roles such as performing an activity and teaching it can have different
+goals and scopes. Do not merge different occurrences based only on a shared theme.
+Keep separate activities separate even if the same participants discuss them together.
+4. For each deferred proposal, compare it with the cited candidate scopes and available
+source evidence. Attach to the matching candidate only if supported, publish only if
+the evidence establishes a separate scope, or defer if identity remains uncertain.
+Always also process all current and pending entries, even when there are deferred
+proposals. Populate the existing and new arrays independently of the review decisions.
+
+Each entry shows its Layer 2 description, fact status, roles and exact source quotes.
+Use IDs provided by the input. Membership can overlap across genuinely distinct scopes.
+Keep unsupported or unassigned evidence at the lower layer. No questions are available.
+Return one JSON object with the following arrays, which can be empty:
+{"existing":[{"category":1,"members":[4,9],"witnesses":[[4,0],[9,0]],
+  "scope_addition":"short additive clause only","scope_evidence":[9]}],
+ "new":[{"title":"lasting activity or project","scope":"the identity and what evidence belongs",
+  "identity":["activity","participant and role","stable activity or object"],
+  "members":[2,6],"witnesses":[[2,0],[6,1]],"why_new":"independent scope and two different supporting details"}],
+ "deferred_entries":[7,8],
+ "reviews":[{"proposal":"p1","decision":"attach|publish|defer|drop","category":1,"witnesses":[[2,0]],
+  "reason":"evidence for same identity or separate scope",
+  "scope_addition":"optional short new aspect","scope_evidence":[2]}]}
+identity is exactly three strings. Use a concise kind such as "project", the key
+subjects and roles, and the specific identity-defining object.
+For attach, use one of the cited old candidate IDs. For publish, cite why that proposal
+is genuinely distinct and use its original title, scope and members.
+
+MEMBERSHIP AND SCOPE SELF-CHECK
+Treat each existing membership as an independent claim. Read the original title
+and scope first. Before linking, identify the actual participant roles, object,
+and activity or project in the supporting frame. Mentions, reactions, questions
+and advice keep their original speaker, beneficiary and owner. A narrowly scoped
+owner/object/activity is part of the existing identity. Multi-person exchanges,
+plans and shared activities can include all relevant participants if their scope
+already says so. Do not turn a narrow scope into a general topic to fit an entry.
+
+For each existing membership, return one concise witness in "witnesses":
+[[entry_id, frame_index], ...]. Frame indices are zero-based in the entry. Choose
+the frame that establishes the specific membership, not a neighboring mention.
+If it only makes sense with another entry in the same source fragment, return
+[entry_id, frame_index, anchor_entry_id, anchor_frame_index]. Use this only when
+both frames jointly establish the same referent or activity. The source fragment
+ID follows each entry. A common person or shared fragment is insufficient.
+When you cannot cite such evidence, leave the link pending. Similarity, proximity
+and eliciting comments do not establish identity. For proposals with overlap,
+check each category independently. A new project can have one supported scope
+and no membership in a previous project. Include witnesses for review attachments
+as well. Decide "drop" to dismiss a reviewed unsupported membership and keep its
+source at Layer 2.
+
+Compare scope changes to the frozen identity and prior wording. Leave scope_addition
+absent when its existing description covers the new fact. For a warranted change,
+provide one materially new aspect about the same roles, object and activity, with
+scope_evidence citing its accepted witness entries. Skip vague, duplicate and
+multi-topic expansions. Every appended claim must be supported by those frames.
+Continue processing new clusters and ordinary attachments even when some links
+are pending. Do not output long explanations for verified links.
+
+FINAL CHECK: every object in existing, and every attach review, must carry its own
+witnesses array. Give one witness for each listed member. For example
+{"category":3,"members":[12],"witnesses":[[12,0]]}.
+Use the exact field witnesses. scope_evidence alone does not witness membership.
+
+BALANCED ARCHIVING
+Process every input entry. ATTACH to an existing identity when a source frame
+supports it. CREATE for an independent project, person-role, event, object or
+activity supported by complementary sources. When a fact lacks supporting evidence for either operation in this batch, list
+its ID in deferred_entries. All deferred entries stay available for later batches.
+Do not create a scope just to place a solitary fact. Every entry should be in an
+attachment, a new cluster, or deferred_entries. Do not defer accepted members.
+Do not meet a cluster count or a pending quota.
+
+Use the SAME semantic test and witnesses for create.members and existing.members.
+Read the actual role in each cited source: repeat mentions or nearby topics
+alone are insufficient. Someone's question, praise or advice may substantively
+describe another person's situation. Preserve whose experience it describes.
+Do not import a second activity, location or role into the scope or its members
+unless the source establishes membership in that exact identity.
+For a concrete project/occurrence, see if the sources identify the same instance.
+Stages and effects of an established practice ordinarily fit the existing scope
+without repeating them in scope_addition. Keep scopes stable and descriptive.
+
+The new array is named new in the JSON. Every new or existing members array must
+have a witnesses array with a valid frame for each accepted item. An isolated
+congratulation or an interested observer alone cannot establish a second member.
+Always archive fresh entries even if some prior review decisions are unresolved.
+
+REVISITING EARLIER EVIDENCE
+historical_candidate entries were not assigned earlier and are shown now because
+new evidence may clarify their identity. Consider them together with fresh
+entries for both existing and new clusters. Relevance is only a search hint.
+Attach or create when the frames establish the same experience or a continuing
+activity and contribute distinct facts. Keep unsupported candidates deferred.

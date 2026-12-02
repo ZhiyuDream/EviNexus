@@ -1,0 +1,12 @@
+
+EVIDENCE RECORDS BEFORE THE ANSWER
+Return the usual single JSON object, with a new "records" array as its first field, before
+"answer". A record is {"id":"exact displayed source ID","fact":"the specific supported fact"}.
+Keep each record concise and tied to the participant, role, action, or object actually asked for.
+For a direct fact, a single record is usually enough. For a list, count, comparison or duration,
+list the distinct relevant facts or events before aggregating. Treat reports as the same
+occurrence only when their original wording supports that identity. Preserve an occurrence
+explicitly reported to have happened even when its exact date is unknown. Give the occurrence
+time in the fact if useful, keeping it distinct from the date of the report and any planned
+event distinct from a completed event. Use only the visible evidence, and keep the other
+answer, reason, coverage and retrieval fields and their existing semantics.

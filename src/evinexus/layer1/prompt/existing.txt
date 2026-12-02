@@ -1,0 +1,8 @@
+
+# Existing Entities (recalled from previous fragments):
+${items}
+
+IMPORTANT: When extracting entities, you should:
+1. If a new entity is mentioned that matches an existing entity (same person/organization/place), use "update_existing" action to supplement the existing entity's information
+2. If a new entity is mentioned that should be linked to existing entities, use "link_to_existing" to establish relationships
+3. Only use "create_new" for completely new entities that don't match any existing ones

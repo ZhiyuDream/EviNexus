@@ -1,0 +1,10 @@
+{
+  "metadata": {"speaker_a": "Sam", "speaker_b": "Alex"},
+  "messages": [
+    {"role": "user", "content": "I signed up for a ceramics class on Thursday.", "timestamp": "10:00 am on 2 May, 2024", "metadata": {"speaker": "Sam"}},
+    {"role": "assistant", "content": "What are you planning to make?", "timestamp": "10:00 am on 2 May, 2024", "metadata": {"speaker": "Alex"}},
+    {"role": "user", "content": "I want to make a blue bowl for my sister.", "timestamp": "10:00 am on 2 May, 2024", "metadata": {"speaker": "Sam"}},
+    {"role": "user", "content": "I finished glazing the blue bowl at my ceramics class yesterday.", "timestamp": "2:00 pm on 10 May, 2024", "metadata": {"speaker": "Sam"}},
+    {"role": "assistant", "content": "Your sister will love it.", "timestamp": "2:00 pm on 10 May, 2024", "metadata": {"speaker": "Alex"}}
+  ]
+}

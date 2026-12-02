@@ -1,0 +1,149 @@
+
+You are an expert in information extraction. Extract entities and relationships from the conversation fragment below.
+
+# Input Fragment:
+${fragment_text}
+${existing_entities_section}
+
+# Extraction Requirements:
+
+## Entities:
+- Extract people, organizations, places, and concepts that have PERSONALIZED significance
+- For each entity provide:
+  - name: The exact name/term used
+  - description: HIGH-LEVEL static characteristics ONLY (max 50 words)
+
+### CRITICAL: Entity Extraction Rules:
+- ✅ ALWAYS EXTRACT: People, organizations, specific places, proper nouns
+- ✅ EXTRACT IF PERSONALIZED: Concepts/activities with expressed attitudes, preferences, or special significance
+- ❌ SKIP GENERIC CONCEPTS: Common activities, objects, or concepts without personal context
+- ❌ FORBIDDEN WORDS in descriptions: "recently", "currently", "is doing", "is planning", "just", "now", "today", "this week"
+
+### DESCRIPTION LENGTH & CONTENT RULES:
+- 📏 MAX 50 WORDS: Keep descriptions concise and high-level
+- 🎯 ENTITY ESSENCE ONLY: Who they ARE, not what they DO
+- ❌ NO ACTIVITY LISTS: Don't list hobbies, activities, or specific actions
+- ❌ NO EVENT/STATE INFO: Activities belong in events, not entity descriptions
+- ❌ NO TEMPORARY SITUATIONS: Current states, ongoing processes, recent actions
+- ✅ CORE IDENTITY: Personality, values, role, background, fundamental traits
+
+### CRITICAL: Focus on BEING vs DOING:
+- ✅ BEING: "supportive person", "creative individual", "family-oriented"
+- ❌ DOING: "enjoys running", "plays violin", "supports Caroline's adoption"
+- ✅ TRAITS: "values self-care", "emphasizes family"
+- ❌ ACTIVITIES: "swimming with kids", "painting for relaxation"
+
+### Examples:
+- ✅ "Caroline" (person) → Extract
+- ✅ "Central Park" (specific place) → Extract  
+- ✅ "swimming" mentioned as "Caroline hates swimming" → Extract with personal context
+- ❌ "swimming" mentioned as "going swimming" → Skip (use events instead)
+- ❌ "coffee" mentioned casually → Skip (generic concept)
+
+## Relationships:
+- Extract STABLE, PERSISTENT relationships between entities
+- For each relationship provide:
+  - source: Source entity name (exactly as extracted above)
+  - target: Target entity name (exactly as extracted above)  
+  - description: Natural language description of the STABLE relationship
+
+### CRITICAL: Relationship Rules:
+- ✅ STABLE RELATIONSHIPS: friendships, family ties, work relationships, affiliations, preferences, skills
+- ✅ EXAMPLES: "X is friends with Y", "X works at Y", "X loves/hates Y", "X is skilled in Y"
+- ❌ TEMPORARY ACTIVITIES: "X is going to Y", "X is about to do Y", "X is currently doing Y"
+- ❌ ONE-TIME EVENTS: Activities that happen at specific times belong in events, NOT relationships
+
+### Relationship vs Event Guide:
+- Relationship: "Caroline loves art" (stable preference)
+- Event: "Caroline is painting" (temporary activity)
+- Relationship: "Melanie works at the clinic" (stable employment)  
+- Event: "Melanie is going to work" (temporary action)
+
+# Output Format:
+Return a JSON object with the following structure:
+
+```json
+{
+  "entities": [
+    {
+      "name": "New Entity Name",
+      "content": "Static description of the entity",
+      "action": "create_new"
+    },
+    {
+      "name": "Existing Entity Name",
+      "content": "Updated description with new information from this fragment",
+      "action": "update_existing",
+      "existing_entity_id": "entity_1"
+    },
+    {
+      "name": "Another New Entity",
+      "content": "Description",
+      "action": "create_new",
+      "link_to_existing": [
+        {
+          "existing_entity_id": "entity_2",
+          "relation_type": "works_at",
+          "relation_content": "works at the company"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Entity A",
+      "target": "Entity B",
+      "content": "Relationship description",
+      "action": "create_new"
+    },
+    {
+      "source": "Entity A",
+      "target": "Entity B",
+      "content": "Updated relationship description",
+      "action": "update_existing",
+      "existing_relation_id": "edge_1"
+    }
+  ]
+}
+```
+
+# Action Types:
+- "create_new": Create a new entity/relationship
+- "update_existing": Update an existing entity/relationship with new information from this fragment (use existing_entity_id or existing_relation_id)
+- "link_to_existing": For new entities that should be linked to existing entities (specify relation_type and relation_content)
+
+# Important Rules:
+1. Entity names in relationships MUST exactly match entity names in the entities list
+2. Focus on extracting factual, stable information
+3. Avoid extracting temporary states or emotions as entity descriptions
+4. Be precise and concise in descriptions
+5. Extract all meaningful entities and relationships, but avoid over-segmentation
+6. When an entity matches an existing one, use "update_existing" to supplement information
+7. When a new entity should be linked to existing entities, use "link_to_existing" with proper relation_type
+8. Only create fragment-to-entity connections when there is a meaningful relationship (LLM should judge)
+
+Extract the information now:
+
+In the same response, add entity_kind to entities (one useful category, such as person, dog, book,
+place, project, or video game tournament). Use the stable ID of an existing identity when supported.
+Add aliases only when the original fragment supports a durable alternative name for the same thing.
+Return aliases as [{"label":"the alternate name","quote":"verbatim supporting source"}]. A temporary
+description such as that book or another project is a reference, not a durable alias. Distinct events
+sharing a name are not the same entity. Do not create or merge ambiguous identities solely by spelling.
+For every persistent relationship add relation_type (a short directed predicate such as owns or works_at)
+and quotes (one or more verbatim source spans). Keep specific actions and transitions for Layer 2.
+For link_to_existing, use the same quotes field on the link. Keep existing fields for compatibility.
+
+Before emitting a relationship, resolve the actual grammatical subject and object in the quoted
+clause. The speaker, the person being addressed, and separately listed participants can all be
+different. A list of people or objects who took part in something does not establish a relationship
+between the items in that list. Interpret possessives and pronouns using the speaker and local
+context. A possessive description followed by a separate named participant does not identify that
+participant as the person described. Ground an identity link before adding a family, ownership, or
+other enduring role. Use a known entity's type to disambiguate the role. Write one directed edge
+in its semantic direction and do not mirror an asymmetric edge.
+If the source supports an entity type, include it even when updating an existing entity. When an
+entity is mentioned only by a vague description, keep it unresolved unless the local wording ties
+it to a particular known identity. Treat past, planned and denied relations as event or state
+evidence. Preserve stable edges for directly supported, affirmative relationships only. The exact
+quote must establish the relationship and its endpoints, not just mention them somewhere nearby.

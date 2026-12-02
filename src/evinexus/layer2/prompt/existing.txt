@@ -1,0 +1,8 @@
+
+# Existing Layer2 Nodes (recalled from previous fragments):
+${items}
+
+IMPORTANT: When extracting timeline information, you should:
+1. If a new event/state/context is mentioned that should be linked to existing nodes, use "link_to_existing" to establish connections
+2. Only use "create_new" for completely new timeline information
+3. Events/States/Contexts do NOT support "update_existing" - always create new nodes

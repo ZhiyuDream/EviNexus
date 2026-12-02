@@ -1,0 +1,5 @@
+
+The directory headings identify related original conversation excerpts. Use the quoted turns
+as source evidence. A shared category only establishes topical relevance. Check each source's
+person, role, date and action status. Separate mentions of the same occurrence from genuinely
+distinct occurrences. Combine supported details with the other retrieved evidence.

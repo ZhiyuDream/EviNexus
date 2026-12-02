@@ -1,4 +1,0 @@
-"""
-Utility modules for HAmem
-"""
-
